@@ -8,7 +8,7 @@
 
 [![Paper](https://img.shields.io/badge/arXiv-2609.05374-b31b1b?logo=arxiv)](https://arxiv.org/abs/2609.05374)
 [![Applications](https://img.shields.io/badge/Desktop%20Applications-16-2563eb)](#application-coverage)
-[![Interface](https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-0f766e)](#overview)
+[![Interface](https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-0f766e)](#closed-loop-environment-to-data-pipeline)
 
 [Paper](https://arxiv.org/abs/2609.05374)
 
@@ -18,23 +18,35 @@
   <img src="assets/cua_universe_overview.png" width="100%" alt="CUA-Universe overview: 16 desktop applications, the App-Forge, Task-Weave, and Path-Steer pipeline, and hybrid GUI+CLI agent gains." />
 </p>
 
-## Overview
+## Closed-loop Environment-to-Data Pipeline
 
-Computer-use agents still rely largely on graphical interfaces, which often leads to long and inefficient trajectories. Real computer workflows combine visual-state inspection with precise, high-throughput command-line operations, yet building environments that expose both interfaces over shared application state has traditionally required substantial application-specific engineering.
+### 1. App-Forge Environments
 
-**CUA-Universe** is a scalable environment-to-data pipeline for turning real desktop software into hybrid GUI+CLI environments. It consists of three stages:
+`Installer Agent` → `Reproducible VM + Metadata` → `Tool Construction`
 
-1. **App-Forge** adapts applications into reproducible virtual machines and creates command-line surfaces by discovering, wrapping, or generating tools.
-2. **Task-Weave** composes diverse hybrid tasks with controllable difficulty from reusable operations over seed files.
-3. **Path-Steer** guides agents along efficient hybrid interaction paths and harvests verified trajectories for post-training.
+### 2. Task-Weave Task Synthesis
 
-Training on the resulting trajectories shifts agent behavior away from inefficient GUI-only interaction and brittle CLI-only scripting toward coordinated GUI+CLI operation. The paper reports higher success with fewer interaction steps and tokens on CUA-Verse, OSWorld, and OSWorld-MCP.
+`Operation Abstraction` → `Task Instantiation` → `Agentic Task Refinement`
 
-| Evaluation | Improvement | Efficiency |
-| --- | ---: | ---: |
-| **CUA-Verse** | Score **+39.3 pts** | **-37%** steps, **-60%** tokens |
-| **OSWorld** | Success rate **+16.8 pts** | **-57%** steps, **-44%** tokens |
-| **OSWorld-MCP** | Score **+7.84 pts** | **-27%** steps, **-30%** tokens |
+### 3. Path-Steer Hybrid Rollout
+
+`Hybrid Interface` → `Path Steering Rollouts` → `Traj Harvesting`
+
+## Interaction Behavior
+
+| Interface | Behavior |
+| --- | --- |
+| **GUI-Only** | Inefficient Interaction |
+| **CLI-Only** | Brittle Scripting |
+| **GUI+CLI Hybrid** | Efficient Orchestration |
+
+## Empirical Gains: Higher Success Rate, Lower Cost
+
+| Evaluation | Result | Steps | Tokens |
+| --- | ---: | ---: | ---: |
+| **CUA-Verse** | SR **+39.3 pts** | **-37%** | **-60%** |
+| **OSWorld** | SR **+16.8 pts** | **-57%** | **-44%** |
+| **OSWorld-MCP** | Score **+7.84 pts** | **-27%** | **-30%** |
 
 ## Application coverage
 
