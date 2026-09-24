@@ -10,7 +10,7 @@
 [![Applications](https://img.shields.io/badge/Desktop%20Applications-16-2563eb)](#application-coverage)
 [![Interface](https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-0f766e)](#overview)
 
-[[Paper](https://arxiv.org/abs/2609.05374)]
+[Paper](https://arxiv.org/abs/2609.05374)
 
 </div>
 
