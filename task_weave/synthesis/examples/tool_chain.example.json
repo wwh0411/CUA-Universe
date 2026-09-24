@@ -1,0 +1,10 @@
+[
+  {
+    "name": "rename_main_object",
+    "description": "selects the main object in the Outliner, renames it, and confirms with Enter"
+  },
+  {
+    "name": "assign_material_color",
+    "description": "opens the Material properties, creates or edits a material, and changes the base color"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "libreoffice_document_save",
+    "description": "Save the current document to disk",
+    "usage": "cli-anything-libreoffice --project <path> document save [<path>]"
+  },
+  {
+    "name": "libreoffice_document_info",
+    "description": "Show metadata and summary information about the current document",
+    "usage": "cli-anything-libreoffice --project <path> document info"
+  },
+  {
+    "name": "libreoffice_impress_add_slide",
+    "description": "Add a new slide to an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress add-slide --title <text> --content <text> --position <int>"
+  },
+  {
+    "name": "libreoffice_impress_remove_slide",
+    "description": "Remove a slide by index from an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress remove-slide <index>"
+  },
+  {
+    "name": "libreoffice_impress_set_content",
+    "description": "Update the title and/or content text of a slide in an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress set-content <index> --title <text> --content <text>"
+  },
+  {
+    "name": "libreoffice_impress_list_slides",
+    "description": "List all slides in the current Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress list-slides"
+  },
+  {
+    "name": "libreoffice_impress_add_element",
+    "description": "Add a positioned element (e.g. text box) to a slide in an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress add-element <slide_index> --type <text> --text <text> --x <text> --y <text> --width <text> --height <text>"
+  },
+  {
+    "name": "libreoffice_export_presets",
+    "description": "List all available export presets (odt, ods, odp, html, txt, etc.)",
+    "usage": "cli-anything-libreoffice export presets"
+  },
+  {
+    "name": "libreoffice_export_preset_info",
+    "description": "Show details about a specific export preset",
+    "usage": "cli-anything-libreoffice export preset-info <name>"
+  },
+  {
+    "name": "libreoffice_export_render",
+    "description": "Export the current document to a file using the specified preset",
+    "usage": "cli-anything-libreoffice --project <path> export render <output_path> --preset <text> --overwrite"
+  },
+  {
+    "name": "libreoffice_impress_move_slide",
+    "description": "Move a slide to a new position in an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress move-slide <from_index> <to_index>"
+  },
+  {
+    "name": "libreoffice_impress_duplicate_slide",
+    "description": "Duplicate a slide; the copy is inserted right after it",
+    "usage": "cli-anything-libreoffice --project <path> impress duplicate-slide <index>"
+  },
+  {
+    "name": "libreoffice_impress_get_slide",
+    "description": "Get full info for a single slide by index",
+    "usage": "cli-anything-libreoffice --project <path> impress get-slide <index>"
+  },
+  {
+    "name": "libreoffice_impress_remove_element",
+    "description": "Remove an element from a slide by element index",
+    "usage": "cli-anything-libreoffice --project <path> impress remove-element <slide_index> <element_index>"
+  }
+]

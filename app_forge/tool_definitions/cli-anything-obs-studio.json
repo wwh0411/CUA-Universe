@@ -1,0 +1,182 @@
+[
+  {
+    "name": "obs_project_info",
+    "description": "Show summary information about the prepared OBS scene collection.",
+    "usage": "cli-anything-obs-studio --json --project <path> project info"
+  },
+  {
+    "name": "obs_project_json",
+    "description": "Print the raw OBS scene collection JSON for inspection or verifier planning.",
+    "usage": "cli-anything-obs-studio --json --project <path> project json"
+  },
+  {
+    "name": "obs_project_save",
+    "description": "Save the current OBS scene collection, optionally to the scored result JSON path.",
+    "usage": "cli-anything-obs-studio --json --project <path> project save <result_path>"
+  },
+  {
+    "name": "obs_scene_add",
+    "description": "Add a new named scene to the scene collection.",
+    "usage": "cli-anything-obs-studio --json --project <path> scene add --name <scene_name>"
+  },
+  {
+    "name": "obs_scene_remove",
+    "description": "Remove a scene by zero-based index.",
+    "usage": "cli-anything-obs-studio --json --project <path> scene remove <scene_index>"
+  },
+  {
+    "name": "obs_scene_duplicate",
+    "description": "Duplicate a scene by zero-based index.",
+    "usage": "cli-anything-obs-studio --json --project <path> scene duplicate <scene_index>"
+  },
+  {
+    "name": "obs_scene_set_active",
+    "description": "Set the active scene by zero-based index.",
+    "usage": "cli-anything-obs-studio --json --project <path> scene set-active <scene_index>"
+  },
+  {
+    "name": "obs_scene_list",
+    "description": "List all scenes and their source counts.",
+    "usage": "cli-anything-obs-studio --json --project <path> scene list"
+  },
+  {
+    "name": "obs_source_add",
+    "description": "Add a source to a scene. Source types include video_capture, display_capture, window_capture, image, media, browser, text, color, audio_input, audio_output, group, and scene.",
+    "usage": "cli-anything-obs-studio --json --project <path> source add <source_type> --name <source_name> --scene <scene_index> --position <x,y> --size <width>x<height> --setting <key=value>"
+  },
+  {
+    "name": "obs_source_remove",
+    "description": "Remove a source from a scene by zero-based source index.",
+    "usage": "cli-anything-obs-studio --json --project <path> source remove <source_index> --scene <scene_index>"
+  },
+  {
+    "name": "obs_source_duplicate",
+    "description": "Duplicate a source within a scene by zero-based source index.",
+    "usage": "cli-anything-obs-studio --json --project <path> source duplicate <source_index> --scene <scene_index>"
+  },
+  {
+    "name": "obs_source_set",
+    "description": "Set a source property: name, visible, locked, opacity, or rotation.",
+    "usage": "cli-anything-obs-studio --json --project <path> source set <source_index> <property> <value> --scene <scene_index>"
+  },
+  {
+    "name": "obs_source_transform",
+    "description": "Move, resize, crop, or rotate a source in a scene.",
+    "usage": "cli-anything-obs-studio --json --project <path> source transform <source_index> --scene <scene_index> --position <x,y> --size <width>x<height> --crop <top,bottom,left,right> --rotation <degrees>"
+  },
+  {
+    "name": "obs_source_list",
+    "description": "List sources in a scene with names, types, visibility, locks, transforms, and filters.",
+    "usage": "cli-anything-obs-studio --json --project <path> source list --scene <scene_index>"
+  },
+  {
+    "name": "obs_filter_add",
+    "description": "Add a filter to a source. Useful filters include color_correction, chroma_key, color_key, crop_pad, scroll, sharpen, noise_suppress, gain, compressor, noise_gate, and limiter.",
+    "usage": "cli-anything-obs-studio --json --project <path> filter add <filter_type> --source <source_index> --scene <scene_index> --name <filter_name> --param <key=value>"
+  },
+  {
+    "name": "obs_filter_remove",
+    "description": "Remove a filter from a source by zero-based filter index.",
+    "usage": "cli-anything-obs-studio --json --project <path> filter remove <filter_index> --source <source_index> --scene <scene_index>"
+  },
+  {
+    "name": "obs_filter_set",
+    "description": "Set one parameter on an existing source filter.",
+    "usage": "cli-anything-obs-studio --json --project <path> filter set <filter_index> <param> <value> --source <source_index> --scene <scene_index>"
+  },
+  {
+    "name": "obs_filter_list",
+    "description": "List filters on a source.",
+    "usage": "cli-anything-obs-studio --json --project <path> filter list --source <source_index> --scene <scene_index>"
+  },
+  {
+    "name": "obs_filter_available",
+    "description": "List available OBS filter types, optionally filtered by category video or audio.",
+    "usage": "cli-anything-obs-studio --json filter list-available --category <video|audio>"
+  },
+  {
+    "name": "obs_audio_add",
+    "description": "Add a global audio input or output source.",
+    "usage": "cli-anything-obs-studio --json --project <path> audio add --name <audio_name> --type <input|output> --device <device_id> --volume <0.0-3.0>"
+  },
+  {
+    "name": "obs_audio_remove",
+    "description": "Remove a global audio source by zero-based index.",
+    "usage": "cli-anything-obs-studio --json --project <path> audio remove <audio_index>"
+  },
+  {
+    "name": "obs_audio_volume",
+    "description": "Set volume for a global audio source from 0.0 to 3.0.",
+    "usage": "cli-anything-obs-studio --json --project <path> audio volume <audio_index> <level>"
+  },
+  {
+    "name": "obs_audio_mute",
+    "description": "Mute a global audio source by zero-based index.",
+    "usage": "cli-anything-obs-studio --json --project <path> audio mute <audio_index>"
+  },
+  {
+    "name": "obs_audio_unmute",
+    "description": "Unmute a global audio source by zero-based index.",
+    "usage": "cli-anything-obs-studio --json --project <path> audio unmute <audio_index>"
+  },
+  {
+    "name": "obs_audio_monitor",
+    "description": "Set audio monitoring mode for a global audio source.",
+    "usage": "cli-anything-obs-studio --json --project <path> audio monitor <audio_index> <none|monitor_only|monitor_and_output>"
+  },
+  {
+    "name": "obs_audio_list",
+    "description": "List global audio sources and mixer state.",
+    "usage": "cli-anything-obs-studio --json --project <path> audio list"
+  },
+  {
+    "name": "obs_transition_add",
+    "description": "Add a transition such as cut, fade, swipe, slide, fade_to_color, luma_wipe, stinger, or move.",
+    "usage": "cli-anything-obs-studio --json --project <path> transition add <transition_type> --name <transition_name> --duration <milliseconds>"
+  },
+  {
+    "name": "obs_transition_remove",
+    "description": "Remove a transition by zero-based index.",
+    "usage": "cli-anything-obs-studio --json --project <path> transition remove <transition_index>"
+  },
+  {
+    "name": "obs_transition_set_active",
+    "description": "Set the active transition by zero-based index.",
+    "usage": "cli-anything-obs-studio --json --project <path> transition set-active <transition_index>"
+  },
+  {
+    "name": "obs_transition_duration",
+    "description": "Set transition duration in milliseconds.",
+    "usage": "cli-anything-obs-studio --json --project <path> transition duration <transition_index> <milliseconds>"
+  },
+  {
+    "name": "obs_transition_list",
+    "description": "List transitions and durations.",
+    "usage": "cli-anything-obs-studio --json --project <path> transition list"
+  },
+  {
+    "name": "obs_output_streaming",
+    "description": "Configure streaming service, server, or stream key placeholder.",
+    "usage": "cli-anything-obs-studio --json --project <path> output streaming --service <twitch|youtube|facebook|custom> --server <server> --key <key>"
+  },
+  {
+    "name": "obs_output_recording",
+    "description": "Configure recording path, format, or quality.",
+    "usage": "cli-anything-obs-studio --json --project <path> output recording --path <directory> --format <mkv|mp4|mov|flv|ts> --quality <low|medium|high|lossless>"
+  },
+  {
+    "name": "obs_output_settings",
+    "description": "Configure output resolution, FPS, bitrates, encoder, or encoding preset.",
+    "usage": "cli-anything-obs-studio --json --project <path> output settings --width <int> --height <int> --fps <int> --video-bitrate <kbps> --audio-bitrate <kbps> --encoder <encoder> --preset <preset>"
+  },
+  {
+    "name": "obs_output_info",
+    "description": "Show current output, recording, and streaming configuration.",
+    "usage": "cli-anything-obs-studio --json --project <path> output info"
+  },
+  {
+    "name": "obs_output_presets",
+    "description": "List available encoding presets.",
+    "usage": "cli-anything-obs-studio --json output presets"
+  }
+]

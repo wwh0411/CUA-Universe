@@ -1,0 +1,43 @@
+{
+  "instruction": "Rename the main mesh object to DiningChair and assign it a dark green material.",
+  "why_this_task_fits_this_seed": "The seed is a lightweight GLB asset that can plausibly contain a small editable mesh, making rename and material edits visible and easy to verify.",
+  "seed_id": "objaverse_test_001",
+  "seed_resource": {
+    "local_path": "resources/001_976dc2db6cd4451fb3c13f587d579606.glb",
+    "vm_path": "/home/user/Documents/seed_001.glb",
+    "launch_vm_path": "/home/user/Documents/seed_001_prepared.blend",
+    "format": "glb"
+  },
+  "light_setup_spec": {
+    "files_to_place": [
+      {
+        "resource_path": "resources/001_976dc2db6cd4451fb3c13f587d579606.glb",
+        "path": "/home/user/Documents/seed_001.glb"
+      }
+    ],
+    "pre_launch": [
+      {
+        "type": "prepare_glb",
+        "source_path": "/home/user/Documents/seed_001.glb",
+        "prepared_blend_path": "/home/user/Documents/seed_001_prepared.blend"
+      }
+    ],
+    "app_launch": {
+      "command": [
+        "blender",
+        "/home/user/Documents/seed_001_prepared.blend"
+      ],
+      "window_title": "seed_001_prepared.blend"
+    }
+  },
+  "evaluator": {
+    "kind": "python_verifier",
+    "entrypoint": "verify"
+  },
+  "result_vm_path": "/home/user/Documents/seed_001_prepared.blend",
+  "snapshot": "desktop",
+  "source": "file_based_synthesis",
+  "related_apps": ["blender"],
+  "verifier_code": "import os\n\n\ndef verify(result, expected, **kwargs) -> float:\n    if not result or not os.path.exists(result):\n        return 0.0\n    if os.path.getsize(result) <= 0:\n        return 0.0\n    return 1.0\n",
+  "task_guidance": "In the Outliner, rename the main mesh object. Then create or edit a material so the object appears dark green."
+}

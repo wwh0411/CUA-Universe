@@ -1,0 +1,192 @@
+[
+  {
+    "name": "zotero_app_status",
+    "description": "Show runtime paths and backend availability including profile, data dir, SQLite path, connector, and Local API",
+    "usage": "cli-anything-zotero app status"
+  },
+  {
+    "name": "zotero_app_version",
+    "description": "Show the harness and Zotero version using install metadata",
+    "usage": "cli-anything-zotero app version"
+  },
+  {
+    "name": "zotero_app_launch",
+    "description": "Launch Zotero and wait for liveness, including Local API when configured",
+    "usage": "cli-anything-zotero app launch"
+  },
+  {
+    "name": "zotero_app_enable_local_api",
+    "description": "Enable the Zotero Local API by writing the preference into user.js, optionally launching Zotero afterward",
+    "usage": "cli-anything-zotero app enable-local-api [--launch]"
+  },
+  {
+    "name": "zotero_app_ping",
+    "description": "Check connector liveness to verify Zotero is running and reachable",
+    "usage": "cli-anything-zotero app ping"
+  },
+  {
+    "name": "zotero_collection_list",
+    "description": "List all collections in the current library context",
+    "usage": "cli-anything-zotero collection list"
+  },
+  {
+    "name": "zotero_collection_find",
+    "description": "Find collections by name using a keyword query",
+    "usage": "cli-anything-zotero collection find <query>"
+  },
+  {
+    "name": "zotero_collection_tree",
+    "description": "Show the nested parent-child collection hierarchy",
+    "usage": "cli-anything-zotero collection tree"
+  },
+  {
+    "name": "zotero_collection_get",
+    "description": "Read one collection by its ID or key",
+    "usage": "cli-anything-zotero collection get <ref>"
+  },
+  {
+    "name": "zotero_collection_items",
+    "description": "Read all top-level items belonging to a specific collection",
+    "usage": "cli-anything-zotero collection items <ref>"
+  },
+  {
+    "name": "zotero_collection_use_selected",
+    "description": "Save the GUI-selected collection into the current session using the connector",
+    "usage": "cli-anything-zotero collection use-selected"
+  },
+  {
+    "name": "zotero_collection_create",
+    "description": "Create a new collection by writing directly to the local SQLite database (experimental, auto-handles Zotero restart)",
+    "usage": "cli-anything-zotero collection create <name> --experimental"
+  },
+  {
+    "name": "zotero_item_list",
+    "description": "List all top-level items in the current library, excluding child records",
+    "usage": "cli-anything-zotero item list"
+  },
+  {
+    "name": "zotero_item_find",
+    "description": "Find library items by keyword using Local API with SQLite fallback, or by exact title match",
+    "usage": "cli-anything-zotero item find <query> [--exact-title]"
+  },
+  {
+    "name": "zotero_item_get",
+    "description": "Read one item by its ID or key, returning fields, creators, and tags",
+    "usage": "cli-anything-zotero item get <ref>"
+  },
+  {
+    "name": "zotero_item_children",
+    "description": "Read all child records of an item including notes, attachments, and annotations",
+    "usage": "cli-anything-zotero item children <ref>"
+  },
+  {
+    "name": "zotero_item_notes",
+    "description": "Read child notes only for a given item, excluding attachments and annotations",
+    "usage": "cli-anything-zotero item notes <ref>"
+  },
+  {
+    "name": "zotero_item_attachments",
+    "description": "Read attachment children for an item, resolving storage paths",
+    "usage": "cli-anything-zotero item attachments <ref>"
+  },
+  {
+    "name": "zotero_item_file",
+    "description": "Resolve the first child attachment file path for a given item",
+    "usage": "cli-anything-zotero item file <ref>"
+  },
+  {
+    "name": "zotero_item_export",
+    "description": "Export an item in the specified format, optionally writing directly to a file",
+    "usage": "cli-anything-zotero item export <ref> --format <bibtex|ris|biblatex|csljson|csv|mods|refer> [--output <filepath>]"
+  },
+  {
+    "name": "zotero_collection_export",
+    "description": "Export all items in a collection to a file in the specified format (default: bibtex)",
+    "usage": "cli-anything-zotero collection export <ref> [--format <bibtex|ris|biblatex|csljson>] --output <filepath>"
+  },
+  {
+    "name": "zotero_item_citation",
+    "description": "Render a CSL citation string for an item using Zotero's own CSL engine",
+    "usage": "cli-anything-zotero item citation <ref> [--style <text>] [--locale <text>] [--linkwrap]"
+  },
+  {
+    "name": "zotero_item_bibliography",
+    "description": "Render a CSL bibliography entry for an item using Zotero's own CSL engine",
+    "usage": "cli-anything-zotero item bibliography <ref> [--style <text>] [--locale <text>] [--linkwrap]"
+  },
+  {
+    "name": "zotero_item_context",
+    "description": "Build a structured LLM-ready context object for an item aggregating fields, creators, tags, attachments, and optional exports",
+    "usage": "cli-anything-zotero item context <ref> [--notes] [--bibtex] [--csljson] [--links]"
+  },
+  {
+    "name": "zotero_item_analyze",
+    "description": "Send an item's context to OpenAI for analysis using an explicit model",
+    "usage": "cli-anything-zotero item analyze <ref> --model <text>"
+  },
+  {
+    "name": "zotero_item_add_to_collection",
+    "description": "Add an item to a collection without removing existing memberships (experimental, auto-handles Zotero restart)",
+    "usage": "cli-anything-zotero item add-to-collection <item-ref> <collection-ref> --experimental"
+  },
+  {
+    "name": "zotero_item_move_to_collection",
+    "description": "Move an item to a target collection by removing it from source collections (experimental, auto-handles Zotero restart)",
+    "usage": "cli-anything-zotero item move-to-collection <item-ref> <collection-ref> [--from <source-collection-ref>] [--all-other-collections] --experimental"
+  },
+  {
+    "name": "zotero_note_get",
+    "description": "Read one note record by its item ID or key",
+    "usage": "cli-anything-zotero note get <ref>"
+  },
+  {
+    "name": "zotero_note_add",
+    "description": "Add a child note to an existing top-level item via the connector",
+    "usage": "cli-anything-zotero note add <item-ref> [--text <text>] [--file <path> --format <markdown|html>]"
+  },
+  {
+    "name": "zotero_search_list",
+    "description": "List all saved searches with their metadata",
+    "usage": "cli-anything-zotero search list"
+  },
+  {
+    "name": "zotero_search_get",
+    "description": "Read one saved search definition including its stored conditions",
+    "usage": "cli-anything-zotero search get <ref>"
+  },
+  {
+    "name": "zotero_search_items",
+    "description": "Execute a saved search and return matching items via the Local API",
+    "usage": "cli-anything-zotero search items <ref>"
+  },
+  {
+    "name": "zotero_tag_list",
+    "description": "List all tags in the library with item counts",
+    "usage": "cli-anything-zotero tag list"
+  },
+  {
+    "name": "zotero_tag_items",
+    "description": "Read all items associated with a specific tag string or tag ID",
+    "usage": "cli-anything-zotero tag items <tag>"
+  },
+  {
+    "name": "zotero_style_list",
+    "description": "List all installed CSL styles by parsing the local data directory",
+    "usage": "cli-anything-zotero style list"
+  },
+  {
+    "name": "zotero_import_file",
+    "description": "Import a file into Zotero through the translator-backed connector, with optional attachments manifest",
+    "usage": "cli-anything-zotero import file <path> [--collection <ref>] [--attachments-manifest <path>]"
+  },
+  {
+    "name": "zotero_import_json",
+    "description": "Save items from a connector-format JSON file into Zotero, with optional inline attachment descriptors",
+    "usage": "cli-anything-zotero import json <path> [--collection <ref>]"
+  },
+  {
+    "name": "zotero_session",
+    "description": "Manage persistent session context such as current library and collection across commands",
+    "usage": "cli-anything-zotero session <subcommand>"
+  }
+]

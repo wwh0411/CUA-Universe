@@ -1,0 +1,169 @@
+[
+  {
+    "name": "thunderbird_app_open",
+    "description": "Open or focus the Thunderbird main mail window using the native Thunderbird GUI process.",
+    "usage": "thunderbird --profile /home/user/.thunderbird/osworld.default",
+    "params": {}
+  },
+  {
+    "name": "thunderbird_app_help",
+    "description": "Show Thunderbird command-line help to confirm the installed binary and supported native flags.",
+    "usage": "thunderbird --help",
+    "params": {}
+  },
+  {
+    "name": "thunderbird_open_mail",
+    "description": "Open or focus Thunderbird's main mail window and folder pane for Local Folders, Inbox-style message lists, account settings entry points, and message-filter workflows.",
+    "usage": "thunderbird --profile /home/user/.thunderbird/osworld.default -mail",
+    "params": {}
+  },
+  {
+    "name": "thunderbird_compose_email",
+    "description": "Open a Thunderbird GUI compose window with recipient, subject, and body prefilled. Use this for drafting an email; the user can finish and press Send in the GUI if an account is configured.",
+    "usage": "thunderbird --profile /home/user/.thunderbird/osworld.default -compose \"to='{to}',subject='{subject}',body='{body}'\"",
+    "params": {
+      "to": {
+        "type": "string",
+        "required": true,
+        "description": "Recipient email address."
+      },
+      "subject": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Email subject."
+      },
+      "body": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Initial plain-text body. Keep it short; edit longer messages in the GUI."
+      }
+    }
+  },
+  {
+    "name": "thunderbird_compose_cc_bcc",
+    "description": "Open a Thunderbird GUI compose window with To, Cc, Bcc, subject, and body prefilled.",
+    "usage": "thunderbird --profile /home/user/.thunderbird/osworld.default -compose \"to='{to}',cc='{cc}',bcc='{bcc}',subject='{subject}',body='{body}'\"",
+    "params": {
+      "to": {
+        "type": "string",
+        "required": true,
+        "description": "Primary recipient email address."
+      },
+      "cc": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Cc recipient email address."
+      },
+      "bcc": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Bcc recipient email address."
+      },
+      "subject": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Email subject."
+      },
+      "body": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Initial plain-text body."
+      }
+    }
+  },
+  {
+    "name": "thunderbird_compose_attachment",
+    "description": "Open a Thunderbird GUI compose window with one attachment path prefilled. Use only for files that already exist on the VM.",
+    "usage": "thunderbird --profile /home/user/.thunderbird/osworld.default -compose \"to='{to}',subject='{subject}',body='{body}',attachment='{attachment_path}'\"",
+    "params": {
+      "to": {
+        "type": "string",
+        "required": true,
+        "description": "Recipient email address."
+      },
+      "subject": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Email subject."
+      },
+      "body": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Initial plain-text body."
+      },
+      "attachment_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to an existing file to attach."
+      }
+    }
+  },
+  {
+    "name": "thunderbird_mailto_email",
+    "description": "Open Thunderbird through a mailto URI, producing a GUI compose window with URL-style fields.",
+    "usage": "thunderbird --profile /home/user/.thunderbird/osworld.default \"mailto:{to}?subject={subject}&body={body}\"",
+    "params": {
+      "to": {
+        "type": "string",
+        "required": true,
+        "description": "Recipient email address."
+      },
+      "subject": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "URL-encoded subject."
+      },
+      "body": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "URL-encoded body."
+      }
+    }
+  },
+  {
+    "name": "thunderbird_xdg_email",
+    "description": "Use the desktop mail handler to open a Thunderbird compose window. This verifies Thunderbird is wired into the GUI as the mail application.",
+    "usage": "xdg-email --subject \"{subject}\" --body \"{body}\" \"{to}\"",
+    "params": {
+      "to": {
+        "type": "string",
+        "required": true,
+        "description": "Recipient email address."
+      },
+      "subject": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Email subject."
+      },
+      "body": {
+        "type": "string",
+        "required": false,
+        "default": "",
+        "description": "Initial plain-text body."
+      }
+    }
+  },
+  {
+    "name": "thunderbird_open_addressbook",
+    "description": "Open Thunderbird's Address Book GUI window.",
+    "usage": "thunderbird --profile /home/user/.thunderbird/osworld.default -addressbook",
+    "params": {}
+  },
+  {
+    "name": "thunderbird_open_calendar",
+    "description": "Open Thunderbird's Calendar GUI tab or window.",
+    "usage": "thunderbird --profile /home/user/.thunderbird/osworld.default -calendar",
+    "params": {}
+  }
+]

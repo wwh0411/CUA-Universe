@@ -1,0 +1,67 @@
+[
+  {
+    "name": "vscode_open",
+    "description": "Open a file, folder, or workspace in the existing VS Code GUI window. Use this to make a target path visible before GUI editing or verification.",
+    "usage": "code --reuse-window <path>"
+  },
+  {
+    "name": "vscode_open_new_window",
+    "description": "Open a file, folder, or workspace in a new VS Code GUI window when the task requires a separate window.",
+    "usage": "code --new-window <path>"
+  },
+  {
+    "name": "vscode_add_folder",
+    "description": "Add a folder to the last active VS Code workspace window.",
+    "usage": "code --add <folder>"
+  },
+  {
+    "name": "vscode_goto",
+    "description": "Open a file in the existing VS Code GUI and move the cursor to a specific line and optional character.",
+    "usage": "code --reuse-window --goto <file>:<line>[:<character>]"
+  },
+  {
+    "name": "vscode_diff",
+    "description": "Open the VS Code diff editor comparing two files in the GUI.",
+    "usage": "code --reuse-window --diff <left_file> <right_file>"
+  },
+  {
+    "name": "vscode_merge",
+    "description": "Open VS Code's three-way merge editor for two modified versions, their base, and a result file.",
+    "usage": "code --reuse-window --merge <path1> <path2> <base> <result>"
+  },
+  {
+    "name": "vscode_wait_file_closed",
+    "description": "Open a path in VS Code and block the terminal until the opened file is closed. Use this only when a task needs terminal synchronization with GUI editing.",
+    "usage": "code --wait <path>"
+  },
+  {
+    "name": "vscode_install_extension",
+    "description": "Install or update a VS Code extension by Marketplace id or local VSIX path.",
+    "usage": "code --install-extension <ext-id|/path/to.vsix>"
+  },
+  {
+    "name": "vscode_uninstall_extension",
+    "description": "Uninstall a VS Code extension by extension identifier.",
+    "usage": "code --uninstall-extension <ext-id>"
+  },
+  {
+    "name": "vscode_list_extensions",
+    "description": "List installed VS Code extensions with versions for verification.",
+    "usage": "code --list-extensions --show-versions"
+  },
+  {
+    "name": "vscode_status",
+    "description": "Print VS Code process usage and diagnostics information.",
+    "usage": "code --status"
+  },
+  {
+    "name": "vscode_open_user_settings_json",
+    "description": "Open the Linux VS Code User settings.json in the existing GUI window for settings tasks.",
+    "usage": "code --reuse-window \"$HOME/.config/Code/User/settings.json\""
+  },
+  {
+    "name": "vscode_open_keybindings_json",
+    "description": "Open the Linux VS Code User keybindings.json in the existing GUI window for keyboard shortcut tasks.",
+    "usage": "code --reuse-window \"$HOME/.config/Code/User/keybindings.json\""
+  }
+]

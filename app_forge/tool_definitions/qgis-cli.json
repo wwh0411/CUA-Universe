@@ -1,0 +1,230 @@
+[
+  {
+    "name": "qgis_app_open",
+    "description": "Open or focus a QGIS project in the visible QGIS Desktop GUI through CLI-Anything.",
+    "usage": "cli-anything-qgis --sync-gui --json project open {project_path}",
+    "params": {}
+  },
+  {
+    "name": "qgis_project_new",
+    "description": "Create a QGIS project through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json project new -o {project_path} --title \"{title}\" --crs {crs}",
+    "params": {}
+  },
+  {
+    "name": "qgis_project_open",
+    "description": "Open an existing QGIS project through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json project open {project_path}",
+    "params": {}
+  },
+  {
+    "name": "qgis_project_info",
+    "description": "Inspect the active QGIS project through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json --project {project_path} project info",
+    "params": {}
+  },
+  {
+    "name": "qgis_project_set_crs",
+    "description": "Set the project CRS through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} project set-crs {crs}",
+    "params": {}
+  },
+  {
+    "name": "qgis_project_save",
+    "description": "Save the active QGIS project through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} project save {output_project_path}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_create_vector",
+    "description": "Create a vector layer in the QGIS project through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer create-vector --name \"{layer_name}\" --geometry {geometry} --crs {crs} {field_args}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_list",
+    "description": "List layers in a QGIS project through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json --project {project_path} layer list",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_info",
+    "description": "Show layer details through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json --project {project_path} layer info \"{layer_name}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_remove",
+    "description": "Remove a layer through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer remove \"{layer_name}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_style_simple",
+    "description": "Apply a simple marker, line, or fill style to a QGIS vector layer through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer style-simple --layer \"{layer_name}\" --color \"{color}\" --size {size} --shape {shape}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_style_graduated",
+    "description": "Apply graduated symbology to a QGIS vector layer using a numeric field through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer style-graduated --layer \"{layer_name}\" --field \"{field}\" --classes {classes} --ramp \"{ramp}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_style_categorized",
+    "description": "Apply categorized symbology to a QGIS vector layer using a field through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer style-categorized --layer \"{layer_name}\" --field \"{field}\" --ramp \"{ramp}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_label_simple",
+    "description": "Enable labels for a QGIS vector layer through CLI-Anything and sync the GUI. Supports --bold, optional --placement (around-point, over-point, line, curved, horizontal, free), and optional --distance in millimeters.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer label-simple --layer \"{layer_name}\" --field \"{field}\" --font-size {font_size} {bold_arg} --placement {placement} --distance {distance}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_label_buffer",
+    "description": "Configure a visible text buffer for an already-labelled QGIS vector layer and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer label-buffer --layer \"{layer_name}\" --size {size_mm} --color \"{color}\" --enabled",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_category_visibility",
+    "description": "Show or hide one category value in a categorized QGIS vector layer and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer category-visibility --layer \"{layer_name}\" --value \"{category_value}\" --hidden",
+    "params": {}
+  },
+  {
+    "name": "qgis_layer_filter_attribute",
+    "description": "Filter a QGIS vector layer by an attribute through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layer filter-attribute --layer \"{layer_name}\" --field \"{field}\" --value \"{value}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_feature_add",
+    "description": "Add a feature to a vector layer through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} feature add --layer \"{layer_name}\" --wkt \"{wkt}\" {attr_args}",
+    "params": {}
+  },
+  {
+    "name": "qgis_feature_add_point",
+    "description": "Add a point feature to a vector layer through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} feature add --layer \"{layer_name}\" --wkt \"POINT({x} {y})\" --attr name=\"{name}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_feature_list",
+    "description": "List features from a vector layer through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json --project {project_path} feature list --layer \"{layer_name}\" --limit {limit}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_create",
+    "description": "Create a print layout through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layout create --name \"{layout_name}\" --page-size {page_size} --orientation {orientation}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_list",
+    "description": "List print layouts through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json --project {project_path} layout list",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_info",
+    "description": "Inspect one print layout through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json --project {project_path} layout info \"{layout_name}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_remove",
+    "description": "Remove a print layout through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layout remove \"{layout_name}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_add_map",
+    "description": "Add a map item to a print layout through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layout add-map --layout \"{layout_name}\" --x {x} --y {y} --width {width} --height {height}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_add_legend",
+    "description": "Add a legend to a QGIS print layout and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layout add-legend --layout \"{layout_name}\" --x {x} --y {y} --width {width} --height {height}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_legend_remove_layer",
+    "description": "Remove a named layer from a QGIS print-layout legend and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layout legend-remove-layer --layout \"{layout_name}\" --layer \"{layer_name}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_add_label",
+    "description": "Add a label item to a print layout through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layout add-label --layout \"{layout_name}\" --text \"{text}\" --x {x} --y {y} --width {width} --height {height} --font-size {font_size}",
+    "params": {}
+  },
+  {
+    "name": "qgis_layout_sync_extent",
+    "description": "Sync a QGIS print layout map item to the current filtered extent through CLI-Anything and sync the GUI.",
+    "usage": "cli-anything-qgis --sync-gui --json --project {project_path} layout sync-extent --layout \"{layout_name}\"",
+    "params": {}
+  },
+  {
+    "name": "qgis_export_presets",
+    "description": "List supported QGIS export backends through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json export presets",
+    "params": {}
+  },
+  {
+    "name": "qgis_export_pdf",
+    "description": "Export a QGIS print layout to PDF through CLI-Anything.",
+    "usage": "cli-anything-qgis --json --project {project_path} export pdf {output_pdf} --layout \"{layout_name}\" --dpi {dpi} --overwrite",
+    "params": {}
+  },
+  {
+    "name": "qgis_export_image",
+    "description": "Export a QGIS print layout to an image through CLI-Anything.",
+    "usage": "cli-anything-qgis --json --project {project_path} export image {output_image} --layout \"{layout_name}\" --dpi {dpi} --overwrite",
+    "params": {}
+  },
+  {
+    "name": "qgis_process_list",
+    "description": "List available QGIS processing algorithms through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json process list",
+    "params": {}
+  },
+  {
+    "name": "qgis_process_help",
+    "description": "Show help for a QGIS processing algorithm through CLI-Anything. Read-only.",
+    "usage": "cli-anything-qgis --json process help {algorithm_id}",
+    "params": {}
+  },
+  {
+    "name": "qgis_process_run",
+    "description": "Run a QGIS processing algorithm through CLI-Anything. Pass parameters as repeated --param KEY=VALUE, for example --param INPUT=stations --param FIELD_NAME=ridership --param OUTPUT=/tmp/stats.html.",
+    "usage": "cli-anything-qgis --json --project {project_path} process run {algorithm_id} {param_args}",
+    "params": {}
+  },
+  {
+    "name": "qgis_session_status",
+    "description": "Show CLI-Anything QGIS session status. Read-only.",
+    "usage": "cli-anything-qgis --json --project {project_path} session status",
+    "params": {}
+  },
+  {
+    "name": "qgis_session_history",
+    "description": "Show recent CLI-Anything QGIS command history. Read-only.",
+    "usage": "cli-anything-qgis --json --project {project_path} session history --limit {limit}",
+    "params": {}
+  },
+  {
+    "name": "qgis_repl",
+    "description": "Start the interactive cli-anything-qgis REPL. Prefer non-interactive tools for automated tasks.",
+    "usage": "cli-anything-qgis --project {project_path} repl",
+    "params": {}
+  }
+]

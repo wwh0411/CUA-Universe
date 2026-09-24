@@ -1,0 +1,50 @@
+# Runtime artifacts and credentials
+.env
+.env.*
+!.env.example
+*.env
+credentials*.yaml
+credentials*.yml
+*credentials*.json
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+
+# Evaluation and rollout outputs
+results/
+rollout_output/
+cli_gym_runs/
+logs/
+*.log
+*.pid
+*.mp4
+
+# VM, Docker, model, and dataset artifacts
+docker_vm_data/
+vm_copies/
+*.qcow2
+*.vmdk
+*.ova
+models/
+data/
+!docs/data/
+!docs/data/**
+cache/
+*.tar.gz
+*.zip
+
+# Small offline CLI harness bundles required by Path-Steer rollout.
+!cache/
+cache/*
+!cache/cli-anything-*.tar.gz
+!cache/click-8.4.2-py3-none-any.whl
+
+# Python and editor state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.idea/
+.vscode/

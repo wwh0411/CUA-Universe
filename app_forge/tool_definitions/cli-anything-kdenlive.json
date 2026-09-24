@@ -1,0 +1,147 @@
+[
+  {
+    "name": "kdenlive_project_info",
+    "description": "Show summary information about the prepared Kdenlive CLI project.",
+    "usage": "cli-anything-kdenlive --json --project <path> project info"
+  },
+  {
+    "name": "kdenlive_project_json",
+    "description": "Print the raw JSON project for inspection or verifier planning.",
+    "usage": "cli-anything-kdenlive --json --project <path> project json"
+  },
+  {
+    "name": "kdenlive_project_save",
+    "description": "Save the current Kdenlive CLI project to disk.",
+    "usage": "cli-anything-kdenlive --json --project <path> project save [path]"
+  },
+  {
+    "name": "kdenlive_project_profiles",
+    "description": "List available Kdenlive video profile presets.",
+    "usage": "cli-anything-kdenlive --json project profiles"
+  },
+  {
+    "name": "kdenlive_bin_import",
+    "description": "Import a video, audio, image, color, or title clip into the media bin.",
+    "usage": "cli-anything-kdenlive --json --project <path> bin import <source> --name <text> --duration <seconds> --type <video|audio|image|color|title>"
+  },
+  {
+    "name": "kdenlive_bin_list",
+    "description": "List all clips in the media bin with ids, names, source paths, durations, and types.",
+    "usage": "cli-anything-kdenlive --json --project <path> bin list"
+  },
+  {
+    "name": "kdenlive_bin_get",
+    "description": "Get detailed information for one media bin clip by id, such as clip0.",
+    "usage": "cli-anything-kdenlive --json --project <path> bin get <clip_id>"
+  },
+  {
+    "name": "kdenlive_timeline_add_track",
+    "description": "Add a video or audio track to the timeline.",
+    "usage": "cli-anything-kdenlive --json --project <path> timeline add-track --name <text> --type <video|audio>"
+  },
+  {
+    "name": "kdenlive_timeline_add_clip",
+    "description": "Place a bin clip onto a timeline track with position and in/out points in seconds.",
+    "usage": "cli-anything-kdenlive --json --project <path> timeline add-clip <track_id> <clip_id> --position <seconds> --in <seconds> --out <seconds>"
+  },
+  {
+    "name": "kdenlive_timeline_remove_clip",
+    "description": "Remove a clip from a timeline track by track id and clip index.",
+    "usage": "cli-anything-kdenlive --json --project <path> timeline remove-clip <track_id> <clip_index>"
+  },
+  {
+    "name": "kdenlive_timeline_trim",
+    "description": "Change the in/out points of a timeline clip to create a trimmed edit.",
+    "usage": "cli-anything-kdenlive --json --project <path> timeline trim <track_id> <clip_index> --in <seconds> --out <seconds>"
+  },
+  {
+    "name": "kdenlive_timeline_split",
+    "description": "Split a timeline clip at a time offset relative to the clip start.",
+    "usage": "cli-anything-kdenlive --json --project <path> timeline split <track_id> <clip_index> <seconds>"
+  },
+  {
+    "name": "kdenlive_timeline_move",
+    "description": "Move a timeline clip to a new position in seconds.",
+    "usage": "cli-anything-kdenlive --json --project <path> timeline move <track_id> <clip_index> <seconds>"
+  },
+  {
+    "name": "kdenlive_timeline_list",
+    "description": "List tracks and timeline clips, including positions, in/out points, and attached filters.",
+    "usage": "cli-anything-kdenlive --json --project <path> timeline list"
+  },
+  {
+    "name": "kdenlive_filter_add",
+    "description": "Add an effect/filter to a timeline clip. Available effects include brightness, contrast, saturation, blur, fade_in_video, fade_out_video, crop, rotate, and speed.",
+    "usage": "cli-anything-kdenlive --json --project <path> filter add <track_id> <clip_index> <filter_name> --param <key=value>"
+  },
+  {
+    "name": "kdenlive_filter_set",
+    "description": "Set a parameter on an existing filter by filter index.",
+    "usage": "cli-anything-kdenlive --json --project <path> filter set <track_id> <clip_index> <filter_index> <param_name> <value>"
+  },
+  {
+    "name": "kdenlive_filter_list",
+    "description": "List filters attached to one timeline clip.",
+    "usage": "cli-anything-kdenlive --json --project <path> filter list <track_id> <clip_index>"
+  },
+  {
+    "name": "kdenlive_filter_available",
+    "description": "List available filter/effect names, optionally filtered by category.",
+    "usage": "cli-anything-kdenlive --json --project <path> filter available [--category <text>]"
+  },
+  {
+    "name": "kdenlive_transition_add",
+    "description": "Add a transition, such as dissolve, wipe, slide, composite, or affine, between two tracks.",
+    "usage": "cli-anything-kdenlive --json --project <path> transition add <type> <track_a> <track_b> --position <seconds> --duration <seconds> --param <key=value>"
+  },
+  {
+    "name": "kdenlive_transition_set",
+    "description": "Set a parameter on an existing transition by transition id.",
+    "usage": "cli-anything-kdenlive --json --project <path> transition set <transition_id> <param_name> <value>"
+  },
+  {
+    "name": "kdenlive_transition_list",
+    "description": "List all transitions in the current project.",
+    "usage": "cli-anything-kdenlive --json --project <path> transition list"
+  },
+  {
+    "name": "kdenlive_guide_add",
+    "description": "Add a timeline guide/marker at a position in seconds with a label.",
+    "usage": "cli-anything-kdenlive --json --project <path> guide add <seconds> --label <text> --type <default|chapter|segment> --comment <text>"
+  },
+  {
+    "name": "kdenlive_guide_list",
+    "description": "List all timeline guides/markers in the project.",
+    "usage": "cli-anything-kdenlive --json --project <path> guide list"
+  },
+  {
+    "name": "kdenlive_export_xml",
+    "description": "Generate the final Kdenlive/MLT XML project file. This should be the final scored artifact.",
+    "usage": "cli-anything-kdenlive --json --project <path> export xml -o <result.kdenlive>"
+  },
+  {
+    "name": "kdenlive_export_presets",
+    "description": "List available render preset metadata for planning export-oriented tasks.",
+    "usage": "cli-anything-kdenlive --json --project <path> export presets"
+  },
+  {
+    "name": "kdenlive_session_status",
+    "description": "Show session status including whether a project is loaded and modified.",
+    "usage": "cli-anything-kdenlive --json --project <path> session status"
+  },
+  {
+    "name": "kdenlive_session_undo",
+    "description": "Undo the last operation in the current project session.",
+    "usage": "cli-anything-kdenlive --json --project <path> session undo"
+  },
+  {
+    "name": "kdenlive_session_redo",
+    "description": "Redo the last undone operation in the current project session.",
+    "usage": "cli-anything-kdenlive --json --project <path> session redo"
+  },
+  {
+    "name": "kdenlive_session_history",
+    "description": "Show the undo/redo history for the current project session.",
+    "usage": "cli-anything-kdenlive --json --project <path> session history"
+  }
+]

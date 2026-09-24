@@ -1,0 +1,158 @@
+[
+  {
+    "name": "godot_engine_version",
+    "description": "Show Godot engine version through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json engine version",
+    "params": {}
+  },
+  {
+    "name": "godot_engine_status",
+    "description": "Check whether the Godot binary is installed through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json engine status",
+    "params": {}
+  },
+  {
+    "name": "godot_editor_open",
+    "description": "Open or focus the Godot editor through CLI-Anything by syncing after a project reimport.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} project reimport",
+    "params": {}
+  },
+  {
+    "name": "godot_project_create",
+    "description": "Create a Godot project through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json project create {project_dir} --name \"{project_name}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_project_info",
+    "description": "Inspect project.godot metadata through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json --project {project_dir} project info",
+    "params": {}
+  },
+  {
+    "name": "godot_project_scenes",
+    "description": "List scene files through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json --project {project_dir} project scenes",
+    "params": {}
+  },
+  {
+    "name": "godot_project_scripts",
+    "description": "List GDScript files through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json --project {project_dir} project scripts",
+    "params": {}
+  },
+  {
+    "name": "godot_project_resources",
+    "description": "List Godot resource files through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json --project {project_dir} project resources",
+    "params": {}
+  },
+  {
+    "name": "godot_project_reimport",
+    "description": "Force Godot to reimport project resources through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} project reimport",
+    "params": {}
+  },
+  {
+    "name": "godot_project_set_setting",
+    "description": "Set a project.godot setting through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} project set-setting \"{key}\" \"{value}\" --section \"{section}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_project_add_input_action",
+    "description": "Add an input action to project.godot through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} project add-input-action \"{action}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_project_add_input_key",
+    "description": "Bind a keyboard key to an input action through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} project add-input-key \"{action}\" \"{key}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_scene_create",
+    "description": "Create a new scene through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} scene create {scene_path} --root-type {root_type} --root-name \"{root_name}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_scene_read",
+    "description": "Read a scene through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json --project {project_dir} scene read {scene_path}",
+    "params": {}
+  },
+  {
+    "name": "godot_scene_add_node",
+    "description": "Add a child node to a scene through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} scene add-node {scene_path} --name \"{node_name}\" --type {node_type} --parent \"{parent}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_scene_set_property",
+    "description": "Set or create a node property in a .tscn scene through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} scene set-property {scene_path} --node \"{node_name}\" --property \"{property_name}\" --value \"{value}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_scene_set_control_layout",
+    "description": "Set Control margin layout values for a node through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} scene set-control-layout {scene_path} --node \"{node_name}\" --left {left} --top {top} --right {right} --bottom {bottom}",
+    "params": {}
+  },
+  {
+    "name": "godot_script_run",
+    "description": "Run a trusted GDScript file through CLI-Anything and sync the editor GUI after disk changes.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} script run {script_path} --timeout {timeout}",
+    "params": {}
+  },
+  {
+    "name": "godot_script_inline",
+    "description": "Run trusted inline GDScript through CLI-Anything and sync the editor GUI after disk changes.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} script inline \"{gdscript_line}\" --timeout {timeout}",
+    "params": {}
+  },
+  {
+    "name": "godot_script_validate",
+    "description": "Validate a GDScript file through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json --project {project_dir} script validate {script_path}",
+    "params": {}
+  },
+  {
+    "name": "godot_script_read",
+    "description": "Read a GDScript file through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json --project {project_dir} script read {script_path}",
+    "params": {}
+  },
+  {
+    "name": "godot_script_write",
+    "description": "Write a GDScript file through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} script write {script_path} \"{content}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_script_append",
+    "description": "Append text to a GDScript file through CLI-Anything and sync the editor GUI.",
+    "usage": "cli-anything-godot --sync-gui --json --project {project_dir} script append {script_path} \"{content}\"",
+    "params": {}
+  },
+  {
+    "name": "godot_export_presets",
+    "description": "List configured export presets through CLI-Anything. Read-only.",
+    "usage": "cli-anything-godot --json --project {project_dir} export presets",
+    "params": {}
+  },
+  {
+    "name": "godot_export_build",
+    "description": "Export a Godot project build through CLI-Anything. Preset is optional.",
+    "usage": "cli-anything-godot --json --project {project_dir} export build --output {output_path}",
+    "params": {}
+  },
+  {
+    "name": "godot_session",
+    "description": "Start the interactive cli-anything-godot REPL/session. Prefer non-interactive tools for automated tasks.",
+    "usage": "cli-anything-godot --project {project_dir} session",
+    "params": {}
+  }
+]

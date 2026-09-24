@@ -1,0 +1,232 @@
+[
+  {
+    "name": "gimp_project_new",
+    "description": "Create a new GIMP CLI project with a blank canvas.",
+    "usage": "cli-anything-gimp --json --project <path> project new --width <int> --height <int> --mode <RGB|RGBA|L|LA> --background <hex> --dpi <int> --name <text> --profile <text> --output <path>"
+  },
+  {
+    "name": "gimp_project_open",
+    "description": "Open an existing GIMP CLI project file (.gimp-cli.json).",
+    "usage": "cli-anything-gimp --json --project <path> project open <path>"
+  },
+  {
+    "name": "gimp_project_save",
+    "description": "Save the current GIMP CLI project to disk.",
+    "usage": "cli-anything-gimp --json --project <path> project save [path]"
+  },
+  {
+    "name": "gimp_project_info",
+    "description": "Show summary information about the current project.",
+    "usage": "cli-anything-gimp --json --project <path> project info"
+  },
+  {
+    "name": "gimp_project_json",
+    "description": "Print the raw JSON of the current project.",
+    "usage": "cli-anything-gimp --json --project <path> project json"
+  },
+  {
+    "name": "gimp_project_profiles",
+    "description": "List available canvas profiles (e.g. HD, 4K, A4).",
+    "usage": "cli-anything-gimp --json --project <path> project profiles"
+  },
+  {
+    "name": "gimp_canvas_resize",
+    "description": "Resize the canvas dimensions without scaling content.",
+    "usage": "cli-anything-gimp --json --project <path> canvas resize --width <int> --height <int> --anchor <center|top-left|top-right|bottom-left|bottom-right|top|bottom|left|right>"
+  },
+  {
+    "name": "gimp_canvas_scale",
+    "description": "Scale the canvas and all layer content proportionally.",
+    "usage": "cli-anything-gimp --json --project <path> canvas scale --width <int> --height <int> --resample <nearest|bilinear|bicubic|lanczos>"
+  },
+  {
+    "name": "gimp_canvas_crop",
+    "description": "Crop the canvas to a specified rectangular region.",
+    "usage": "cli-anything-gimp --json --project <path> canvas crop --left <int> --top <int> --right <int> --bottom <int>"
+  },
+  {
+    "name": "gimp_canvas_mode",
+    "description": "Set the canvas color mode (e.g. RGB, RGBA, grayscale).",
+    "usage": "cli-anything-gimp --json --project <path> canvas mode <RGB|RGBA|L|LA|CMYK|P>"
+  },
+  {
+    "name": "gimp_canvas_dpi",
+    "description": "Set the canvas resolution in DPI.",
+    "usage": "cli-anything-gimp --json --project <path> canvas dpi <int>"
+  },
+  {
+    "name": "gimp_canvas_info",
+    "description": "Show canvas dimensions, mode, DPI, and other properties.",
+    "usage": "cli-anything-gimp --json --project <path> canvas info"
+  },
+  {
+    "name": "gimp_layer_new",
+    "description": "Create a new blank layer and add it to the layer stack.",
+    "usage": "cli-anything-gimp --json --project <path> layer new --name <text> --type <image|text|solid> --width <int> --height <int> --fill <transparent|white|black|hex> --opacity <float> --mode <text> --position <int>"
+  },
+  {
+    "name": "gimp_layer_add_from_file",
+    "description": "Add a new layer from an existing image file.",
+    "usage": "cli-anything-gimp --json --project <path> layer add-from-file <path> --name <text> --position <int> --opacity <float> --mode <text>"
+  },
+  {
+    "name": "gimp_layer_list",
+    "description": "List all layers in the current project with their properties.",
+    "usage": "cli-anything-gimp --json --project <path> layer list"
+  },
+  {
+    "name": "gimp_layer_remove",
+    "description": "Remove a layer from the project by its index.",
+    "usage": "cli-anything-gimp --json --project <path> layer remove <int>"
+  },
+  {
+    "name": "gimp_layer_duplicate",
+    "description": "Duplicate an existing layer by index.",
+    "usage": "cli-anything-gimp --json --project <path> layer duplicate <int>"
+  },
+  {
+    "name": "gimp_layer_move",
+    "description": "Move a layer to a new position in the stack.",
+    "usage": "cli-anything-gimp --json --project <path> layer move <int> --to <int>"
+  },
+  {
+    "name": "gimp_layer_set",
+    "description": "Set a layer property such as name, opacity, visible, mode, or offset.",
+    "usage": "cli-anything-gimp --json --project <path> layer set <int> <name|opacity|visible|mode|offset_x|offset_y> <value>"
+  },
+  {
+    "name": "gimp_layer_flatten",
+    "description": "Flatten all visible layers into a single layer.",
+    "usage": "cli-anything-gimp --json --project <path> layer flatten"
+  },
+  {
+    "name": "gimp_layer_merge_down",
+    "description": "Merge a layer with the layer directly below it.",
+    "usage": "cli-anything-gimp --json --project <path> layer merge-down <int>"
+  },
+  {
+    "name": "gimp_filter_add",
+    "description": "Add a named filter to a layer with optional parameters.",
+    "usage": "cli-anything-gimp --json --project <path> filter add <name> --layer <int> --param <key=value>"
+  },
+  {
+    "name": "gimp_filter_list",
+    "description": "List all filters applied to a specific layer.",
+    "usage": "cli-anything-gimp --json --project <path> filter list --layer <int>"
+  },
+  {
+    "name": "gimp_filter_list_available",
+    "description": "List all available filter names, optionally filtered by category.",
+    "usage": "cli-anything-gimp --json --project <path> filter list-available --category <adjustment|blur|stylize|transform>"
+  },
+  {
+    "name": "gimp_filter_info",
+    "description": "Show details and parameters for a named filter.",
+    "usage": "cli-anything-gimp --json --project <path> filter info <name>"
+  },
+  {
+    "name": "gimp_filter_set",
+    "description": "Set a parameter value on an existing layer filter by index.",
+    "usage": "cli-anything-gimp --json --project <path> filter set <int> <param> <value> --layer <int>"
+  },
+  {
+    "name": "gimp_filter_remove",
+    "description": "Remove a filter from a layer by filter index.",
+    "usage": "cli-anything-gimp --json --project <path> filter remove <int> --layer <int>"
+  },
+  {
+    "name": "gimp_draw_text",
+    "description": "Draw text on a layer at a specified position.",
+    "usage": "cli-anything-gimp --json --project <path> draw text --layer <int> --text <text> --x <int> --y <int> --font <text> --size <int> --color <hex>"
+  },
+  {
+    "name": "gimp_draw_rect",
+    "description": "Draw a filled or outlined rectangle on a layer.",
+    "usage": "cli-anything-gimp --json --project <path> draw rect --layer <int> --x1 <int> --y1 <int> --x2 <int> --y2 <int> --fill <hex> --outline <hex> --width <int>"
+  },
+  {
+    "name": "gimp_export_render",
+    "description": "Render the project and export it to an image file.",
+    "usage": "cli-anything-gimp --json --project <path> export render <path> --format <text> --quality <int> --preset <text> --overwrite"
+  },
+  {
+    "name": "gimp_export_presets",
+    "description": "List all available export presets.",
+    "usage": "cli-anything-gimp --json --project <path> export presets"
+  },
+  {
+    "name": "gimp_export_preset_info",
+    "description": "Show details of a specific export preset by name.",
+    "usage": "cli-anything-gimp --json --project <path> export preset-info <name>"
+  },
+  {
+    "name": "gimp_media_probe",
+    "description": "Analyze an image file and show its format, size, and mode.",
+    "usage": "cli-anything-gimp --json --project <path> media probe <path>"
+  },
+  {
+    "name": "gimp_media_histogram",
+    "description": "Show histogram analysis of an image file.",
+    "usage": "cli-anything-gimp --json --project <path> media histogram <path>"
+  },
+  {
+    "name": "gimp_media_list",
+    "description": "List all media files referenced in the current project.",
+    "usage": "cli-anything-gimp --json --project <path> media list"
+  },
+  {
+    "name": "gimp_media_check",
+    "description": "Check that all media files referenced in the project exist on disk.",
+    "usage": "cli-anything-gimp --json --project <path> media check"
+  },
+  {
+    "name": "gimp_session_undo",
+    "description": "Undo the last operation in the current session.",
+    "usage": "cli-anything-gimp --json --project <path> session undo"
+  },
+  {
+    "name": "gimp_session_redo",
+    "description": "Redo the last undone operation in the current session.",
+    "usage": "cli-anything-gimp --json --project <path> session redo"
+  },
+  {
+    "name": "gimp_session_history",
+    "description": "Show the undo/redo history of the current session.",
+    "usage": "cli-anything-gimp --json --project <path> session history"
+  },
+  {
+    "name": "gimp_session_status",
+    "description": "Show the current session status including active project and state.",
+    "usage": "cli-anything-gimp --json --project <path> session status"
+  },
+  {
+    "name": "gimp_live_status",
+    "description": "Check whether the live GIMP backend server is reachable and attached to an active GUI image.",
+    "usage": "cli-anything-gimp --json --backend live live status"
+  },
+  {
+    "name": "gimp_live_canvas_info",
+    "description": "Show canvas information from the active GIMP GUI image through the live backend.",
+    "usage": "cli-anything-gimp --json --backend live canvas info"
+  },
+  {
+    "name": "gimp_live_layer_list",
+    "description": "List layers from the active GIMP GUI image through the live backend.",
+    "usage": "cli-anything-gimp --json --backend live layer list"
+  },
+  {
+    "name": "gimp_live_draw_text",
+    "description": "Draw text directly into the active GIMP GUI image through the live backend.",
+    "usage": "cli-anything-gimp --json --backend live draw text --layer <int> --text <text> --x <int> --y <int> --font <text> --size <int> --color <hex>"
+  },
+  {
+    "name": "gimp_live_draw_rect",
+    "description": "Draw a filled rectangle directly into the active GIMP GUI image through the live backend.",
+    "usage": "cli-anything-gimp --json --backend live draw rect --layer <int> --x1 <int> --y1 <int> --x2 <int> --y2 <int> --fill <hex>"
+  },
+  {
+    "name": "gimp_live_export_render",
+    "description": "Export the active GIMP GUI image through the live backend.",
+    "usage": "cli-anything-gimp --json --backend live export render <path> --format <text> --overwrite"
+  }
+]

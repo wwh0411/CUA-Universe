@@ -1,0 +1,8 @@
+# Install OSWorld base dependencies first from ../osworld/requirements.txt.
+# These are the additional host-side dependencies used by file-based synthesis.
+docker
+httpx
+loguru
+psutil
+PyYAML
+rich

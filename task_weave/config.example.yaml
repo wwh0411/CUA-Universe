@@ -1,0 +1,32 @@
+# Draw.io file-based synthesis configuration. This file deliberately contains
+# no machine paths or credentials. Set external artifact locations through
+# QCOW2_PATH, EXPLORE_MANIFEST, SETUP_MANIFEST, ROLLOUT_LOG_DIR, and
+# ROLLOUT_OUTPUT_DIR before running it.
+
+app_name: drawio
+mode: split-pipeline
+
+# Uses OPENAI_BASE_URL and KIMI_API_KEY/OPENAI_API_KEY when these are omitted.
+model_name: kimi-k2.5
+api_key: ""
+
+num_screenshots: 12
+window_size: 4
+window_stride: 2
+min_tools_per_chain: 2
+max_tools_per_chain: 4
+max_candidate_chains: 10
+tasks_per_seed: 2
+
+task_support_max_images: 4
+task_support_max_actions: 0
+enable_cli_planning: true
+enable_agent_validation: false
+enable_setup_verification: false
+
+max_parallel_explore_jobs: 4
+max_parallel_synthesis_jobs: 4
+max_parallel_verification_jobs: 4
+explore_vm_ready_timeout: 420
+temperature: 0.7
+max_tokens: 32768

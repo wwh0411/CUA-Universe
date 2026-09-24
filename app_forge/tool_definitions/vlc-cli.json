@@ -1,0 +1,186 @@
+[
+  {
+    "name": "vlc_app_open",
+    "description": "Open or focus the VLC media player GUI without loading a media file. Use this for preference and interface tasks where the user must change VLC settings.",
+    "usage": "VLC_VERBOSE=-1 vlc --no-video-title-show",
+    "params": {}
+  },
+  {
+    "name": "vlc_app_help",
+    "description": "Show VLC command-line help to confirm the installed native binary and supported flags.",
+    "usage": "vlc --help",
+    "params": {}
+  },
+  {
+    "name": "vlc_open_media_file",
+    "description": "Open a local audio or video file in the VLC GUI. Use this to make a seed media file visible and playable before GUI interaction.",
+    "usage": "VLC_VERBOSE=-1 vlc --no-video-title-show \"{media_path}\"",
+    "params": {
+      "media_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to the local media file."
+      }
+    }
+  },
+  {
+    "name": "vlc_open_media_at_time",
+    "description": "Open a local media file in VLC and start playback at a specific time offset. Useful for tasks involving snapshots, scene inspection, or resuming from a known point.",
+    "usage": "VLC_VERBOSE=-1 vlc --no-video-title-show --start-time={start_time_seconds} \"{media_path}\"",
+    "params": {
+      "media_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to the local media file."
+      },
+      "start_time_seconds": {
+        "type": "number",
+        "required": true,
+        "description": "Playback start offset in seconds."
+      }
+    }
+  },
+  {
+    "name": "vlc_play_fullscreen",
+    "description": "Open a local video file in VLC fullscreen mode. Use this when the desired visible state is fullscreen playback.",
+    "usage": "VLC_VERBOSE=-1 vlc --no-video-title-show --fullscreen \"{media_path}\"",
+    "params": {
+      "media_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to the local video file."
+      }
+    }
+  },
+  {
+    "name": "vlc_play_paused_segment",
+    "description": "Open a media file at a start time, stop at an end time, and pause instead of exiting. Useful for framing a target scene before using the GUI snapshot or wallpaper workflow.",
+    "usage": "VLC_VERBOSE=-1 vlc --no-video-title-show --start-time={start_time_seconds} --stop-time={stop_time_seconds} --play-and-pause \"{media_path}\"",
+    "params": {
+      "media_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to the local media file."
+      },
+      "start_time_seconds": {
+        "type": "number",
+        "required": true,
+        "description": "Playback start offset in seconds."
+      },
+      "stop_time_seconds": {
+        "type": "number",
+        "required": true,
+        "description": "Playback stop offset in seconds."
+      }
+    }
+  },
+  {
+    "name": "vlc_open_network_stream",
+    "description": "Open a network media stream URL in the VLC GUI. Use only when the task explicitly asks to play a URL and network access is expected.",
+    "usage": "VLC_VERBOSE=-1 vlc --no-video-title-show \"{url}\"",
+    "params": {
+      "url": {
+        "type": "string",
+        "required": true,
+        "description": "HTTP, HTTPS, HLS, RTSP, or other VLC-supported stream URL."
+      }
+    }
+  },
+  {
+    "name": "vlc_snapshot_frame",
+    "description": "Use native VLC scene output to save a frame from a media file to disk without driving the GUI. After this command, open the output image or verify it exists if visual confirmation is required.",
+    "usage": "mkdir -p \"{output_dir}\" && cvlc --no-audio --no-video-title-show --start-time={start_time_seconds} --stop-time={stop_time_seconds} --video-filter=scene --scene-path=\"{output_dir}\" --scene-prefix=\"{output_prefix}\" --scene-format=png --scene-ratio=1 \"{media_path}\" vlc://quit",
+    "params": {
+      "media_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to the source media file."
+      },
+      "start_time_seconds": {
+        "type": "number",
+        "required": true,
+        "description": "Time offset where frame capture should begin."
+      },
+      "stop_time_seconds": {
+        "type": "number",
+        "required": true,
+        "description": "Time offset where frame capture should stop. Keep this slightly after the start time."
+      },
+      "output_dir": {
+        "type": "string",
+        "required": false,
+        "default": "/home/user/Desktop",
+        "description": "Directory where VLC should write the PNG snapshot."
+      },
+      "output_prefix": {
+        "type": "string",
+        "required": false,
+        "default": "vlc-snapshot",
+        "description": "Filename prefix for the PNG snapshot."
+      }
+    }
+  },
+  {
+    "name": "vlc_convert_audio_mp3",
+    "description": "Convert a local media file to an MP3 audio file using VLC stream output. This is useful for tasks that ask to extract audio from a video or convert an audio seed.",
+    "usage": "cvlc -I dummy \"{input_path}\" --sout \"#transcode{acodec=mp3,ab=192,channels=2,samplerate=44100}:std{access=file,mux=dummy,dst='{output_path}'}\" vlc://quit",
+    "params": {
+      "input_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to the input media file."
+      },
+      "output_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path for the output .mp3 file."
+      }
+    }
+  },
+  {
+    "name": "vlc_convert_audio_wav",
+    "description": "Convert a local audio or video media file to a WAV audio file using VLC stream output. Prefer this for robust audio conversion tasks when a verifier can inspect WAV headers with Python's stdlib wave module.",
+    "usage": "cvlc -I dummy \"{input_path}\" --sout \"#transcode{acodec=s16l,channels=2,samplerate=44100}:std{access=file,mux=wav,dst='{output_path}'}\" vlc://quit",
+    "params": {
+      "input_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to the input media file."
+      },
+      "output_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path for the output .wav file."
+      }
+    }
+  },
+  {
+    "name": "vlc_convert_video_mp4",
+    "description": "Convert a local video file to an MP4 file using VLC stream output. Use this when a task asks for a saved converted copy rather than only visible playback.",
+    "usage": "cvlc -I dummy \"{input_path}\" --sout \"#transcode{vcodec=h264,acodec=mp4a,ab=128,channels=2,samplerate=44100}:std{access=file,mux=mp4,dst='{output_path}'}\" vlc://quit",
+    "params": {
+      "input_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path to the input video file."
+      },
+      "output_path": {
+        "type": "string",
+        "required": true,
+        "description": "Absolute VM path for the output .mp4 file."
+      }
+    }
+  },
+  {
+    "name": "vlc_open_preferences_file",
+    "description": "Open VLC's user configuration file in the default desktop handler for inspection. Prefer the VLC GUI for final setting changes unless the task explicitly permits file editing.",
+    "usage": "xdg-open /home/user/.config/vlc/vlcrc",
+    "params": {}
+  },
+  {
+    "name": "vlc_reset_user_config",
+    "description": "Move the VLC user config aside so VLC starts with default preferences on the next launch. Use only for setup recovery, not as a normal task action.",
+    "usage": "test ! -e /home/user/.config/vlc/vlcrc || mv /home/user/.config/vlc/vlcrc /home/user/.config/vlc/vlcrc.bak",
+    "params": {}
+  }
+]

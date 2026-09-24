@@ -1,0 +1,136 @@
+[
+  {
+    "name": "drawio_project_new",
+    "description": "Create a new empty draw.io diagram file",
+    "usage": "cli-anything-drawio --json project new --preset <letter|a4|...> -o <path>"
+  },
+  {
+    "name": "drawio_project_open",
+    "description": "Open an existing draw.io file and set it as the active project",
+    "usage": "cli-anything-drawio --json project open <path>"
+  },
+  {
+    "name": "drawio_project_save",
+    "description": "Save the current diagram to disk",
+    "usage": "cli-anything-drawio --json --project <path> project save"
+  },
+  {
+    "name": "drawio_project_info",
+    "description": "Show metadata about the current diagram (page count, shape count, etc.)",
+    "usage": "cli-anything-drawio --json --project <path> project info"
+  },
+  {
+    "name": "drawio_project_xml",
+    "description": "Print the raw mxGraph XML of the current diagram",
+    "usage": "cli-anything-drawio --json --project <path> project xml"
+  },
+  {
+    "name": "drawio_shape_add",
+    "description": "Add a shape to the diagram at a specified position. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> shape add <rectangle|rounded|ellipse|diamond|triangle|hexagon|cylinder|cloud|parallelogram|process|document|callout|note|actor|text> --label <text> --x <int> --y <int> --width <int> --height <int> [--page <index>]"
+  },
+  {
+    "name": "drawio_shape_remove",
+    "description": "Remove a shape from the diagram by its ID. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> shape remove <shape_id> [--page <index>]"
+  },
+  {
+    "name": "drawio_shape_list",
+    "description": "List all shapes in the diagram with their IDs, labels, and positions. JSON items use the text field `value` for labels; `label` may be absent. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> shape list [--page <index>]"
+  },
+  {
+    "name": "drawio_shape_label",
+    "description": "Update the text label of an existing shape. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> shape label <shape_id> <text> [--page <index>]"
+  },
+  {
+    "name": "drawio_shape_move",
+    "description": "Move a shape to a new position. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> shape move <shape_id> --x <int> --y <int> [--page <index>]"
+  },
+  {
+    "name": "drawio_shape_resize",
+    "description": "Resize a shape to new dimensions. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> shape resize <shape_id> --width <int> --height <int> [--page <index>]"
+  },
+  {
+    "name": "drawio_shape_style",
+    "description": "Set a single style property on a shape. Call multiple times for multiple properties. Common keys: fillColor, strokeColor, fontColor, fontSize, rounded, dashed, strokeWidth, opacity. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> shape style <shape_id> <key> <value> [--page <index>]",
+    "examples": [
+      "cli-anything-drawio --json --project file.drawio shape style abc123 fillColor \"#FF0000\"",
+      "cli-anything-drawio --json --project file.drawio shape style abc123 strokeColor \"#000000\"",
+      "cli-anything-drawio --json --project file.drawio shape style abc123 strokeWidth 3"
+    ]
+  },
+  {
+    "name": "drawio_connect_add",
+    "description": "Add a connector (edge) between two shapes. Source and target IDs must come from shape list/project info. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> connect add <source_id> <target_id> --label <text> --style <straight|orthogonal|curved|entity-relation> [--page <index>]"
+  },
+  {
+    "name": "drawio_connect_remove",
+    "description": "Remove a connector from the diagram by its ID. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> connect remove <edge_id> [--page <index>]"
+  },
+  {
+    "name": "drawio_connect_label",
+    "description": "Update the label on an existing connector. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> connect label <edge_id> <text> [--page <index>]"
+  },
+  {
+    "name": "drawio_connect_style",
+    "description": "Set a single style property on a connector. Common keys: edgeStyle (orthogonalEdgeStyle, elbowEdgeStyle, entityRelationEdgeStyle), strokeColor, strokeWidth, dashed. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> connect style <edge_id> <key> <value> [--page <index>]",
+    "examples": [
+      "cli-anything-drawio --json --project file.drawio connect style edge1 edgeStyle orthogonalEdgeStyle",
+      "cli-anything-drawio --json --project file.drawio connect style edge1 strokeColor \"#FF0000\""
+    ]
+  },
+  {
+    "name": "drawio_connect_list",
+    "description": "List all connectors in the diagram with their IDs, source, target, and labels. JSON items use the text field `value` for labels; `label` may be absent. Use --page <index> for multi-page diagrams.",
+    "usage": "cli-anything-drawio --json --project <path> connect list [--page <index>]"
+  },
+  {
+    "name": "drawio_page_add",
+    "description": "Add a new page to the diagram. The new page index is page_count - 1 from the JSON result; use that index with --page for shape/connect commands.",
+    "usage": "cli-anything-drawio --json --project <path> page add --name <text>"
+  },
+  {
+    "name": "drawio_page_remove",
+    "description": "Remove a page from the diagram by its index (0-based)",
+    "usage": "cli-anything-drawio --json --project <path> page remove <page_index>"
+  },
+  {
+    "name": "drawio_page_rename",
+    "description": "Rename an existing page by its index (0-based)",
+    "usage": "cli-anything-drawio --json --project <path> page rename <page_index> <new_name>"
+  },
+  {
+    "name": "drawio_page_list",
+    "description": "List all pages in the diagram. JSON output is a list of page objects, not an object with a pages field; use len(data) for page count and data[i].index/data[i].name for page metadata.",
+    "usage": "cli-anything-drawio --json --project <path> page list"
+  },
+  {
+    "name": "drawio_export_render",
+    "description": "Export the diagram to PNG, PDF, or SVG using the draw.io desktop app. If the output file may already exist, pass --overwrite or remove it first.",
+    "usage": "cli-anything-drawio --json --project <path> export render <output_path> -f <png|pdf|svg> [--overwrite]"
+  },
+  {
+    "name": "drawio_session_undo",
+    "description": "Undo the last operation in the current session",
+    "usage": "cli-anything-drawio --json --project <path> session undo"
+  },
+  {
+    "name": "drawio_session_redo",
+    "description": "Redo the last undone operation in the current session",
+    "usage": "cli-anything-drawio --json --project <path> session redo"
+  },
+  {
+    "name": "drawio_session_status",
+    "description": "Show the current session status including undo/redo history",
+    "usage": "cli-anything-drawio --json --project <path> session status"
+  }
+]

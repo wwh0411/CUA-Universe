@@ -1,0 +1,207 @@
+[
+  {
+    "name": "libreoffice_document_new",
+    "description": "Create a new LibreOffice document project (writer, calc, or impress)",
+    "usage": "cli-anything-libreoffice document new --type <writer|calc|impress> --name <text> --profile <text> --output <path>"
+  },
+  {
+    "name": "libreoffice_document_open",
+    "description": "Open an existing LibreOffice CLI project or ODF document into the session",
+    "usage": "cli-anything-libreoffice document open <path>"
+  },
+  {
+    "name": "libreoffice_document_save",
+    "description": "Save the current document to disk",
+    "usage": "cli-anything-libreoffice --project <path> document save [<path>]"
+  },
+  {
+    "name": "libreoffice_document_info",
+    "description": "Show metadata and summary information about the current document",
+    "usage": "cli-anything-libreoffice --project <path> document info"
+  },
+  {
+    "name": "libreoffice_document_profiles",
+    "description": "List available page profiles for new documents",
+    "usage": "cli-anything-libreoffice document profiles"
+  },
+  {
+    "name": "libreoffice_document_json",
+    "description": "Print the raw JSON of the current project to stdout",
+    "usage": "cli-anything-libreoffice --project <path> document json"
+  },
+  {
+    "name": "libreoffice_writer_add_paragraph",
+    "description": "Add a text paragraph to a Writer document with optional formatting. Omit --position to append; only use --position when the exact index comes from a fresh writer list output.",
+    "usage": "cli-anything-libreoffice --project <path> writer add-paragraph --text <text> --position <int> --font-size <text> --bold --italic --alignment <left|center|right|justify>"
+  },
+  {
+    "name": "libreoffice_writer_add_heading",
+    "description": "Add a heading element to a Writer document at a specified level. Omit --position to append; only use --position when the exact index comes from a fresh writer list output.",
+    "usage": "cli-anything-libreoffice --project <path> writer add-heading --text <text> --level <int> --position <int>"
+  },
+  {
+    "name": "libreoffice_writer_add_list",
+    "description": "Add a bullet or numbered list to a Writer document. Pass each list item with a separate --items argument. Omit --position to append; only use --position when the exact index comes from a fresh writer list output.",
+    "usage": "cli-anything-libreoffice --project <path> writer add-list --items <text> [--items <text> ...] --style <bullet|number> --position <int>"
+  },
+  {
+    "name": "libreoffice_writer_add_table",
+    "description": "Add an empty table with specified rows and columns to a Writer document. Omit --position to append; use GUI for precise insertion into existing table-heavy content.",
+    "usage": "cli-anything-libreoffice --project <path> writer add-table --rows <int> --cols <int> --position <int>"
+  },
+  {
+    "name": "libreoffice_writer_table_list",
+    "description": "List Writer tables with zero-based table indexes, content indexes, row/column counts, and a small cell preview. Use this before any precise table row or cell edit.",
+    "usage": "cli-anything-libreoffice --project <path> writer table-list"
+  },
+  {
+    "name": "libreoffice_writer_table_insert_row",
+    "description": "Insert a row into an existing Writer table by zero-based table index. Omit --after-row to append; pass one --value per target column for precise row content.",
+    "usage": "cli-anything-libreoffice --project <path> writer table-insert-row <table_index> --after-row <int> --value <text> [--value <text> ...]"
+  },
+  {
+    "name": "libreoffice_writer_table_set_cell",
+    "description": "Set one Writer table cell by zero-based table, row, and column indexes. Use after libreoffice_writer_table_list when exact table structure matters.",
+    "usage": "cli-anything-libreoffice --project <path> writer table-set-cell <table_index> <row> <col> <text>"
+  },
+  {
+    "name": "libreoffice_writer_table_set_row_background",
+    "description": "Apply a background color to one Writer table row by zero-based table and row indexes, useful for header-row shading such as light gray.",
+    "usage": "cli-anything-libreoffice --project <path> writer table-set-row-background <table_index> <row> --color <hex>"
+  },
+  {
+    "name": "libreoffice_writer_add_page_break",
+    "description": "Insert a page break in a Writer document. Omit --position to append; only use --position when the exact index comes from a fresh writer list output.",
+    "usage": "cli-anything-libreoffice --project <path> writer add-page-break --position <int>"
+  },
+  {
+    "name": "libreoffice_writer_remove",
+    "description": "Remove a whole Writer content item by index. Do not use for table rows/cells or benchmark task synthesis unless the exact content item index is known.",
+    "usage": "cli-anything-libreoffice --project <path> writer remove <index>"
+  },
+  {
+    "name": "libreoffice_writer_list",
+    "description": "List all content items in the current Writer document",
+    "usage": "cli-anything-libreoffice --project <path> writer list"
+  },
+  {
+    "name": "libreoffice_writer_set_text",
+    "description": "Replace the text of a whole content item by index. Prefer GUI for existing paragraph edits in benchmark tasks unless the exact index is known from writer list.",
+    "usage": "cli-anything-libreoffice --project <path> writer set-text <index> <text>"
+  },
+  {
+    "name": "libreoffice_calc_add_sheet",
+    "description": "Add a new sheet to a Calc spreadsheet document",
+    "usage": "cli-anything-libreoffice --project <path> calc add-sheet --name <text> --position <int>"
+  },
+  {
+    "name": "libreoffice_calc_remove_sheet",
+    "description": "Remove a sheet by index from a Calc document",
+    "usage": "cli-anything-libreoffice --project <path> calc remove-sheet <index>"
+  },
+  {
+    "name": "libreoffice_calc_rename_sheet",
+    "description": "Rename a sheet by index in a Calc document",
+    "usage": "cli-anything-libreoffice --project <path> calc rename-sheet <index> <name>"
+  },
+  {
+    "name": "libreoffice_calc_set_cell",
+    "description": "Set the value or formula of a cell in a Calc document",
+    "usage": "cli-anything-libreoffice --project <path> calc set-cell <ref> <value> --type <string|float> --sheet <int> --formula <text>"
+  },
+  {
+    "name": "libreoffice_calc_get_cell",
+    "description": "Get the value of a cell in a Calc document",
+    "usage": "cli-anything-libreoffice --project <path> calc get-cell <ref> --sheet <int>"
+  },
+  {
+    "name": "libreoffice_calc_list_sheets",
+    "description": "List all sheets in the current Calc document",
+    "usage": "cli-anything-libreoffice --project <path> calc list-sheets"
+  },
+  {
+    "name": "libreoffice_impress_add_slide",
+    "description": "Add a new slide to an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress add-slide --title <text> --content <text> --position <int>"
+  },
+  {
+    "name": "libreoffice_impress_remove_slide",
+    "description": "Remove a slide by index from an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress remove-slide <index>"
+  },
+  {
+    "name": "libreoffice_impress_set_content",
+    "description": "Update the title and/or content text of a slide in an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress set-content <index> --title <text> --content <text>"
+  },
+  {
+    "name": "libreoffice_impress_list_slides",
+    "description": "List all slides in the current Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress list-slides"
+  },
+  {
+    "name": "libreoffice_impress_add_element",
+    "description": "Add a positioned element (e.g. text box) to a slide in an Impress presentation",
+    "usage": "cli-anything-libreoffice --project <path> impress add-element <slide_index> --type <text> --text <text> --x <text> --y <text> --width <text> --height <text>"
+  },
+  {
+    "name": "libreoffice_style_create",
+    "description": "Create a new paragraph or text style in the current document",
+    "usage": "cli-anything-libreoffice --project <path> style create <name> --family <paragraph|text> --parent <text> --prop <key=value>"
+  },
+  {
+    "name": "libreoffice_style_modify",
+    "description": "Modify properties of an existing style in the current document",
+    "usage": "cli-anything-libreoffice --project <path> style modify <name> --prop <key=value>"
+  },
+  {
+    "name": "libreoffice_style_list",
+    "description": "List all styles defined in the current document",
+    "usage": "cli-anything-libreoffice --project <path> style list"
+  },
+  {
+    "name": "libreoffice_style_apply",
+    "description": "Apply a named style to a Writer content item by index. Prefer GUI for benchmark tasks because this requires an exact existing-content index.",
+    "usage": "cli-anything-libreoffice --project <path> style apply <style_name> <content_index>"
+  },
+  {
+    "name": "libreoffice_style_remove",
+    "description": "Remove a style by name from the current document",
+    "usage": "cli-anything-libreoffice --project <path> style remove <name>"
+  },
+  {
+    "name": "libreoffice_export_presets",
+    "description": "List all available export presets (odt, ods, odp, html, txt, etc.)",
+    "usage": "cli-anything-libreoffice export presets"
+  },
+  {
+    "name": "libreoffice_export_preset_info",
+    "description": "Show details about a specific export preset",
+    "usage": "cli-anything-libreoffice export preset-info <name>"
+  },
+  {
+    "name": "libreoffice_export_render",
+    "description": "Export the current document to a file using the specified preset",
+    "usage": "cli-anything-libreoffice --project <path> export render <output_path> --preset <text> --overwrite"
+  },
+  {
+    "name": "libreoffice_session_status",
+    "description": "Show the current session status including project path and undo stack depth",
+    "usage": "cli-anything-libreoffice --project <path> session status"
+  },
+  {
+    "name": "libreoffice_session_undo",
+    "description": "Undo the last editing operation. Avoid in synthesized benchmark tasks; use normal GUI undo only during manual recovery.",
+    "usage": "cli-anything-libreoffice --project <path> session undo"
+  },
+  {
+    "name": "libreoffice_session_redo",
+    "description": "Redo the last undone operation",
+    "usage": "cli-anything-libreoffice --project <path> session redo"
+  },
+  {
+    "name": "libreoffice_session_history",
+    "description": "Show the full undo/redo history for the current session. Avoid in synthesized benchmark tasks.",
+    "usage": "cli-anything-libreoffice --project <path> session history"
+  }
+]

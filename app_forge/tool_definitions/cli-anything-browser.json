@@ -1,0 +1,77 @@
+[
+  {
+    "name": "browser_page_open",
+    "description": "Navigate Chrome to a URL and reset the accessibility-tree working directory to root.",
+    "usage": "cli-anything-browser page open <url>"
+  },
+  {
+    "name": "browser_page_reload",
+    "description": "Reload the currently loaded page in Chrome.",
+    "usage": "cli-anything-browser page reload"
+  },
+  {
+    "name": "browser_page_back",
+    "description": "Navigate back one step in the browser history.",
+    "usage": "cli-anything-browser page back"
+  },
+  {
+    "name": "browser_page_forward",
+    "description": "Navigate forward one step in the browser history.",
+    "usage": "cli-anything-browser page forward"
+  },
+  {
+    "name": "browser_page_info",
+    "description": "Show the current page URL and accessibility-tree working directory.",
+    "usage": "cli-anything-browser page info"
+  },
+  {
+    "name": "browser_fs_ls",
+    "description": "List accessible elements (name, role, path) at the given accessibility-tree path, defaulting to the current working directory.",
+    "usage": "cli-anything-browser fs ls [<path>]"
+  },
+  {
+    "name": "browser_fs_cd",
+    "description": "Change the accessibility-tree working directory to the specified path (absolute or relative, supports ..).",
+    "usage": "cli-anything-browser fs cd <path>"
+  },
+  {
+    "name": "browser_fs_cat",
+    "description": "Read and display the full content and properties of an accessibility-tree element at the given path.",
+    "usage": "cli-anything-browser fs cat [<path>]"
+  },
+  {
+    "name": "browser_fs_grep",
+    "description": "Search the accessibility tree for elements whose text matches a pattern, optionally rooted at a specific path.",
+    "usage": "cli-anything-browser fs grep <pattern> [<path>]"
+  },
+  {
+    "name": "browser_fs_pwd",
+    "description": "Print the current working directory path in the accessibility tree.",
+    "usage": "cli-anything-browser fs pwd"
+  },
+  {
+    "name": "browser_act_click",
+    "description": "Click the accessibility-tree element identified by the given path.",
+    "usage": "cli-anything-browser act click <path>"
+  },
+  {
+    "name": "browser_act_type",
+    "description": "Type the specified text into the input element at the given accessibility-tree path.",
+    "usage": "cli-anything-browser act type <path> <text>"
+  },
+  {
+    "name": "browser_session_status",
+    "description": "Display the current session state including URL, working directory, history depth, and daemon mode.",
+    "usage": "cli-anything-browser session status"
+  },
+  {
+    "name": "browser_session_daemon_start",
+    "description": "Start a persistent DOMShell MCP daemon connection for faster repeated commands within the same process.",
+    "usage": "cli-anything-browser session daemon-start"
+  },
+  {
+    "name": "browser_session_daemon_stop",
+    "description": "Stop the persistent DOMShell MCP daemon connection and revert to per-command mode.",
+    "usage": "cli-anything-browser session daemon-stop"
+  }
+]

@@ -1,0 +1,197 @@
+[
+  {
+    "name": "audacity_project_new",
+    "description": "Create a new Audacity project with specified audio settings and save as a .audacity-cli.json file",
+    "usage": "cli-anything-audacity project new --name <text> --sample-rate <int> --bit-depth <int> --channels <int> --output <path>"
+  },
+  {
+    "name": "audacity_project_open",
+    "description": "Open an existing .audacity-cli.json project file into the session",
+    "usage": "cli-anything-audacity project open <path>"
+  },
+  {
+    "name": "audacity_project_save",
+    "description": "Save the current project to disk",
+    "usage": "cli-anything-audacity --project <path> project save [<path>]"
+  },
+  {
+    "name": "audacity_project_info",
+    "description": "Show metadata and summary information about the current project",
+    "usage": "cli-anything-audacity --project <path> project info"
+  },
+  {
+    "name": "audacity_project_settings",
+    "description": "View or update project audio settings (sample rate, bit depth, channels)",
+    "usage": "cli-anything-audacity --project <path> project settings --sample-rate <int> --bit-depth <int> --channels <int>"
+  },
+  {
+    "name": "audacity_project_json",
+    "description": "Print the raw JSON of the current project to stdout",
+    "usage": "cli-anything-audacity --project <path> project json"
+  },
+  {
+    "name": "audacity_track_add",
+    "description": "Add a new audio or label track to the project",
+    "usage": "cli-anything-audacity --project <path> track add --name <text> --type <audio|label> --volume <float> --pan <float>"
+  },
+  {
+    "name": "audacity_track_remove",
+    "description": "Remove a track by index from the project",
+    "usage": "cli-anything-audacity --project <path> track remove <index>"
+  },
+  {
+    "name": "audacity_track_list",
+    "description": "List all tracks in the current project",
+    "usage": "cli-anything-audacity --project <path> track list"
+  },
+  {
+    "name": "audacity_track_set",
+    "description": "Set a property of a track (name, mute, solo, volume, pan)",
+    "usage": "cli-anything-audacity --project <path> track set <index> <prop> <value>"
+  },
+  {
+    "name": "audacity_clip_import",
+    "description": "Probe/import an audio file and show its metadata",
+    "usage": "cli-anything-audacity clip import <path>"
+  },
+  {
+    "name": "audacity_clip_add",
+    "description": "Add an audio clip from a source file to a track at a specified timeline position",
+    "usage": "cli-anything-audacity --project <path> clip add <track_index> <source> --name <text> --start <float> --end <float> --trim-start <float> --trim-end <float> --volume <float>"
+  },
+  {
+    "name": "audacity_clip_remove",
+    "description": "Remove a clip by index from a track",
+    "usage": "cli-anything-audacity --project <path> clip remove <track_index> <clip_index>"
+  },
+  {
+    "name": "audacity_clip_trim",
+    "description": "Trim the start and/or end of a clip on a track",
+    "usage": "cli-anything-audacity --project <path> clip trim <track_index> <clip_index> --trim-start <float> --trim-end <float>"
+  },
+  {
+    "name": "audacity_clip_split",
+    "description": "Split a clip into two parts at a given time position",
+    "usage": "cli-anything-audacity --project <path> clip split <track_index> <clip_index> <split_time>"
+  },
+  {
+    "name": "audacity_clip_move",
+    "description": "Move a clip to a new start time on the timeline",
+    "usage": "cli-anything-audacity --project <path> clip move <track_index> <clip_index> <new_start>"
+  },
+  {
+    "name": "audacity_clip_list",
+    "description": "List all clips on a specified track",
+    "usage": "cli-anything-audacity --project <path> clip list <track_index>"
+  },
+  {
+    "name": "audacity_effect_list_available",
+    "description": "List all available audio effects, optionally filtered by category",
+    "usage": "cli-anything-audacity effect list-available --category <volume|fade|transform|delay|eq|dynamics|generate|restoration>"
+  },
+  {
+    "name": "audacity_effect_info",
+    "description": "Show detailed information and parameters for an effect",
+    "usage": "cli-anything-audacity effect info <name>"
+  },
+  {
+    "name": "audacity_effect_add",
+    "description": "Add an audio effect to a track with optional parameters",
+    "usage": "cli-anything-audacity --project <path> effect add <name> --track <int> --param <key=value>"
+  },
+  {
+    "name": "audacity_effect_remove",
+    "description": "Remove an effect by index from a track",
+    "usage": "cli-anything-audacity --project <path> effect remove <effect_index> --track <int>"
+  },
+  {
+    "name": "audacity_effect_set",
+    "description": "Set a parameter of an effect on a track",
+    "usage": "cli-anything-audacity --project <path> effect set <effect_index> <param> <value> --track <int>"
+  },
+  {
+    "name": "audacity_effect_list",
+    "description": "List all effects applied to a track",
+    "usage": "cli-anything-audacity --project <path> effect list --track <int>"
+  },
+  {
+    "name": "audacity_selection_set",
+    "description": "Set the selection range to a start and end time (in seconds)",
+    "usage": "cli-anything-audacity --project <path> selection set <start> <end>"
+  },
+  {
+    "name": "audacity_selection_all",
+    "description": "Select the entire project duration",
+    "usage": "cli-anything-audacity --project <path> selection all"
+  },
+  {
+    "name": "audacity_selection_none",
+    "description": "Clear the current selection",
+    "usage": "cli-anything-audacity --project <path> selection none"
+  },
+  {
+    "name": "audacity_selection_info",
+    "description": "Show the current selection start and end times",
+    "usage": "cli-anything-audacity --project <path> selection info"
+  },
+  {
+    "name": "audacity_label_add",
+    "description": "Add a label (point or range) at a time position in the project",
+    "usage": "cli-anything-audacity --project <path> label add <start> --end <float> --text <text>"
+  },
+  {
+    "name": "audacity_label_remove",
+    "description": "Remove a label by index from the project",
+    "usage": "cli-anything-audacity --project <path> label remove <index>"
+  },
+  {
+    "name": "audacity_label_list",
+    "description": "List all labels in the current project",
+    "usage": "cli-anything-audacity --project <path> label list"
+  },
+  {
+    "name": "audacity_media_probe",
+    "description": "Analyze an audio file and display its format, duration, and sample properties",
+    "usage": "cli-anything-audacity media probe <path>"
+  },
+  {
+    "name": "audacity_media_check",
+    "description": "Check that all audio files referenced in the project exist on disk",
+    "usage": "cli-anything-audacity --project <path> media check"
+  },
+  {
+    "name": "audacity_export_presets",
+    "description": "List all available export presets (wav, mp3, flac, ogg, aiff, etc.)",
+    "usage": "cli-anything-audacity export presets"
+  },
+  {
+    "name": "audacity_export_preset_info",
+    "description": "Show details about a specific export preset",
+    "usage": "cli-anything-audacity export preset-info <name>"
+  },
+  {
+    "name": "audacity_export_render",
+    "description": "Mix and render the project to an audio file using the specified preset",
+    "usage": "cli-anything-audacity --project <path> export render <output_path> --preset <text> --overwrite --channels <int>"
+  },
+  {
+    "name": "audacity_session_status",
+    "description": "Show the current session status including project path and undo stack depth",
+    "usage": "cli-anything-audacity --project <path> session status"
+  },
+  {
+    "name": "audacity_session_undo",
+    "description": "Undo the last editing operation",
+    "usage": "cli-anything-audacity --project <path> session undo"
+  },
+  {
+    "name": "audacity_session_redo",
+    "description": "Redo the last undone operation",
+    "usage": "cli-anything-audacity --project <path> session redo"
+  },
+  {
+    "name": "audacity_session_history",
+    "description": "Show the full undo/redo history for the current session",
+    "usage": "cli-anything-audacity --project <path> session history"
+  }
+]

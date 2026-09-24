@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskPackage",
+  "type": "object",
+  "required": [
+    "instruction",
+    "seed_id",
+    "seed_resource",
+    "light_setup_spec",
+    "evaluator",
+    "verifier_code"
+  ],
+  "properties": {
+    "instruction": { "type": "string", "minLength": 1 },
+    "why_this_task_fits_this_seed": { "type": "string" },
+    "seed_id": { "type": "string", "minLength": 1 },
+    "seed_resource": {
+      "type": "object",
+      "required": ["local_path", "vm_path", "format"],
+      "properties": {
+        "local_path": { "type": "string", "minLength": 1 },
+        "vm_path": { "type": "string", "minLength": 1 },
+        "launch_vm_path": { "type": "string", "minLength": 1 },
+        "format": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "light_setup_spec": {
+      "$ref": "./light_setup_spec.schema.json"
+    },
+    "evaluator": {
+      "type": "object",
+      "required": ["kind", "entrypoint"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "entrypoint": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "verifier_code": { "type": "string", "minLength": 1 },
+    "task_guidance": { "type": "string" },
+    "result_vm_path": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}

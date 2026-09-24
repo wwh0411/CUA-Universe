@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+
+require_rollout_dependencies() {
+    if ! "$PYTHON_BIN" -c 'import loguru, rich' >/dev/null 2>&1; then
+        echo "Rollout dependencies are missing. Install them with:" >&2
+        echo "  $PYTHON_BIN -m pip install -r $ROOT/task_weave/requirements.txt" >&2
+        exit 1
+    fi
+}
+
+require_mcp_dependencies() {
+    if ! "$PYTHON_BIN" -c 'import wrapt_timeout_decorator' >/dev/null 2>&1; then
+        echo "OSWorld-MCP dependencies are missing. Install them with:" >&2
+        echo "  $PYTHON_BIN -m pip install -r $ROOT/benchmarks/osworld_mcp/requirements.txt" >&2
+        exit 1
+    fi
+}
+
+usage() {
+    cat <<'EOF'
+Usage: ./run <command> [arguments]
+
+Commands:
+  osworld-quickstart  Start the OSWorld environment smoke test.
+  osworld-eval        Run the standard OSWorld multi-environment evaluator.
+  mcp-eval            Run the OSWorld-MCP transfer evaluator.
+  rollout-synthesize  Generate file-based task packages.
+  rollout-verify      Verify materialized file-based task packages.
+  rollout             Run agent rollouts on materialized task packages.
+
+All command-specific arguments are passed through unchanged. Run
+./run <command> --help for its options.
+EOF
+}
+
+command="${1:-help}"
+if [[ $# -gt 0 ]]; then
+    shift
+fi
+
+case "$command" in
+    help|-h|--help)
+        usage
+        ;;
+    osworld-quickstart)
+        cd "$ROOT/osworld"
+        mkdir -p logs
+        exec "$PYTHON_BIN" quickstart.py "$@"
+        ;;
+    osworld-eval)
+        cd "$ROOT/osworld"
+        mkdir -p logs
+        exec "$PYTHON_BIN" scripts/python/run_multienv.py "$@"
+        ;;
+    mcp-eval)
+        cd "$ROOT/benchmarks/osworld_mcp/osworld"
+        mkdir -p logs
+        require_mcp_dependencies
+        exec "$PYTHON_BIN" run_multienv_e2e.py "$@"
+        ;;
+    rollout-synthesize)
+        cd "$ROOT"
+        require_rollout_dependencies
+        exec env PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON_BIN" -m task_weave.synthesis.runners.run_file_based "$@"
+        ;;
+    rollout-verify)
+        cd "$ROOT"
+        require_rollout_dependencies
+        exec env PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON_BIN" -m task_weave.synthesis.runners.run_verify_parallel "$@"
+        ;;
+    rollout)
+        cd "$ROOT"
+        require_rollout_dependencies
+        exec env PYTHONPATH="$ROOT:$ROOT/osworld${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON_BIN" -m path_steer.rollout.run_rollout "$@"
+        ;;
+    *)
+        echo "Unknown command: $command" >&2
+        usage >&2
+        exit 2
+        ;;
+esac

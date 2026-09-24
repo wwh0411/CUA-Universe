@@ -1,0 +1,227 @@
+[
+  {
+    "name": "blender_scene_new",
+    "description": "Create a new Blender scene and save as a .blend-cli.json project file",
+    "usage": "cli-anything-blender scene new --name <text> --profile <text> --resolution-x <int> --resolution-y <int> --engine <CYCLES|EEVEE|WORKBENCH> --samples <int> --fps <int> --output <path>"
+  },
+  {
+    "name": "blender_scene_open",
+    "description": "Open an existing .blend-cli.json scene file into the session",
+    "usage": "cli-anything-blender scene open <path>"
+  },
+  {
+    "name": "blender_scene_save",
+    "description": "Save the current scene to disk",
+    "usage": "cli-anything-blender --project <path> scene save [<path>]"
+  },
+  {
+    "name": "blender_scene_info",
+    "description": "Show metadata and summary information about the current scene",
+    "usage": "cli-anything-blender --project <path> scene info"
+  },
+  {
+    "name": "blender_scene_profiles",
+    "description": "List available scene profiles for new scenes",
+    "usage": "cli-anything-blender scene profiles"
+  },
+  {
+    "name": "blender_scene_json",
+    "description": "Print the raw JSON of the current scene to stdout",
+    "usage": "cli-anything-blender --project <path> scene json"
+  },
+  {
+    "name": "blender_object_add",
+    "description": "Add a 3D primitive object to the scene",
+    "usage": "cli-anything-blender --project <path> object add <cube|sphere|cylinder|cone|plane|torus|monkey|empty> --name <text> --location <x,y,z> --rotation <x,y,z> --scale <x,y,z> --param <key=value> --collection <text>"
+  },
+  {
+    "name": "blender_object_remove",
+    "description": "Remove a 3D object by index from the scene",
+    "usage": "cli-anything-blender --project <path> object remove <index>"
+  },
+  {
+    "name": "blender_object_duplicate",
+    "description": "Duplicate an existing object in the scene",
+    "usage": "cli-anything-blender --project <path> object duplicate <index>"
+  },
+  {
+    "name": "blender_object_transform",
+    "description": "Translate, rotate, or scale an object in the scene",
+    "usage": "cli-anything-blender --project <path> object transform <index> --translate <dx,dy,dz> --rotate <rx,ry,rz> --scale <sx,sy,sz>"
+  },
+  {
+    "name": "blender_object_set",
+    "description": "Set a property of an object (name, visible, location, rotation, scale, parent)",
+    "usage": "cli-anything-blender --project <path> object set <index> <prop> <value>"
+  },
+  {
+    "name": "blender_object_list",
+    "description": "List all objects in the current scene",
+    "usage": "cli-anything-blender --project <path> object list"
+  },
+  {
+    "name": "blender_object_get",
+    "description": "Get detailed information about an object by index",
+    "usage": "cli-anything-blender --project <path> object get <index>"
+  },
+  {
+    "name": "blender_material_create",
+    "description": "Create a new Principled BSDF material with specified color and shading properties",
+    "usage": "cli-anything-blender --project <path> material create --name <text> --color <R,G,B,A> --metallic <float> --roughness <float> --specular <float>"
+  },
+  {
+    "name": "blender_material_assign",
+    "description": "Assign a material to an object by their respective indices",
+    "usage": "cli-anything-blender --project <path> material assign <material_index> <object_index>"
+  },
+  {
+    "name": "blender_material_set",
+    "description": "Set a property of a material (color, metallic, roughness, specular, alpha, etc.)",
+    "usage": "cli-anything-blender --project <path> material set <index> <prop> <value>"
+  },
+  {
+    "name": "blender_material_list",
+    "description": "List all materials in the current scene",
+    "usage": "cli-anything-blender --project <path> material list"
+  },
+  {
+    "name": "blender_material_get",
+    "description": "Get detailed information about a material by index",
+    "usage": "cli-anything-blender --project <path> material get <index>"
+  },
+  {
+    "name": "blender_modifier_list_available",
+    "description": "List all available modifiers, optionally filtered by category (generate, deform)",
+    "usage": "cli-anything-blender modifier list-available --category <generate|deform>"
+  },
+  {
+    "name": "blender_modifier_info",
+    "description": "Show details and parameters for a specific modifier",
+    "usage": "cli-anything-blender modifier info <name>"
+  },
+  {
+    "name": "blender_modifier_add",
+    "description": "Add a modifier to an object",
+    "usage": "cli-anything-blender --project <path> modifier add <modifier_type> --object <int> --name <text> --param <key=value>"
+  },
+  {
+    "name": "blender_modifier_remove",
+    "description": "Remove a modifier by index from an object",
+    "usage": "cli-anything-blender --project <path> modifier remove <modifier_index> --object <int>"
+  },
+  {
+    "name": "blender_modifier_set",
+    "description": "Set a parameter of a modifier on an object",
+    "usage": "cli-anything-blender --project <path> modifier set <modifier_index> <param> <value> --object <int>"
+  },
+  {
+    "name": "blender_modifier_list",
+    "description": "List all modifiers applied to an object",
+    "usage": "cli-anything-blender --project <path> modifier list --object <int>"
+  },
+  {
+    "name": "blender_camera_add",
+    "description": "Add a camera to the scene with specified position and projection type",
+    "usage": "cli-anything-blender --project <path> camera add --name <text> --location <x,y,z> --rotation <x,y,z> --type <PERSP|ORTHO|PANO> --focal-length <float> --active"
+  },
+  {
+    "name": "blender_camera_set",
+    "description": "Set a property of a camera by index",
+    "usage": "cli-anything-blender --project <path> camera set <index> <prop> <value>"
+  },
+  {
+    "name": "blender_camera_set_active",
+    "description": "Set a camera as the active render camera",
+    "usage": "cli-anything-blender --project <path> camera set-active <index>"
+  },
+  {
+    "name": "blender_camera_list",
+    "description": "List all cameras in the current scene",
+    "usage": "cli-anything-blender --project <path> camera list"
+  },
+  {
+    "name": "blender_light_add",
+    "description": "Add a light (point, sun, spot, or area) to the scene",
+    "usage": "cli-anything-blender --project <path> light add <point|sun|spot|area> --name <text> --location <x,y,z> --rotation <x,y,z> --color <R,G,B> --power <float>"
+  },
+  {
+    "name": "blender_light_set",
+    "description": "Set a property of a light (location, rotation, color, power, etc.)",
+    "usage": "cli-anything-blender --project <path> light set <index> <prop> <value>"
+  },
+  {
+    "name": "blender_light_list",
+    "description": "List all lights in the current scene",
+    "usage": "cli-anything-blender --project <path> light list"
+  },
+  {
+    "name": "blender_animation_keyframe",
+    "description": "Set a keyframe on an object property at a specific frame",
+    "usage": "cli-anything-blender --project <path> animation keyframe <object_index> <frame> <prop> <value> --interpolation <CONSTANT|LINEAR|BEZIER>"
+  },
+  {
+    "name": "blender_animation_remove_keyframe",
+    "description": "Remove a keyframe from an object at a specific frame",
+    "usage": "cli-anything-blender --project <path> animation remove-keyframe <object_index> <frame> --prop <text>"
+  },
+  {
+    "name": "blender_animation_frame_range",
+    "description": "Set the animation start and end frame range",
+    "usage": "cli-anything-blender --project <path> animation frame-range <start> <end>"
+  },
+  {
+    "name": "blender_animation_fps",
+    "description": "Set the animation frames per second",
+    "usage": "cli-anything-blender --project <path> animation fps <fps>"
+  },
+  {
+    "name": "blender_animation_list_keyframes",
+    "description": "List keyframes for an object, optionally filtered by property",
+    "usage": "cli-anything-blender --project <path> animation list-keyframes <object_index> --prop <text>"
+  },
+  {
+    "name": "blender_render_settings",
+    "description": "Configure render settings such as engine, resolution, samples, and output format",
+    "usage": "cli-anything-blender --project <path> render settings --engine <CYCLES|EEVEE|WORKBENCH> --resolution-x <int> --resolution-y <int> --samples <int> --format <text> --output-path <path> --preset <text>"
+  },
+  {
+    "name": "blender_render_info",
+    "description": "Show current render settings for the scene",
+    "usage": "cli-anything-blender --project <path> render info"
+  },
+  {
+    "name": "blender_render_presets",
+    "description": "List all available render presets",
+    "usage": "cli-anything-blender render presets"
+  },
+  {
+    "name": "blender_render_execute",
+    "description": "Render the scene by generating and executing a bpy script via Blender",
+    "usage": "cli-anything-blender --project <path> render execute <output_path> --frame <int> --animation --overwrite"
+  },
+  {
+    "name": "blender_render_script",
+    "description": "Generate a bpy Python script for the scene without executing it",
+    "usage": "cli-anything-blender --project <path> render script <output_path> --frame <int> --animation"
+  },
+  {
+    "name": "blender_session_status",
+    "description": "Show the current session status including project path and undo stack depth",
+    "usage": "cli-anything-blender --project <path> session status"
+  },
+  {
+    "name": "blender_session_undo",
+    "description": "Undo the last scene editing operation",
+    "usage": "cli-anything-blender --project <path> session undo"
+  },
+  {
+    "name": "blender_session_redo",
+    "description": "Redo the last undone operation",
+    "usage": "cli-anything-blender --project <path> session redo"
+  },
+  {
+    "name": "blender_session_history",
+    "description": "Show the full undo/redo history for the current session",
+    "usage": "cli-anything-blender --project <path> session history"
+  }
+]

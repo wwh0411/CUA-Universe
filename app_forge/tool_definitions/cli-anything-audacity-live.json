@@ -1,0 +1,82 @@
+[
+  {
+    "name": "audacity_import",
+    "description": "Import an audio file into the live Audacity project as a new track. The waveform appears immediately in the GUI.",
+    "usage": "cli-anything-audacity-live import <path>"
+  },
+  {
+    "name": "audacity_get_info",
+    "description": "Query the live project state as JSON (tracks, clips, or labels) — names, start/end, gain, pan, channels, mute/solo. Use to inspect before editing.",
+    "usage": "cli-anything-audacity-live get-info --type <Tracks|Clips|Labels>"
+  },
+  {
+    "name": "audacity_select_all",
+    "description": "Select all audio across all tracks. Effects and export operate on the current selection.",
+    "usage": "cli-anything-audacity-live select-all"
+  },
+  {
+    "name": "audacity_select_time",
+    "description": "Select a time range [start, end] in seconds, so the next effect applies only to that region.",
+    "usage": "cli-anything-audacity-live select-time <start> <end>"
+  },
+  {
+    "name": "audacity_select_tracks",
+    "description": "Select one or more tracks by 0-based index.",
+    "usage": "cli-anything-audacity-live select-tracks <track> --count <int>"
+  },
+  {
+    "name": "audacity_track_new",
+    "description": "Add a new empty audio track (mono or stereo).",
+    "usage": "cli-anything-audacity-live track-new --type <mono|stereo>"
+  },
+  {
+    "name": "audacity_amplify",
+    "description": "Amplify by a dB amount. With no --start/--end it applies to the whole project; pass a region to amplify just that part.",
+    "usage": "cli-anything-audacity-live amplify --gain-db <float> [--start <s> --end <s>]"
+  },
+  {
+    "name": "audacity_normalize",
+    "description": "Normalize to a target peak level in dB (removes DC offset by default). Applies to the whole project unless a region is given.",
+    "usage": "cli-anything-audacity-live normalize --peak-db <float> [--start <s> --end <s>]"
+  },
+  {
+    "name": "audacity_fade_in",
+    "description": "Apply a linear fade-in. Pass --start/--end to fade a region (e.g. the first 2 seconds); otherwise fades the whole project.",
+    "usage": "cli-anything-audacity-live fade-in [--start <s> --end <s>]"
+  },
+  {
+    "name": "audacity_fade_out",
+    "description": "Apply a linear fade-out. Pass --start/--end to fade a region (e.g. the last 2 seconds); otherwise fades the whole project.",
+    "usage": "cli-anything-audacity-live fade-out [--start <s> --end <s>]"
+  },
+  {
+    "name": "audacity_reverse",
+    "description": "Reverse the selected audio (whole project unless a region is given).",
+    "usage": "cli-anything-audacity-live reverse [--start <s> --end <s>]"
+  },
+  {
+    "name": "audacity_change_pitch",
+    "description": "Change pitch by a percentage without changing tempo (positive raises pitch).",
+    "usage": "cli-anything-audacity-live change-pitch --percent <float> [--start <s> --end <s>]"
+  },
+  {
+    "name": "audacity_change_speed",
+    "description": "Change playback speed by a percentage (also changes pitch).",
+    "usage": "cli-anything-audacity-live change-speed --percent <float> [--start <s> --end <s>]"
+  },
+  {
+    "name": "audacity_label_add",
+    "description": "Add a label at a time position (point label, or a range with --end) on a label track. The label is visible in the GUI.",
+    "usage": "cli-anything-audacity-live label-add <start> [--end <s>] --text <text>"
+  },
+  {
+    "name": "audacity_export",
+    "description": "Mix down and export the project to an audio file (WAV by default). Exports the WHOLE project (selects all first); use --selection-only to export just the current selection.",
+    "usage": "cli-anything-audacity-live export <path> [--channels <1|2>] [--selection-only]"
+  },
+  {
+    "name": "audacity_run",
+    "description": "Escape hatch: send a raw Audacity scripting command (e.g. 'Echo: Delay=0.5 Decay=0.5'). Use only when no dedicated subcommand fits.",
+    "usage": "cli-anything-audacity-live run \"<ScriptingCommand: Param=value>\""
+  }
+]

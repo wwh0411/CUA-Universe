@@ -1,0 +1,52 @@
+[
+  {
+    "name": "libreoffice_document_save",
+    "description": "Save the current Calc spreadsheet to disk",
+    "usage": "cli-anything-libreoffice --project <path> document save [<path>]"
+  },
+  {
+    "name": "libreoffice_document_info",
+    "description": "Show metadata and summary information about the current spreadsheet",
+    "usage": "cli-anything-libreoffice --project <path> document info"
+  },
+  {
+    "name": "libreoffice_calc_list_sheets",
+    "description": "List all sheets in the current Calc document",
+    "usage": "cli-anything-libreoffice --project <path> calc list-sheets"
+  },
+  {
+    "name": "libreoffice_calc_get_cell",
+    "description": "Get the value of a cell in a Calc document",
+    "usage": "cli-anything-libreoffice --project <path> calc get-cell <ref> --sheet <int>"
+  },
+  {
+    "name": "libreoffice_calc_set_cell",
+    "description": "Set an explicit value or formula in a Calc cell",
+    "usage": "cli-anything-libreoffice --project <path> calc set-cell <ref> <value> --type <string|float> --sheet <int> --formula <text>"
+  },
+  {
+    "name": "libreoffice_calc_add_sheet",
+    "description": "Append a new sheet to the end of a Calc spreadsheet document. Do not use this for precise sheet placement.",
+    "usage": "cli-anything-libreoffice --project <path> calc add-sheet --name <text>"
+  },
+  {
+    "name": "libreoffice_calc_rename_sheet",
+    "description": "Rename a sheet by index in a Calc document",
+    "usage": "cli-anything-libreoffice --project <path> calc rename-sheet <index> <name>"
+  },
+  {
+    "name": "libreoffice_export_presets",
+    "description": "List all available LibreOffice export presets",
+    "usage": "cli-anything-libreoffice export presets"
+  },
+  {
+    "name": "libreoffice_export_preset_info",
+    "description": "Show details about a specific export preset",
+    "usage": "cli-anything-libreoffice export preset-info <name>"
+  },
+  {
+    "name": "libreoffice_export_render",
+    "description": "Export the current spreadsheet to a file using the specified preset",
+    "usage": "cli-anything-libreoffice --project <path> export render <output_path> --preset <text> --overwrite"
+  }
+]
