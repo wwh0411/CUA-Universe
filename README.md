@@ -1,65 +1,136 @@
 <div align="center">
 
-# CUA-Universe
+# 💻 CUA-Universe
 
-### A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents
+**A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents**
 
-**Haoting Shi · Wenhao Wang · Weicheng Fang · Yaozhong Liang · Tian Jin · Pengxiang Zhao · Guangyi Liu · Siheng Chen · Yanfeng Wang**
+Haoting Shi · Wenhao Wang · Weicheng Fang · Yaozhong Liang · Tian Jin<br>
+Pengxiang Zhao · Guangyi Liu · Siheng Chen · Yanfeng Wang
 
-[![Paper](https://img.shields.io/badge/arXiv-2609.05374-b31b1b?logo=arxiv)](https://arxiv.org/abs/2609.05374)
-[![Applications](https://img.shields.io/badge/Desktop%20Applications-16-2563eb)](#application-coverage)
-[![Interface](https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-0f766e)](#closed-loop-environment-to-data-pipeline)
+<a href="https://arxiv.org/abs/2609.05374"><img src="https://img.shields.io/badge/arXiv-2609.05374-b31b1b?logo=arxiv&logoColor=white" alt="Paper"></a>
+<a href="#-application-coverage"><img src="https://img.shields.io/badge/Desktop%20Applications-16-2563eb" alt="Applications"></a>
+<a href="#-closed-loop-environment-to-data-pipeline"><img src="https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-0f766e" alt="Interface"></a>
+<a href="#-empirical-gains-higher-success-rate-lower-cost"><img src="https://img.shields.io/badge/Success%20Rate-%2B39.3%20pts-16a34a" alt="Gains"></a>
 
-[Paper](https://arxiv.org/abs/2609.05374)
+<br>
+
+[📄 Paper](https://arxiv.org/abs/2609.05374) &nbsp;·&nbsp;
+[🚀 Setup](#-setup-and-usage) &nbsp;·&nbsp;
+[📈 Results](#-empirical-gains-higher-success-rate-lower-cost) &nbsp;·&nbsp;
+[📚 Citation](#-citation)
 
 </div>
+
+---
 
 <p align="center">
   <img src="assets/cua_universe_overview.png" width="100%" alt="CUA-Universe overview: 16 desktop applications, the App-Forge, Task-Weave, and Path-Steer pipeline, and hybrid GUI+CLI agent gains." />
 </p>
 
-## Closed-loop Environment-to-Data Pipeline
+<p align="center">
+  <sub><b>Figure 1.</b> CUA-Universe turns 16 real desktop applications into hybrid GUI+CLI environments, synthesizes controllable hybrid tasks, and harvests efficient trajectories for post-training.</sub>
+</p>
 
-### 1. App-Forge Environments
+> [!NOTE]
+> **The problem.** Computer-use agents still act mostly through the GUI, producing inefficient trajectories. Real computer work is *hybrid* — visual-state inspection plus precise, high-throughput command-line operations over shared application state.
+>
+> **The bottleneck.** Scalable hybrid environments are scarce, because supporting both GUI and CLI over a real application usually means substantial manual engineering per application.
+
+> [!TIP]
+> **What you get.** One closed loop that takes you from a stock desktop application to verified hybrid trajectories — `App-Forge → Task-Weave → Path-Steer` — plus OSWorld and OSWorld-MCP evaluators to measure the result.
+
+## 📑 Contents
+
+| | |
+| --- | --- |
+| [🔁 Closed-loop Environment-to-Data Pipeline](#-closed-loop-environment-to-data-pipeline) | [📦 Application Coverage](#-application-coverage) |
+| [🔀 Interaction Behavior](#-interaction-behavior) | [📁 Repository Structure](#-repository-structure) |
+| [📈 Empirical Gains](#-empirical-gains-higher-success-rate-lower-cost) | [🚀 Setup and Usage](#-setup-and-usage) |
+
+---
+
+## 🔁 Closed-loop Environment-to-Data Pipeline
+
+```mermaid
+flowchart LR
+  subgraph AF["1 · App-Forge Environments"]
+    direction LR
+    A1[Installer Agent] --> A2[Reproducible VM<br/>+ Metadata] --> A3[Tool Construction]
+  end
+
+  subgraph TW["2 · Task-Weave Task Synthesis"]
+    direction LR
+    B1[Operation<br/>Abstraction] --> B2[Task<br/>Instantiation] --> B3[Agentic Task<br/>Refinement]
+  end
+
+  subgraph PS["3 · Path-Steer Hybrid Rollout"]
+    direction LR
+    C1[Hybrid<br/>Interface] --> C2[Path Steering<br/>Rollouts] --> C3[Traj<br/>Harvesting]
+  end
+
+  AF ==> TW ==> PS
+```
+
+### 🧩 1. App-Forge Environments
 
 `Installer Agent` → `Reproducible VM + Metadata` → `Tool Construction`
 
-### 2. Task-Weave Task Synthesis
+Adapts applications into reproducible VMs and command-line surfaces it *discovers*, *wraps*, or *generates* — scaling to 16 applications.
+
+### 🧵 2. Task-Weave Task Synthesis
 
 `Operation Abstraction` → `Task Instantiation` → `Agentic Task Refinement`
 
-### 3. Path-Steer Hybrid Rollout
+Synthesizes diverse hybrid tasks of controllable difficulty from reusable operations over seed files.
+
+### 🧭 3. Path-Steer Hybrid Rollout
 
 `Hybrid Interface` → `Path Steering Rollouts` → `Traj Harvesting`
 
-## Interaction Behavior
+Steers rollouts along efficient hybrid paths and harvests verified trajectories for post-training.
 
-| Interface | Behavior |
-| --- | --- |
-| **GUI-Only** | Inefficient Interaction |
-| **CLI-Only** | Brittle Scripting |
-| **GUI+CLI Hybrid** | Efficient Orchestration |
+---
 
-## Empirical Gains: Higher Success Rate, Lower Cost
+## 🔀 Interaction Behavior
+
+Training on this data shifts behavior from inefficient GUI interaction and brittle CLI scripting toward effective GUI+CLI orchestration.
+
+| Interface | Behavior | |
+| --- | --- | :---: |
+| **GUI-Only** | Inefficient Interaction | 🖱️ |
+| **CLI-Only** | Brittle Scripting | ⌨️ |
+| **GUI+CLI Hybrid** | Efficient Orchestration | ✨ |
+
+---
+
+## 📈 Empirical Gains: Higher Success Rate, Lower Cost
+
+Our 9B model improves both success and efficiency across all three evaluations.
 
 | Evaluation | Result | Steps | Tokens |
 | --- | ---: | ---: | ---: |
-| **CUA-Verse** | SR **+39.3 pts** | **-37%** | **-60%** |
-| **OSWorld** | SR **+16.8 pts** | **-57%** | **-44%** |
-| **OSWorld-MCP** | Score **+7.84 pts** | **-27%** | **-30%** |
+| **CUA-Verse** | SR **+39.3 pts** | 🟢 **−37%** | 🟢 **−60%** |
+| **OSWorld** | SR **+16.8 pts** | 🟢 **−57%** | 🟢 **−44%** |
+| **OSWorld-MCP** | Score **+7.84 pts** | 🟢 **−27%** | 🟢 **−30%** |
 
-## Application coverage
+<sub>CUA-Verse and OSWorld-MCP are measured against a Qwen3.5-9B base; OSWorld is measured against the GUI-only variant of the same model.</sub>
 
-CUA-Universe scales to 16 real desktop applications across four categories:
+---
+
+## 📦 Application Coverage
+
+CUA-Universe scales to **16** real desktop applications across four categories:
 
 | Category | Applications |
 | --- | --- |
-| **Creative & Interactive** | Blender, Godot, Draw.io, GIMP |
-| **Office & Knowledge** | Zotero, LibreOffice Writer, LibreOffice Calc, LibreOffice Impress |
-| **Media & Playback** | Kdenlive, OBS Studio, Audacity, VLC |
-| **Technical & Web** | QGIS, VS Code, Thunderbird, Chrome |
+| **Creative & Interactive** | Blender · Godot · Draw.io · GIMP |
+| **Office & Knowledge** | Zotero · LibreOffice Writer · LibreOffice Calc · LibreOffice Impress |
+| **Media & Playback** | Kdenlive · OBS Studio · Audacity · VLC |
+| **Technical & Web** | QGIS · VS Code · Thunderbird · Chrome |
 
-## Repository structure
+---
+
+## 📁 Repository Structure
 
 ```text
 CUA-Universe/
@@ -75,9 +146,26 @@ CUA-Universe/
 └── run                            # unified entry point
 ```
 
-The skills under `app_forge/skills/` cover CLI construction, application deployment, and VM launch. Application-level `SKILL.md` files remain inside their CLI packages because they are loaded by the corresponding harnesses.
+<details>
+<summary><b>Where the skills live</b></summary>
 
-## Setup and usage
+<br>
+
+The skills under `app_forge/skills/` cover CLI construction, application deployment, and VM launch:
+
+| Skill | Purpose |
+| --- | --- |
+| `cli-doc-to-tools` | Turn application documentation into tool definitions |
+| `gui-universe-deploy` | Deploy an application into a reproducible VM |
+| `gui-universe-launch` | Launch an application inside the runtime |
+
+Application-level `SKILL.md` files remain inside their CLI packages, because they are loaded by the corresponding harnesses.
+
+</details>
+
+---
+
+## 🚀 Setup and Usage
 
 Install the dependencies required by the component you want to run:
 
@@ -90,15 +178,27 @@ cp .env.example .env
 ./run help
 ```
 
+<details open>
+<summary><b>Command reference</b></summary>
+
+<br>
+
 | Command | Purpose |
 | --- | --- |
+| `./run osworld-quickstart` | Start the OSWorld environment smoke test |
 | `./run rollout-synthesize ...` | Synthesize file-based hybrid tasks |
 | `./run rollout-verify ...` | Verify materialized task packages |
 | `./run rollout ...` | Run hybrid GUI+CLI trajectories |
 | `./run osworld-eval ...` | Evaluate with OSWorld |
 | `./run mcp-eval ...` | Evaluate transfer with OSWorld-MCP |
 
-## Citation
+All command-specific arguments are passed through unchanged — run `./run <command> --help` for its options.
+
+</details>
+
+---
+
+## 📚 Citation
 
 **CUA-Universe: A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents**<br>
 Haoting Shi, Wenhao Wang, Weicheng Fang, Yaozhong Liang, Tian Jin, Pengxiang Zhao, Guangyi Liu, Siheng Chen, and Yanfeng Wang.<br>
@@ -113,6 +213,13 @@ arXiv preprint arXiv:2609.05374, September 4, 2026.
 }
 ```
 
-## Acknowledgements
+---
 
-CUA-Universe builds on the OSWorld desktop environment. The included `benchmarks/osworld_mcp/` directory provides the OSWorld-MCP transfer-evaluation adapter used by the paper.
+## 🙏 Acknowledgements
+
+CUA-Universe builds on the [OSWorld](https://github.com/xlang-ai/OSWorld) desktop environment. The included `benchmarks/osworld_mcp/` directory provides the [OSWorld-MCP](https://github.com/X-PLUG/OSWorld-MCP) transfer-evaluation adapter used by the paper.
+
+<div align="center">
+<br>
+<sub>⭐ If you find CUA-Universe useful, please consider citing the paper.</sub>
+</div>
