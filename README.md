@@ -8,9 +8,6 @@
 
 **A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents**
 
-Haoting Shi · Wenhao Wang · Weicheng Fang · Yaozhong Liang · Tian Jin<br>
-Pengxiang Zhao · Guangyi Liu · Siheng Chen · Yanfeng Wang
-
 <a href="https://arxiv.org/abs/2609.05374"><img src="https://img.shields.io/badge/arXiv-2609.05374-b31b1b?logo=arxiv&logoColor=white" alt="Paper"></a>
 <a href="#-news"><img src="https://img.shields.io/badge/AAAI-2027-0b5cab" alt="AAAI 2027"></a>
 <a href="#-application-coverage"><img src="https://img.shields.io/badge/Desktop%20Applications-16-2563eb" alt="Applications"></a>
