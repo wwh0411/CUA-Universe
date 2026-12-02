@@ -8,6 +8,7 @@ Haoting Shi · Wenhao Wang · Weicheng Fang · Yaozhong Liang · Tian Jin<br>
 Pengxiang Zhao · Guangyi Liu · Siheng Chen · Yanfeng Wang
 
 <a href="https://arxiv.org/abs/2609.05374"><img src="https://img.shields.io/badge/arXiv-2609.05374-b31b1b?logo=arxiv&logoColor=white" alt="Paper"></a>
+<a href="#-news"><img src="https://img.shields.io/badge/AAAI-2027-0b5cab" alt="AAAI 2027"></a>
 <a href="#-application-coverage"><img src="https://img.shields.io/badge/Desktop%20Applications-16-2563eb" alt="Applications"></a>
 <a href="#-closed-loop-environment-to-data-pipeline"><img src="https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-0f766e" alt="Interface"></a>
 <a href="#-empirical-gains-higher-success-rate-lower-cost"><img src="https://img.shields.io/badge/Success%20Rate-%2B39.3%20pts-16a34a" alt="Gains"></a>
@@ -39,13 +40,19 @@ Pengxiang Zhao · Guangyi Liu · Siheng Chen · Yanfeng Wang
 > [!TIP]
 > **What you get.** One closed loop that takes you from a stock desktop application to verified hybrid trajectories — `App-Forge → Task-Weave → Path-Steer` — plus OSWorld and OSWorld-MCP evaluators to measure the result.
 
+## 🗞️ News
+
+- **[AAAI 2027]** 🎉 **CUA-Universe** has been accepted to **AAAI 2027**!
+- **[2026-09-04]** 📄 Paper released on [arXiv](https://arxiv.org/abs/2609.05374) and code open-sourced.
+
 ## 📑 Contents
 
 | | |
 | --- | --- |
-| [🔁 Closed-loop Environment-to-Data Pipeline](#-closed-loop-environment-to-data-pipeline) | [📦 Application Coverage](#-application-coverage) |
-| [🔀 Interaction Behavior](#-interaction-behavior) | [📁 Repository Structure](#-repository-structure) |
-| [📈 Empirical Gains](#-empirical-gains-higher-success-rate-lower-cost) | [🚀 Setup and Usage](#-setup-and-usage) |
+| [🗞️ News](#-news) | [📦 Application Coverage](#-application-coverage) |
+| [🔁 Closed-loop Environment-to-Data Pipeline](#-closed-loop-environment-to-data-pipeline) | [📁 Repository Structure](#-repository-structure) |
+| [🔀 Interaction Behavior](#-interaction-behavior) | [🚀 Setup and Usage](#-setup-and-usage) |
+| [📈 Empirical Gains](#-empirical-gains-higher-success-rate-lower-cost) | [📚 Citation](#-citation) |
 
 ---
 
@@ -202,14 +209,16 @@ All command-specific arguments are passed through unchanged — run `./run <comm
 
 **CUA-Universe: A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents**<br>
 Haoting Shi, Wenhao Wang, Weicheng Fang, Yaozhong Liang, Tian Jin, Pengxiang Zhao, Guangyi Liu, Siheng Chen, and Yanfeng Wang.<br>
-arXiv preprint arXiv:2609.05374, September 4, 2026.
+*Accepted to AAAI 2027* · arXiv preprint [arXiv:2609.05374](https://arxiv.org/abs/2609.05374), September 4, 2026.
 
 ```bibtex
 @article{shi2026cuauniverse,
   title   = {CUA-Universe: A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents},
   author  = {Shi, Haoting and Wang, Wenhao and Fang, Weicheng and Liang, Yaozhong and Jin, Tian and Zhao, Pengxiang and Liu, Guangyi and Chen, Siheng and Wang, Yanfeng},
   journal = {arXiv preprint arXiv:2609.05374},
-  year    = {2026}
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2609.05374},
+  note    = {Accepted to AAAI 2027}
 }
 ```
 
