@@ -1,6 +1,10 @@
 <div align="center">
 
-# 💻 CUA-Universe
+<p align="center">
+  <img src="assets/icon.png" width="180" alt="CUA-Universe Logo" />
+</p>
+
+# CUA-Universe
 
 **A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents**
 
