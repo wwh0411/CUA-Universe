@@ -33,11 +33,13 @@
 ## 🎬 Demo Video
 
 <p align="center">
-  <video src="docs/assets/cua-universe-demo.mp4" poster="docs/assets/cua-universe-poster.jpg" controls width="100%"></video>
+  <a href="https://wwh0411.github.io/CUA-Universe/#film">
+    <img src="docs/assets/cua-universe-preview.webp" width="100%" alt="CUA-Universe 44s Showcase Film: 1 -> 2 -> 4 -> 16 desktop apps (64 live episodes), pipeline & benchmark results" />
+  </a>
 </p>
 
 <p align="center">
-  <sub><b>44s Showcase Film:</b> Hybrid GUI+CLI orchestration scaling from 1 → 2 → 4 concurrent desktop tasks to all 16 desktop applications (64 live episodes), followed by the closed-loop pipeline and benchmark results. (<a href="docs/assets/cua-universe-demo.mp4">Download MP4</a> · <a href="https://wwh0411.github.io/CUA-Universe/#film">Watch on Project Homepage</a>)</sub>
+  <sub><b>44s Showcase Film</b> (inline animated preview — click to watch full 1080p HD with 120 BPM audio on the <a href="https://wwh0411.github.io/CUA-Universe/#film">Project Homepage</a>, or view the raw <a href="docs/assets/cua-universe-demo.mp4">1080p MP4</a>).</sub>
 </p>
 
 ---

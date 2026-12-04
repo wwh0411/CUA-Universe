@@ -130,70 +130,79 @@
           </div>
         </div>
 
-        <!-- Hero Right: Orbital State Core Card -->
+        <!-- Hero Right: Editorial Architecture & Impact Snapshot -->
         <div class="hero-orbital-panel reveal-up delay-2">
-          <div class="holo-card tilt-card">
-            <div class="holo-header">
-              <div class="win-dots"><span></span><span></span><span></span></div>
-              <span class="holo-title">POMDP Shared Application State · <code>s_t</code></span>
-              <span class="holo-live">SYNCED</span>
+          <div class="holo-card">
+            <div class="holo-topbar">
+              <div class="holo-kicker-group">
+                <span class="holo-dot"></span>
+                <span class="holo-kicker">SHARED-STATE POMDP</span>
+              </div>
+              <span class="holo-tag">AAAI 2027</span>
             </div>
 
-            <div class="dual-stream-viz">
-              <div class="stream-node gui-node">
-                <div class="node-tag">𝒜<sub>gui</sub> · Screen Space</div>
-                <div class="node-title">Visual Perception</div>
-                <div class="node-code">pyautogui.click(418, 264)</div>
-                <div class="node-desc">Layout, canvas &amp; viewport grounding</div>
+            <!-- Clean Architectural Dual-Modality Grid -->
+            <div class="arch-diagram">
+              <div class="arch-col arch-gui">
+                <div class="arch-label"><span>GUI</span> · Visual Grounding</div>
+                <div class="arch-title">Screen Perception</div>
+                <p class="arch-desc">Inspects spatial layout, 3D viewports, timelines &amp; live canvas state.</p>
+                <div class="arch-cmd"><code>click(592, 402)</code></div>
               </div>
 
-              <div class="shared-bridge">
-                <div class="bridge-pulse-line"></div>
-                <div class="state-orb">
-                  <div class="orb-ring ring-1"></div>
-                  <div class="orb-ring ring-2"></div>
-                  <span class="orb-core-label">Shared<br/>Artifact</span>
-                </div>
-                <div class="bridge-pulse-line reverse"></div>
+              <div class="arch-divider" aria-hidden="true">
+                <span class="arch-line"></span>
+                <span class="arch-hub">s<sub>t</sub></span>
+                <span class="arch-line"></span>
               </div>
 
-              <div class="stream-node cli-node">
-                <div class="node-tag">𝒜<sub>cli</sub> · 404 Commands</div>
-                <div class="node-title">Programmatic CLI</div>
-                <div class="node-code">cli-anything-* --json</div>
-                <div class="node-desc">Batch, exact &amp; verifiable edits</div>
+              <div class="arch-col arch-cli">
+                <div class="arch-label"><span>CLI</span> · 404 Tools</div>
+                <div class="arch-title">Structured Control</div>
+                <p class="arch-desc">Executes exact batch mutations &amp; deterministic file/API readbacks.</p>
+                <div class="arch-cmd"><code>cli-anything-* --json</code></div>
               </div>
             </div>
 
-            <div class="holo-formula">
-              <span class="formula-label">Formulation</span>
-              <code>τ = (instr, s₀, V) &nbsp;|&nbsp; aₜ ∈ 𝒜<sub>gui</sub> ∪ 𝒜<sub>cli</sub> &nbsp;|&nbsp; V(ζ) ∈ [0, 1]</code>
+            <!-- Single-Line Crisp Formula Strip -->
+            <div class="arch-formula">
+              <span class="af-key">MDP</span>
+              <span class="af-math">τ = (instr, s<sub>0</sub>, V) &nbsp;·&nbsp; a<sub>t</sub> ∈ 𝒜<sub>gui</sub> ∪ 𝒜<sub>cli</sub> &nbsp;·&nbsp; V(ζ) ∈ [0, 1]</span>
             </div>
 
-            <div class="holo-mini-bars">
-              <div class="mini-bar-row">
-                <span class="mb-name">CUA-Verse (Ours 9B)</span>
-                <div class="mb-track">
-                  <div class="mb-fill fill-base" style="width: 18.9%" title="Base Qwen3.5-9B: 0.189"></div>
-                  <div class="mb-fill fill-ours" style="width: 58.2%" title="Ours 9B: 0.582 (+39.3 pts)"></div>
+            <!-- Refined Editorial Benchmark Table -->
+            <div class="arch-metrics">
+              <div class="am-row">
+                <div class="am-head">
+                  <span class="am-name">CUA-Verse <small>160 tasks</small></span>
+                  <span class="am-val"><strong>+39.3 pts</strong> <span>−60% tokens</span></span>
                 </div>
-                <span class="mb-delta">+39.3 pts · −60% tok</span>
+                <div class="am-track">
+                  <div class="am-bar-base" style="width: 18.9%"></div>
+                  <div class="am-bar-gain" style="left: 18.9%; width: 39.3%"></div>
+                </div>
               </div>
-              <div class="mini-bar-row">
-                <span class="mb-name">OSWorld Hybrid SR</span>
-                <div class="mb-track">
-                  <div class="mb-fill fill-base" style="width: 23.4%" title="GUI-Only: 23.4%"></div>
-                  <div class="mb-fill fill-ours" style="width: 40.2%" title="GUI+CLI: 40.2% (+16.8 pts)"></div>
+
+              <div class="am-row">
+                <div class="am-head">
+                  <span class="am-name">OSWorld <small>244 tasks</small></span>
+                  <span class="am-val"><strong>+16.8 pp</strong> <span>−57% steps</span></span>
                 </div>
-                <span class="mb-delta">+16.8 pts · −57% steps</span>
+                <div class="am-track">
+                  <div class="am-bar-base" style="width: 23.4%"></div>
+                  <div class="am-bar-gain" style="left: 23.4%; width: 16.8%"></div>
+                </div>
               </div>
-              <div class="mini-bar-row">
-                <span class="mb-name">OSWorld-MCP Transfer</span>
-                <div class="mb-track">
-                  <div class="mb-fill fill-base" style="width: 20.9%"></div>
-                  <div class="mb-fill fill-ours" style="width: 28.7%"></div>
+
+              <div class="am-row">
+                <div class="am-head">
+                  <span class="am-name">OSWorld-MCP <small>zero-shot</small></span>
+                  <span class="am-val"><strong>+7.84 pts</strong> <span>−30% tokens</span></span>
                 </div>
-                <span class="mb-delta">+7.84 pts · −30% tok</span>
+                <div class="am-track">
+                  <div class="am-bar-base" style="width: 20.9%"></div>
+                  <div class="am-bar-gain" style="left: 20.9%; width: 11.8%"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -263,6 +272,85 @@
               <a href="assets/cua-universe-demo.mp4" download class="film-dl-link">Download MP4 ↗</a>
             </div>
           </div>
+        </div>
+
+        <!-- 4 Real Recorded Hybrid Trajectories (from the opening 4 apps) -->
+        <div class="real-traj-header reveal-up">
+          <span class="section-kicker" data-i18n="traj.kicker">REAL RECORDED TRAJECTORIES · UBUNTU DESKTOP</span>
+          <h3 class="real-traj-title" data-i18n="traj.title">Four Featured Hybrid GUI+CLI Episodes</h3>
+          <p class="real-traj-desc" data-i18n="traj.desc">
+            Inspect the four opening trajectories individually—combining live Ubuntu GUI actions with structured CLI execution and verifiable file outputs.
+          </p>
+        </div>
+
+        <div class="real-traj-grid reveal-up">
+          <article class="traj-card">
+            <div class="traj-video-wrap">
+              <video controls muted loop playsinline preload="metadata" poster="assets/trajectories/01-blender.jpg">
+                <source src="assets/trajectories/01-blender.mp4" type="video/mp4" />
+              </video>
+              <span class="traj-badge traj-blender">Blender · 3D</span>
+            </div>
+            <div class="traj-body">
+              <h4>Duplicate Mesh, Recolor Material &amp; Export FBX</h4>
+              <p>Duplicates <code>Object_2</code> on the plinth via GUI shortcuts, assigns an independent <em>Ceramic / Coral</em> shader via <code>bpy</code> CLI, and verifies dual-mesh FBX export.</p>
+              <div class="traj-steps">
+                <span class="tstep gui">GUI: Shift+D → X → 1.5</span>
+                <span class="tstep cli">CLI: bpy material + export_scene.fbx</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="traj-card">
+            <div class="traj-video-wrap">
+              <video controls muted loop playsinline preload="metadata" poster="assets/trajectories/02-kdenlive.jpg">
+                <source src="assets/trajectories/02-kdenlive.mp4" type="video/mp4" />
+              </video>
+              <span class="traj-badge traj-kdenlive">Kdenlive · Video</span>
+            </div>
+            <div class="traj-body">
+              <h4>Trim Timeline, Add Fade Filters &amp; Lower-Third Title</h4>
+              <p>Inspects canyon footage in the Kdenlive monitor, trims <code>4.5s–12.5s</code>, attaches fade-in/out &amp; title track via <code>cli-anything-kdenlive</code>, and previews playback in GUI.</p>
+              <div class="traj-steps">
+                <span class="tstep gui">GUI: scrub monitor &amp; preview</span>
+                <span class="tstep cli">CLI: timeline trim · filter add</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="traj-card">
+            <div class="traj-video-wrap">
+              <video controls muted loop playsinline preload="metadata" poster="assets/trajectories/03-vlc.jpg">
+                <source src="assets/trajectories/03-vlc.mp4" type="video/mp4" />
+              </video>
+              <span class="traj-badge traj-vlc">VLC · Media</span>
+            </div>
+            <div class="traj-body">
+              <h4>Inspect AVI Streams, Batch Transcode H.264 &amp; Verify</h4>
+              <p>Checks codec metadata in Ubuntu VLC (<code>Ctrl+I</code>), transcodes AVI streams to H.264/AAC MP4 via headless <code>cvlc --sout</code>, and verifies frame-accurate playback.</p>
+              <div class="traj-steps">
+                <span class="tstep gui">GUI: Ctrl+I · drag slider · E step</span>
+                <span class="tstep cli">CLI: cvlc --sout vcodec=h264</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="traj-card">
+            <div class="traj-video-wrap">
+              <video controls muted loop playsinline preload="metadata" poster="assets/trajectories/04-gimp.jpg">
+                <source src="assets/trajectories/04-gimp.mp4" type="video/mp4" />
+              </video>
+              <span class="traj-badge traj-gimp">GIMP · Graphics</span>
+            </div>
+            <div class="traj-body">
+              <h4>Compose Layered Validation Stamp on Rail Ticket</h4>
+              <p>Opens the ticket canvas in GIMP, constructs exact double-line stamp geometry &amp; bold typography via <code>cli-anything-gimp</code>, and verifies layered <code>Artwork.xcf</code> in GUI.</p>
+              <div class="traj-steps">
+                <span class="tstep gui">GUI: File → Open · Fit Window</span>
+                <span class="tstep cli">CLI: draw rect · draw text · save</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

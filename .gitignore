@@ -21,6 +21,7 @@ logs/
 *.pid
 *.mp4
 !docs/assets/cua-universe-demo.mp4
+!docs/assets/trajectories/*.mp4
 
 # VM, Docker, model, and dataset artifacts
 docker_vm_data/
