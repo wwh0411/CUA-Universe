@@ -699,7 +699,7 @@
   function appIconHtml(app, cls = 'app-icon-img') {
     const src = APP_ICON_MAP[app.id] || 'assets/icon.png';
     const darkCls = DARK_ICON_IDS.has(app.id) ? ' icon-halo' : '';
-    return `<img src="${src}" alt="${app.name}" class="${cls}${darkCls}" loading="lazy" />`;
+    return `<img src="${src}" alt="${app.name}" class="${cls}${darkCls}" />`;
   }
 
   function selectApp(appId) {
