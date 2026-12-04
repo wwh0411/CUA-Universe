@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUA-Universe · A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents</title>
+  <meta name="description" content="CUA-Universe turns 16 real desktop applications into reproducible hybrid GUI+CLI environments, synthesizes controllable tasks via Task-Weave, and harvests efficient hybrid trajectories via Path-Steer." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Spotlight Cursor Glow -->
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a href="#top" class="brand-logo" aria-label="CUA-Universe Home">
+        <img src="assets/icon.png" alt="CUA-Universe Logo" class="brand-icon" />
+        <span class="brand-text">CUA-<span>Universe</span></span>
+      <span class="brand-pill">AAAI 2027</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#film" class="nav-link" data-i18n="nav.film">Video</a>
+        <a href="#orchestrator" class="nav-link" data-i18n="nav.simulator">Live Demo</a>
+        <a href="#pipeline" class="nav-link" data-i18n="nav.pipeline">Pipeline</a>
+        <a href="#apps" class="nav-link" data-i18n="nav.apps">16 Apps · 404 Tools</a>
+        <a href="#benchmarks" class="nav-link" data-i18n="nav.benchmarks">Benchmarks</a>
+        <a href="#seeds" class="nav-link" data-i18n="nav.seeds">Seeds &amp; Figures</a>
+        <a href="#quickstart" class="nav-link" data-i18n="nav.quickstart">Quickstart</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch Language">
+          <span class="lang-active" data-lang-ind="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span data-lang-ind="zh">中文</span>
+        </button>
+      <a href="https://github.com/wwh0411/CUA-Universe" target="_blank" rel="noopener" class="nav-cta">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section">
+      <canvas id="universeCanvas" class="universe-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-row reveal-up">
+            <span class="status-badge">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero.badge">Closed-Loop Hybrid Environment-to-Data Pipeline</span>
+            </span>
+            <span class="modality-pill gui-pill">GUI Perception</span>
+            <span class="modality-plus">+</span>
+            <span class="modality-pill cli-pill">CLI Precision</span>
+          </div>
+
+          <h1 class="hero-title reveal-up delay-1">
+            <span class="title-logo-wrap">
+              <img src="assets/icon.png" alt="" class="hero-inline-icon" />
+              <span class="gradient-brand">CUA-Universe</span>
+            </span>
+            <span class="hero-subtitle" data-i18n="hero.subtitle">
+              A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents
+            </span>
+          </h1>
+
+          <p class="hero-lead reveal-up delay-2" data-i18n="hero.lead">
+            Real computer work combines <strong>visual inspection</strong> with <strong>high-throughput command-line execution</strong> over shared state.
+            CUA-Universe adapts <strong>16 real desktop applications</strong> into reproducible hybrid environments (<em>App-Forge</em>), synthesizes grounded compositional tasks (<em>Task-Weave</em>), and harvests verified hybrid trajectories (<em>Path-Steer</em>).
+          </p>
+
+          <!-- Authors & Affiliations -->
+          <div class="authors-block reveal-up delay-2">
+            <div class="authors-list">
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Shi,+H" target="_blank" rel="noopener">Haoting Shi</a><span class="sep">·</span>
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Wang,+W" target="_blank" rel="noopener">Wenhao Wang</a><span class="sep">·</span>
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Fang,+W" target="_blank" rel="noopener">Weicheng Fang</a><span class="sep">·</span>
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Liang,+Y" target="_blank" rel="noopener">Yaozhong Liang</a><span class="sep">·</span>
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Jin,+T" target="_blank" rel="noopener">Tian Jin</a><span class="sep">·</span>
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Zhao,+P" target="_blank" rel="noopener">Pengxiang Zhao</a><span class="sep">·</span>
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Liu,+G" target="_blank" rel="noopener">Guangyi Liu</a><span class="sep">·</span>
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Chen,+S" target="_blank" rel="noopener">Siheng Chen</a><span class="sep">·</span>
+              <a href="https://arxiv.org/search/cs?searchtype=author&query=Wang,+Y" target="_blank" rel="noopener">Yanfeng Wang</a>
+            </div>
+            <div class="affiliations">
+              <span>Shanghai Jiao Tong University</span>
+              <span class="aff-dot">•</span>
+              <span>Zhejiang University</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="hero-cta-group reveal-up delay-3">
+            <a href="https://arxiv.org/abs/2609.05374" target="_blank" rel="noopener" class="btn btn-primary magnet-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span data-i18n="cta.paper">arXiv Paper (2609.05374)</span>
+            </a>
+            <a href="https://github.com/wwh0411/CUA-Universe" target="_blank" rel="noopener" class="btn btn-terminal magnet-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span data-i18n="cta.code">GitHub Code</span>
+            </a>
+            <a href="https://huggingface.co/datasets/tingtingg/CUA-Universe" target="_blank" rel="noopener" class="btn btn-glass magnet-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span data-i18n="cta.dataset">Hugging Face Dataset</span>
+            </a>
+            <a href="#film" class="btn btn-ghost">
+              <span data-i18n="cta.film">▶ Watch Video</span>
+            </a>
+            <a href="#citation" class="btn btn-ghost">
+              <span>BibTeX</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right: Orbital State Core Card -->
+        <div class="hero-orbital-panel reveal-up delay-2">
+          <div class="holo-card tilt-card">
+            <div class="holo-header">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <span class="holo-title">POMDP Shared Application State · <code>s_t</code></span>
+              <span class="holo-live">SYNCED</span>
+            </div>
+
+            <div class="dual-stream-viz">
+              <div class="stream-node gui-node">
+                <div class="node-tag">𝒜<sub>gui</sub> · Screen Space</div>
+                <div class="node-title">Visual Perception</div>
+                <div class="node-code">pyautogui.click(418, 264)</div>
+                <div class="node-desc">Layout, canvas &amp; viewport grounding</div>
+              </div>
+
+              <div class="shared-bridge">
+                <div class="bridge-pulse-line"></div>
+                <div class="state-orb">
+                  <div class="orb-ring ring-1"></div>
+                  <div class="orb-ring ring-2"></div>
+                  <span class="orb-core-label">Shared<br/>Artifact</span>
+                </div>
+                <div class="bridge-pulse-line reverse"></div>
+              </div>
+
+              <div class="stream-node cli-node">
+                <div class="node-tag">𝒜<sub>cli</sub> · 404 Commands</div>
+                <div class="node-title">Programmatic CLI</div>
+                <div class="node-code">cli-anything-* --json</div>
+                <div class="node-desc">Batch, exact &amp; verifiable edits</div>
+              </div>
+            </div>
+
+            <div class="holo-formula">
+              <span class="formula-label">Formulation</span>
+              <code>τ = (instr, s₀, V) &nbsp;|&nbsp; aₜ ∈ 𝒜<sub>gui</sub> ∪ 𝒜<sub>cli</sub> &nbsp;|&nbsp; V(ζ) ∈ [0, 1]</code>
+            </div>
+
+            <div class="holo-mini-bars">
+              <div class="mini-bar-row">
+                <span class="mb-name">CUA-Verse (Ours 9B)</span>
+                <div class="mb-track">
+                  <div class="mb-fill fill-base" style="width: 18.9%" title="Base Qwen3.5-9B: 0.189"></div>
+                  <div class="mb-fill fill-ours" style="width: 58.2%" title="Ours 9B: 0.582 (+39.3 pts)"></div>
+                </div>
+                <span class="mb-delta">+39.3 pts · −60% tok</span>
+              </div>
+              <div class="mini-bar-row">
+                <span class="mb-name">OSWorld Hybrid SR</span>
+                <div class="mb-track">
+                  <div class="mb-fill fill-base" style="width: 23.4%" title="GUI-Only: 23.4%"></div>
+                  <div class="mb-fill fill-ours" style="width: 40.2%" title="GUI+CLI: 40.2% (+16.8 pts)"></div>
+                </div>
+                <span class="mb-delta">+16.8 pts · −57% steps</span>
+              </div>
+              <div class="mini-bar-row">
+                <span class="mb-name">OSWorld-MCP Transfer</span>
+                <div class="mb-track">
+                  <div class="mb-fill fill-base" style="width: 20.9%"></div>
+                  <div class="mb-fill fill-ours" style="width: 28.7%"></div>
+                </div>
+                <span class="mb-delta">+7.84 pts · −30% tok</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact Metrics Counter Strip -->
+      <div class="container">
+        <div class="metrics-ribbon reveal-up delay-3">
+          <div class="metric-tile tilt-card">
+            <div class="metric-num"><span class="counter" data-target="16" data-decimals="0">0</span></div>
+            <div class="metric-label" data-i18n="metric.apps">Real Desktop Apps</div>
+            <div class="metric-sub">8 OSWorld + 8 CUA-Universe</div>
+          </div>
+          <div class="metric-tile tilt-card">
+            <div class="metric-num">~<span class="counter" data-target="404" data-decimals="0">0</span></div>
+            <div class="metric-label" data-i18n="metric.cmds">Agent-Visible CLI Tools</div>
+            <div class="metric-sub">Discovered, wrapped &amp; generated</div>
+          </div>
+          <div class="metric-tile tilt-card">
+            <div class="metric-num"><span class="counter" data-target="4923" data-decimals="0">0</span></div>
+            <div class="metric-label" data-i18n="metric.episodes">Verified Hybrid Episodes</div>
+            <div class="metric-sub">235,408 step records · κ = 0.94</div>
+          </div>
+          <div class="metric-tile accent-cyan tilt-card">
+            <div class="metric-num">+<span class="counter" data-target="39.3" data-decimals="1">0</span><small>pts</small></div>
+            <div class="metric-label" data-i18n="metric.cuaverse">CUA-Verse Score Gain</div>
+            <div class="metric-sub">3.1× Base · −37% steps · −60% tokens</div>
+          </div>
+          <div class="metric-tile accent-emerald tilt-card">
+            <div class="metric-num">+<span class="counter" data-target="16.8" data-decimals="1">0</span><small>pts</small></div>
+            <div class="metric-label" data-i18n="metric.osworld">OSWorld Hybrid Gain</div>
+            <div class="metric-sub">+41 newly solved tasks · 2.35× step gain</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OFFICIAL VIDEO SHOWCASE ==================== -->
+    <section class="section film-section" id="film">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="film.kicker">OFFICIAL SHOWCASE FILM · 16 APPS · 64 LIVE EPISODES</span>
+          <h2 class="section-title" data-i18n="film.title">Watch CUA-Universe Across 16 Real Desktop Apps</h2>
+          <p class="section-desc" data-i18n="film.desc">
+            From a single hybrid GUI+CLI workflow to 4 concurrent desktop tasks and a panoramic 16-app / 64-episode matrix—each stream powered by real recorded actions and live CLI execution, followed by our closed-loop pipeline and benchmark impact.
+          </p>
+        </div>
+
+        <div class="film-stage reveal-up">
+          <div class="film-frame">
+            <video id="showcaseVideo" controls playsinline preload="metadata" poster="assets/cua-universe-poster.jpg">
+              <source src="assets/cua-universe-demo.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+          <div class="film-toolbar">
+            <div class="film-chapters">
+              <button type="button" class="film-chap-btn" data-seek="2.0">00:02 · 1-Up Hybrid</button>
+              <button type="button" class="film-chap-btn" data-seek="5.5">00:06 · 2-Up Split</button>
+              <button type="button" class="film-chap-btn" data-seek="9.5">00:10 · 4-Up Simultaneous</button>
+              <button type="button" class="film-chap-btn" data-seek="19.3">00:20 · 16 Apps / 64 Episodes</button>
+              <button type="button" class="film-chap-btn" data-seek="26.0">00:26 · Pipeline &amp; Figure 1</button>
+              <button type="button" class="film-chap-btn" data-seek="34.6">00:35 · Results &amp; Links</button>
+            </div>
+            <div class="film-actions">
+              <a href="assets/cua-universe-demo.mp4" download class="film-dl-link">Download MP4 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PARADIGM SHIFT & OVERVIEW ==================== -->
+    <section class="section paradigm-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="paradigm.kicker">WHY HYBRID GUI+CLI ORCHESTRATION?</span>
+          <h2 class="section-title" data-i18n="paradigm.title">Breaking the Single-Modality Bottleneck</h2>
+          <p class="section-desc" data-i18n="paradigm.desc">
+            GUI-only agents suffer from tedious element-by-element clicking, while CLI-only scripts go blind on visual layout and live UI state. CUA-Universe trains agents to switch modalities dynamically over the same persistent artifact.
+          </p>
+        </div>
+
+        <div class="paradigm-cards reveal-up">
+          <div class="paradigm-card mode-gui tilt-card">
+            <div class="p-icon">🖱️</div>
+            <div class="p-badge bad">Single Modality</div>
+            <h3>GUI-Only Agents</h3>
+            <p data-i18n="paradigm.guiDesc">Strong visual perception, but brittle and slow on batch edits, deep nested settings, and exact numerical parameters—often exhausting the 60-step budget.</p>
+            <div class="p-trace">
+              <span class="step-dot gui"></span><span class="step-dot gui"></span><span class="step-dot gui"></span><span class="step-dot gui"></span><span class="step-dot gui"></span><span class="step-dot gui"></span><span class="step-dot fail">✕</span>
+              <span class="trace-caption">58.6 avg steps · high token cost</span>
+            </div>
+          </div>
+
+          <div class="paradigm-card mode-cli tilt-card">
+            <div class="p-icon">⌨️</div>
+            <div class="p-badge warn">Single Modality</div>
+            <h3>CLI-Only Scripting</h3>
+            <p data-i18n="paradigm.cliDesc">Fast and exact for structured operations, yet lacks visual perception for spatial layout, 3D camera framing, poster composition, or live GUI state inspection.</p>
+            <div class="p-trace">
+              <span class="step-dot cli"></span><span class="step-dot cli"></span><span class="step-dot fail">?</span>
+              <span class="trace-caption">Blind to viewport &amp; layout state</span>
+            </div>
+          </div>
+
+          <div class="paradigm-card mode-hybrid featured tilt-card">
+            <div class="p-icon">⚡</div>
+            <div class="p-badge good">CUA-Universe</div>
+            <h3>Hybrid GUI+CLI Orchestration</h3>
+            <p data-i18n="paradigm.hybridDesc">Inspects visual context via GUI, drops to structured application CLIs for precise/batch mutations, and verifies persistence across shared application state.</p>
+            <div class="p-trace">
+              <span class="step-dot gui"></span><span class="step-dot cli"></span><span class="step-dot cli"></span><span class="step-dot gui"></span><span class="step-dot ok">✓</span>
+              <span class="trace-caption">3× higher CUA-Verse score · −60% tokens</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE LIVE ORCHESTRATION SIMULATOR ==================== -->
+    <section class="section orchestrator-section" id="orchestrator">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="sim.kicker">INTERACTIVE TRAJECTORY REPLAY</span>
+          <h2 class="section-title" data-i18n="sim.title">Watch GUI+CLI Orchestration in Action</h2>
+          <p class="section-desc" data-i18n="sim.desc">
+            Select a real desktop scenario from the paper to compare how a <strong>GUI-Only baseline</strong> stalls in UI menus while our <strong>CUA-Universe Hybrid Agent</strong> coordinates visual grounding with structured CLI execution.
+          </p>
+        </div>
+
+        <div class="sim-shell reveal-up">
+          <!-- Scenario Tabs & Controls -->
+          <div class="sim-toolbar">
+            <div class="sim-tabs" id="simScenarioTabs" role="tablist">
+              <button class="sim-tab active" data-scenario="vscode" role="tab">
+                <span class="tab-dot"></span>VS Code · Debug Focus Setting
+              </button>
+              <button class="sim-tab" data-scenario="drawio" role="tab">
+                <span class="tab-dot"></span>Draw.io · Flowchart Refactor
+              </button>
+              <button class="sim-tab" data-scenario="vlc" role="tab">
+                <span class="tab-dot"></span>VLC · Video Rotate &amp; Audio FX
+              </button>
+              <button class="sim-tab" data-scenario="audacity" role="tab">
+                <span class="tab-dot"></span>Audacity · Multi-Track Mastering
+              </button>
+            </div>
+
+            <div class="sim-controls">
+              <button class="ctrl-btn" id="simPlayPause" type="button" title="Play / Pause Simulation">
+                <span id="simPlayIcon">⏸</span> <span id="simPlayLabel">Playing</span>
+              </button>
+              <button class="ctrl-btn" id="simRestart" type="button" title="Restart">↺ Replay</button>
+            </div>
+          </div>
+
+          <!-- Task Instruction Banner -->
+          <div class="sim-instruction-bar">
+            <span class="instr-tag">TASK τ</span>
+            <p id="simTaskPrompt">Modify VS Code configuration so the cursor stays focused in the Debug Console on breakpoint hits instead of snapping back to the editor, and verify persistence.</p>
+            <span class="seed-tag" id="simSeedBadge">Seed: Workspace + settings.json</span>
+          </div>
+
+          <!-- Dual Split Stage -->
+          <div class="sim-arena">
+            <!-- Left: GUI-Only Agent -->
+            <div class="sim-pane pane-gui-only">
+              <div class="pane-head">
+                <div>
+                  <span class="pane-badge badge-muted">GUI-Only Baseline</span>
+                  <h4>Screen-Coordinate Trajectory</h4>
+                </div>
+                <div class="pane-counters">
+                  <span class="counter-pill">Steps: <strong id="guiStepCount">0 / 60</strong></span>
+                  <span class="counter-pill">Tokens: <strong id="guiTokenCount">0K</strong></span>
+                  <span class="counter-pill status-pill" id="guiRewardPill">Running</span>
+                </div>
+              </div>
+
+              <div class="mock-desktop" id="guiMockStage">
+                <div class="desktop-topbar">
+                  <span class="win-dots"><i></i><i></i><i></i></span>
+                  <span class="desktop-app-title" id="guiWindowTitle">VS Code — Settings UI</span>
+                </div>
+                <div class="desktop-canvas" id="guiCanvasArea">
+                  <div class="mock-ui-grid" id="guiMockContent"></div>
+                  <!-- Animated Cursor -->
+                  <div class="sim-cursor" id="simCursor">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fb7185" stroke="#fff" stroke-width="1.5"><path d="M4 2l16 11-7 2 4 7-3 1-4-7-6 5z"/></svg>
+                    <span class="cursor-ripple" id="cursorRipple"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-stream" id="guiActionLog" aria-live="polite"></div>
+            </div>
+
+            <!-- Right: CUA-Universe Hybrid Agent -->
+            <div class="sim-pane pane-hybrid">
+              <div class="pane-head">
+                <div>
+                  <span class="pane-badge badge-hybrid">CUA-Universe Hybrid (Ours 9B)</span>
+                  <h4>Shared-State GUI + CLI Orchestration</h4>
+                </div>
+                <div class="pane-counters">
+                  <span class="counter-pill">Steps: <strong id="hybStepCount">0</strong></span>
+                  <span class="counter-pill">Tokens: <strong id="hybTokenCount">0K</strong></span>
+                  <span class="counter-pill status-pill ok" id="hybRewardPill">Orchestrating</span>
+                </div>
+              </div>
+
+              <div class="hybrid-split-screen">
+                <!-- Top mini visual viewport -->
+                <div class="hybrid-gui-view">
+                  <div class="mini-bar">
+                    <span class="mod-chip chip-gui">GUI VIEWPORT</span>
+                    <span class="sync-indicator" id="syncBadge">● Shared File Synced</span>
+                  </div>
+                  <div class="hybrid-visual-state" id="hybridVisualState"></div>
+                </div>
+
+                <!-- Bottom live CLI terminal -->
+                <div class="hybrid-cli-view">
+                  <div class="mini-bar">
+                    <span class="mod-chip chip-cli">EXECUTE_CLI · JSON TOOL SURFACE</span>
+                    <code id="activeToolName">vscode-cli</code>
+                  </div>
+                  <pre class="terminal-screen" id="hybridTerminalScreen"></pre>
+                </div>
+              </div>
+
+              <div class="action-stream" id="hybActionLog" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Step Scrubber Timeline -->
+          <div class="sim-timeline-bar">
+            <span class="tl-label">Orchestration Timeline</span>
+            <div class="tl-steps" id="simTimelineSteps"></div>
+            <button class="paper-fig-btn" type="button" data-lightbox="assets/GUI_CLI.png" data-caption="Paper Figure 8: Real OSWorld VS Code trajectory comparing GUI+CLI (5 CLI + 12 GUI actions, Reward 1) vs. GUI-only (60 steps exhausted, Reward 0).">
+              🔍 View Real Paper Trajectory (Fig. 8)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSED-LOOP PIPELINE ==================== -->
+    <section class="section pipeline-section" id="pipeline">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="pipe.kicker">ARCHITECTURE · CLOSED-LOOP ENVIRONMENT-TO-DATA</span>
+          <h2 class="section-title" data-i18n="pipe.title">App-Forge → Task-Weave → Path-Steer</h2>
+          <p class="section-desc" data-i18n="pipe.desc">
+            Driven by coding and multimodal agents rather than manual per-app engineering, CUA-Universe converts stock desktop applications into continuous generators of verified hybrid tasks and training trajectories on a single commodity CPU server.
+          </p>
+        </div>
+
+        <!-- Animated SVG Particle Flow Architecture -->
+        <div class="pipeline-diagram-wrap reveal-up">
+          <svg class="pipeline-svg" viewBox="0 0 1140 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="App-Forge to Task-Weave to Path-Steer closed-loop flow">
+            <defs>
+              <linearGradient id="pipeGrad1" x1="0" y1="0" x2="1140" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+              <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+
+            <!-- Connecting Highway Curves -->
+            <path d="M 330 115 C 375 115, 385 115, 425 115" stroke="url(#pipeGrad1)" stroke-width="3" stroke-dasharray="7 7" class="flow-dash"/>
+            <path d="M 715 115 C 760 115, 770 115, 810 115" stroke="url(#pipeGrad1)" stroke-width="3" stroke-dasharray="7 7" class="flow-dash"/>
+            <!-- Feedback Post-Training Loop -->
+            <path d="M 970 192 C 970 236, 170 236, 170 192" stroke="url(#pipeGrad1)" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="5 6" class="flow-dash-reverse"/>
+
+            <!-- Animated Energy Packets -->
+            <circle r="5" fill="#38bdf8" filter="url(#glowFilter)">
+              <animateMotion dur="2.4s" repeatCount="indefinite" path="M 330 115 L 425 115"/>
+            </circle>
+            <circle r="5" fill="#a855f7" filter="url(#glowFilter)">
+              <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 715 115 L 810 115"/>
+            </circle>
+            <circle r="4.5" fill="#34d399" filter="url(#glowFilter)">
+              <animateMotion dur="5.2s" repeatCount="indefinite" path="M 970 192 C 970 236, 170 236, 170 192"/>
+            </circle>
+
+            <!-- Stage 1 Box -->
+            <g class="svg-stage" data-stage="0">
+              <rect x="20" y="34" width="310" height="158" rx="18" class="svg-card-bg active-stroke-cyan"/>
+              <text x="44" y="68" class="svg-stage-num" fill="#38bdf8">01 · APP-FORGE</text>
+              <text x="44" y="98" class="svg-stage-title">Agentic Env &amp; CLI Forge</text>
+              <text x="44" y="126" class="svg-stage-sub">Installer Agent → Reproducible VM</text>
+              <text x="44" y="148" class="svg-stage-sub">Discover · Wrap · Generate CLIs</text>
+              <text x="44" y="174" class="svg-stage-meta" fill="#38bdf8">16 Desktop Apps · ~404 Commands</text>
+            </g>
+
+            <!-- Stage 2 Box -->
+            <g class="svg-stage" data-stage="1">
+              <rect x="425" y="34" width="290" height="158" rx="18" class="svg-card-bg active-stroke-violet"/>
+              <text x="449" y="68" class="svg-stage-num" fill="#c084fc">02 · TASK-WEAVE</text>
+              <text x="449" y="98" class="svg-stage-title">Compositional Synthesis</text>
+              <text x="449" y="126" class="svg-stage-sub">Operation Pool → Seed Chains</text>
+              <text x="449" y="148" class="svg-stage-sub">Live ReAct Agent Refinement</text>
+              <text x="449" y="174" class="svg-stage-meta" fill="#c084fc">Authentic Seeds (.blend, .qgz, .aup3…)</text>
+            </g>
+
+            <!-- Stage 3 Box -->
+            <g class="svg-stage" data-stage="2">
+              <rect x="810" y="34" width="310" height="158" rx="18" class="svg-card-bg active-stroke-emerald"/>
+              <text x="834" y="68" class="svg-stage-num" fill="#34d399">03 · PATH-STEER</text>
+              <text x="834" y="98" class="svg-stage-title">Steered Hybrid Rollouts</text>
+              <text x="834" y="126" class="svg-stage-sub">Efficiency Priors + Shared State</text>
+              <text x="834" y="148" class="svg-stage-sub">VLM Judge (Score ≥ 0.75, κ=0.94)</text>
+              <text x="834" y="174" class="svg-stage-meta" fill="#34d399">4,923 Episodes → Qwen3.5-9B LoRA</text>
+            </g>
+
+            <text x="570" y="226" text-anchor="middle" class="svg-loop-caption">Closed-Loop Post-Training Supervision · 32 Concurrent CPU VMs (~1.3 Days on 1× 128-Core Host)</text>
+          </svg>
+        </div>
+
+        <!-- Interactive Stage Deep-Dive Cards -->
+        <div class="pipeline-cards-grid reveal-up">
+          <article class="stage-detail-card stage-cyan tilt-card">
+            <div class="stage-top">
+              <span class="stage-index">STAGE 01</span>
+              <span class="stage-driver">Driven by Codex (GPT-5.6)</span>
+            </div>
+            <h3>App-Forge: Scalable Environment &amp; Tool Construction</h3>
+            <p>An autonomous installer agent provisions isolated copy-on-write VMs (4 vCPU, 4 GB RAM), diagnoses runtime dependencies, and exposes a unified JSON CLI surface synchronized with the live GUI.</p>
+            <ul class="stage-steps-list">
+              <li><strong>Discover</strong> native binaries (<code>blender --python-expr</code>, <code>code</code>, <code>cvlc</code>)</li>
+              <li><strong>Wrap</strong> scripting bridges (<code>bpy</code>, LibreOffice UNO, GIMP Script-Fu, PyQGIS)</li>
+              <li><strong>Generate</strong> bounded agent-native CLIs (<code>cli-anything-*</code>) over project artifacts</li>
+            </ul>
+            <div class="stage-code-chip">app_forge/cli_tools/ · app_forge/tool_definitions/</div>
+          </article>
+
+          <article class="stage-detail-card stage-violet tilt-card">
+            <div class="stage-top">
+              <span class="stage-index">STAGE 02</span>
+              <span class="stage-driver">Driven by Kimi K2.5</span>
+            </div>
+            <h3>Task-Weave: Seed-Grounded Hybrid Task Synthesis</h3>
+            <p>Turns each adapted environment into an inexhaustible source of controllable-difficulty hybrid tasks anchored in authentic, pre-populated project files rather than synthetic prompts.</p>
+            <ul class="stage-steps-list">
+              <li><strong>Operation Abstraction:</strong> Sliding-window mining over parallel exploratory GUI rollouts</li>
+              <li><strong>Task Instantiation:</strong> Composes multi-step chains over real seed metadata <code>s₀</code></li>
+              <li><strong>Agentic Refinement:</strong> Live ReAct agent executes, verifies feasibility, and prunes hallucinations</li>
+            </ul>
+            <div class="stage-code-chip">task_weave/synthesis/ · 5.7 avg abstract tools/task</div>
+          </article>
+
+          <article class="stage-detail-card stage-emerald tilt-card">
+            <div class="stage-top">
+              <span class="stage-index">STAGE 03</span>
+              <span class="stage-driver">VLM Judge (GPT-5.4 · 99.0% Prec.)</span>
+            </div>
+            <h3>Path-Steer: Efficiency-Aware Rollout &amp; Harvesting</h3>
+            <p>Derives lightweight modality priors from each task's operation chain—guiding rollouts to use CLI for precise/batch edits and GUI for visual inspection (prior removed at test time).</p>
+            <ul class="stage-steps-list">
+              <li><strong>Higher Yield &amp; Lower Cost:</strong> Raises Accept Rate <code>0.44 → 0.51</code> (Kimi) &amp; <code>0.45 → 0.54</code> (Seed2.1)</li>
+              <li><strong>Human-Validated Judge:</strong> 97.0% agreement with 3 blind annotators, Cohen's <code>κ = 0.94</code>, 0% hard-failure FP</li>
+              <li><strong>286.6 GB Dataset:</strong> 4,923 episodes / 235,408 steps → LoRA fine-tuning in ~2 days</li>
+            </ul>
+            <div class="stage-code-chip">path_steer/rollout/ · Score threshold ≥ 0.75</div>
+          </article>
+        </div>
+
+        <!-- Paper Overview Figure Showcase -->
+        <div class="figure-banner reveal-up">
+          <div class="fig-banner-head">
+            <div>
+              <span class="fig-tag">Paper Figure 1 · Architecture Overview</span>
+              <h4>End-to-End CUA-Universe Pipeline &amp; Empirical Impact</h4>
+            </div>
+            <button class="btn btn-sm btn-glass" type="button" data-lightbox="assets/Intro1.png" data-caption="Figure 1: Overview of CUA-Universe — 16 real desktop applications, closed-loop App-Forge / Task-Weave / Path-Steer pipeline, and cross-benchmark improvements.">
+              Expand High-Res
+            </button>
+          </div>
+          <div class="paper-img-frame" data-lightbox="assets/Intro1.png" data-caption="Figure 1: Overview of CUA-Universe.">
+            <img src="assets/Intro1.png" alt="CUA-Universe Figure 1 Overview" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 16 APPLICATIONS & 404 CLI EXPLORER ==================== -->
+    <section class="section apps-section" id="apps">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="apps.kicker">ECOSYSTEM · 16 REAL DESKTOP APPLICATIONS</span>
+          <h2 class="section-title" data-i18n="apps.title">Interactive 16-App &amp; 404-Command Registry Explorer</h2>
+          <p class="section-desc" data-i18n="apps.desc">
+            Click any desktop application below to inspect its seed format, CLI backend architecture, real subcommand families from Appendix C, and live JSON invocation syntax.
+          </p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="app-filters reveal-up" id="appFilters">
+          <button class="filter-chip active" data-filter="all">All 16 Apps <span>404 cmds</span></button>
+          <button class="filter-chip" data-filter="extension">CUA-Universe Extensions (8) <span>253 cmds</span></button>
+          <button class="filter-chip" data-filter="osworld">OSWorld Inherited + CLI (8) <span>151 cmds</span></button>
+          <button class="filter-chip" data-filter="Creative & Interactive">Creative &amp; Interactive</button>
+          <button class="filter-chip" data-filter="Office & Knowledge">Office &amp; Knowledge</button>
+          <button class="filter-chip" data-filter="Media & Playback">Media &amp; Playback</button>
+          <button class="filter-chip" data-filter="Technical & Web">Technical &amp; Web</button>
+        </div>
+
+        <div class="apps-explorer-layout reveal-up">
+          <!-- Left Grid of 16 App Cards -->
+          <div class="apps-grid" id="appsGrid"></div>
+
+          <!-- Right Sticky Inspector Drawer -->
+          <aside class="app-inspector" id="appInspector" aria-live="polite">
+            <div class="inspector-top">
+              <div class="insp-icon-wrap" id="inspIcon">🎨</div>
+              <div>
+                <div class="insp-badges">
+                  <span class="insp-origin" id="inspOrigin">CUA-Universe Extension</span>
+                  <span class="insp-seed" id="inspSeed">Seed: .blend</span>
+                </div>
+                <h3 id="inspTitle">Blender</h3>
+                <p class="insp-domain" id="inspDomain">3D Modelling · Creative &amp; Interactive</p>
+              </div>
+              <div class="insp-cmd-count">
+                <strong id="inspCount">45</strong>
+                <span>CLI cmds</span>
+              </div>
+            </div>
+
+            <p class="insp-summary" id="inspSummary"></p>
+
+            <div class="insp-score-bar" id="inspScoreWrap">
+              <div class="insp-score-row">
+                <span id="inspBenchName">CUA-Verse Score</span>
+                <span>Base: <strong id="inspBaseVal">—</strong> → Ours 9B: <strong class="hi-val" id="inspOursVal">—</strong></span>
+              </div>
+              <div class="insp-bar-track">
+                <div class="insp-bar-base" id="inspBarBase"></div>
+                <div class="insp-bar-ours" id="inspBarOurs"></div>
+              </div>
+            </div>
+
+            <div class="insp-families-wrap">
+              <div class="insp-sec-label">Command Families &amp; Tool IDs</div>
+              <div class="insp-families" id="inspFamilies"></div>
+            </div>
+
+            <div class="insp-cli-sample">
+              <div class="insp-sec-label">Example CLI Invocation</div>
+              <pre><code id="inspCliExample"></code></pre>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENCHMARK RESULTS ==================== -->
+    <section class="section benchmarks-section" id="benchmarks">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="bench.kicker">EMPIRICAL EVALUATION · ACCURACY MEETS EFFICIENCY</span>
+          <h2 class="section-title" data-i18n="bench.title">3× Higher Success at a Fraction of the Cost</h2>
+          <p class="section-desc" data-i18n="bench.desc">
+            Fine-tuning Qwen3.5-9B with LoRA on 4,923 CUA-Universe trajectories lifts an open 9B model past proprietary Kimi K2.5 on CUA-Verse, unlocks +41 newly solved tasks on OSWorld, and transfers zero-shot to unseen OSWorld-MCP tools.
+          </p>
+        </div>
+
+        <!-- Benchmark Switcher -->
+        <div class="bench-tabs reveal-up" id="benchTabs" role="tablist">
+          <button class="bench-tab active" data-bench="cuaverse" role="tab">
+            <strong>CUA-Verse</strong>
+            <span>160 Held-Out Hybrid Tasks</span>
+          </button>
+          <button class="bench-tab" data-bench="osworld" role="tab">
+            <strong>OSWorld Transfer</strong>
+            <span>244 Tasks · GUI vs. GUI+CLI</span>
+          </button>
+          <button class="bench-tab" data-bench="mcp" role="tab">
+            <strong>OSWorld-MCP</strong>
+            <span>158 Unseen MCP Tools</span>
+          </button>
+          <button class="bench-tab" data-bench="ablation" role="tab">
+            <strong>Path-Steer &amp; OOD</strong>
+            <span>Steering + Zero-Shot Transfer</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Benchmark Viewport -->
+        <div class="bench-panel reveal-up" id="benchPanel">
+          <div class="bench-grid">
+            <!-- Left: Interactive Animated Bar Chart -->
+            <div class="bench-chart-card">
+              <div class="chart-card-head">
+                <div>
+                  <h3 id="benchChartTitle">CUA-Verse Benchmark Performance</h3>
+                  <p id="benchChartSub">8 desktop apps × 20 held-out hybrid tasks · Scored by GPT-5.4 VLM Judge</p>
+                </div>
+                <div class="metric-selector" id="benchMetricToggle"></div>
+              </div>
+
+              <div class="bars-stage" id="benchBarsStage"></div>
+
+              <div class="chart-legend">
+                <span><i class="lg-dot lg-ours"></i> Ours (Qwen3.5-9B + CUA-Universe LoRA)</span>
+                <span><i class="lg-dot lg-open"></i> Open-Source Models (8B–9B)</span>
+                <span><i class="lg-dot lg-prop"></i> Proprietary Frontier Models</span>
+              </div>
+            </div>
+
+            <!-- Right: Key Insights & Modality Breakdown -->
+            <div class="bench-side-stack">
+              <div class="insight-card" id="benchInsightCard"></div>
+
+              <!-- Paper Heatmap Preview Card -->
+              <div class="heatmap-preview-card">
+                <div class="hm-head">
+                  <span id="hmBadge">Paper Figure 3 · Per-App Breakdown</span>
+                  <button class="btn-text-zoom" id="hmZoomBtn" type="button" data-lightbox="assets/cua-verse.png" data-caption="Figure 3: Application-level performance on the eight CUA-Verse applications.">
+                    Zoom Figure ↗
+                  </button>
+                </div>
+                <div class="hm-img-wrap" id="hmImgTrigger" data-lightbox="assets/cua-verse.png" data-caption="Figure 3: Application-level performance on CUA-Verse.">
+                  <img id="hmPreviewImg" src="assets/cua-verse.png" alt="Per-application benchmark heatmap" loading="lazy" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action-Modality Orchestration Strip (Table 4) -->
+        <div class="modality-strip reveal-up">
+          <div class="ms-info">
+            <span class="section-kicker">APPENDIX A.1 · MODALITY BEHAVIOR ON CUA-VERSE</span>
+            <h3>Orchestration Beats Pure GUI or Blind CLI</h3>
+            <p>Untuned Qwen3.5-9B issues <strong>0.0% CLI actions</strong> (56.2 steps, 0.189 score). CUA-Universe teaches balanced <strong>25.3% CLI + 74.7% GUI</strong> coordination (35.2 steps, <strong>0.582 score</strong>)—while even 100%-CLI GPT-5.5 cannot fully solve visually grounded tasks alone.</p>
+          </div>
+          <div class="ms-pills">
+            <div class="ms-model-box">
+              <span class="ms-name">Qwen3.5-9B (Base)</span>
+              <div class="ms-split-bar"><span style="width:0%"></span></div>
+              <div class="ms-meta"><span>0.0% CLI</span><span>Score 0.189</span></div>
+            </div>
+            <div class="ms-model-box">
+              <span class="ms-name">EvoCUA-8B</span>
+              <div class="ms-split-bar"><span style="width:3%"></span></div>
+              <div class="ms-meta"><span>3.0% CLI</span><span>Score 0.330</span></div>
+            </div>
+            <div class="ms-model-box highlight">
+              <span class="ms-name">Ours (9B Hybrid)</span>
+              <div class="ms-split-bar"><span style="width:25.3%"></span></div>
+              <div class="ms-meta"><span>25.3% CLI · 74.7% GUI</span><strong>Score 0.582</strong></div>
+            </div>
+            <div class="ms-model-box">
+              <span class="ms-name">Kimi K2.5 (Teacher)</span>
+              <div class="ms-split-bar"><span style="width:30.3%"></span></div>
+              <div class="ms-meta"><span>30.3% CLI</span><span>Score 0.522</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUTHENTIC SEEDS & TRAJECTORY GALLERY ==================== -->
+    <section class="section seeds-section" id="seeds">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="seeds.kicker">GROUNDED IN REAL ARTIFACTS · APPENDIX D &amp; E</span>
+          <h2 class="section-title" data-i18n="seeds.title">Authentic Application Seeds &amp; Steered Trajectories</h2>
+          <p class="section-desc" data-i18n="seeds.desc">
+            Every Task-Weave instruction is conditioned on a real, pre-loaded project file harvested and normalized by a coding agent—eliminating hallucinated UI targets and enabling deterministic verification.
+          </p>
+        </div>
+
+        <div class="seeds-gallery reveal-up">
+          <figure class="seed-card tilt-card" data-lightbox="assets/seeds/01_blender_product_3d.png" data-caption="Blender Seed (.blend): Objaverse webcam-cover 3D product asset grounding mesh, material, camera, and glTF/render operations.">
+            <div class="seed-img-box">
+              <img src="assets/seeds/01_blender_product_3d.png" alt="Blender 3D product seed" loading="lazy" />
+              <span class="seed-ext">.blend</span>
+            </div>
+            <figcaption>
+              <strong>Blender · 3D Product Scene</strong>
+              <span>Real mesh hierarchy, materials &amp; viewport state</span>
+            </figcaption>
+          </figure>
+
+          <figure class="seed-card tilt-card" data-lightbox="assets/seeds/06_drawio_coffee_flowchart.png" data-caption="Draw.io Seed (.drawio): Structured flowchart grounding mxGraph XML node/edge manipulation and visual export.">
+            <div class="seed-img-box">
+              <img src="assets/seeds/06_drawio_coffee_flowchart.png" alt="Draw.io flowchart seed" loading="lazy" />
+              <span class="seed-ext">.drawio</span>
+            </div>
+            <figcaption>
+              <strong>Draw.io · Coffee Process Graph</strong>
+              <span>Editable mxGraph nodes, connectors &amp; pages</span>
+            </figcaption>
+          </figure>
+
+          <figure class="seed-card tilt-card" data-lightbox="assets/seeds/04_gimp_event_poster.png" data-caption="GIMP Seed (.xcf): Layered raster event poster grounding canvas cropping, Script-Fu filters, typography, and live export.">
+            <div class="seed-img-box">
+              <img src="assets/seeds/04_gimp_event_poster.png" alt="GIMP event poster seed" loading="lazy" />
+              <span class="seed-ext">.xcf</span>
+            </div>
+            <figcaption>
+              <strong>GIMP · Multi-Layer Event Poster</strong>
+              <span>Live raster layers, regions &amp; color profiles</span>
+            </figcaption>
+          </figure>
+
+          <figure class="seed-card tilt-card" data-lightbox="assets/seeds/02_calc_budget_workbook.png" data-caption="LibreOffice Calc Seed (.ods): Populated budget workbook with real sheets, headers, formulas, and UNO cell targets.">
+            <div class="seed-img-box">
+              <img src="assets/seeds/02_calc_budget_workbook.png" alt="LibreOffice Calc budget workbook seed" loading="lazy" />
+              <span class="seed-ext">.ods</span>
+            </div>
+            <figcaption>
+              <strong>LibreOffice Calc · Budget Workbook</strong>
+              <span>Structured sheets, headers &amp; ODF/UNO cells</span>
+            </figcaption>
+          </figure>
+
+          <figure class="seed-card tilt-card" data-lightbox="assets/seeds/05_impress_photo_deck.png" data-caption="LibreOffice Impress Seed (.odp): Photo-rich presentation deck grounding slide reordering, text frames, and PDF export.">
+            <div class="seed-img-box">
+              <img src="assets/seeds/05_impress_photo_deck.png" alt="LibreOffice Impress deck seed" loading="lazy" />
+              <span class="seed-ext">.odp</span>
+            </div>
+            <figcaption>
+              <strong>LibreOffice Impress · Photo Deck</strong>
+              <span>Multi-slide layouts, media &amp; editable frames</span>
+            </figcaption>
+          </figure>
+
+          <figure class="seed-card tilt-card" data-lightbox="assets/seeds/03_vlc_nature_video.png" data-caption="VLC Media Seed: Authentic video stream grounding timestamp seeking, frame snapshots, rotation/transcoding, and audio filters.">
+            <div class="seed-img-box">
+              <img src="assets/seeds/03_vlc_nature_video.png" alt="VLC nature video seed" loading="lazy" />
+              <span class="seed-ext">.mp4</span>
+            </div>
+            <figcaption>
+              <strong>VLC · Nature Video Stream</strong>
+              <span>Real duration, codec stream &amp; live playback UI</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Case Study Comparison Row -->
+        <div class="case-studies-grid reveal-up">
+          <div class="case-card" data-lightbox="assets/GUI_CLI.png" data-caption="Figure 8: OSWorld VS Code trajectory — GUI+CLI completes in 5 CLI + 12 GUI steps (Reward 1) vs. GUI-only exhausting 60 steps (Reward 0).">
+            <div class="case-meta">
+              <span class="fig-tag">Figure 8 · OSWorld Case Study</span>
+              <span class="case-zoom">Click to inspect ↗</span>
+            </div>
+            <h4>VS Code: GUI+CLI (17 steps ✓) vs. GUI-Only (60 steps ✕)</h4>
+            <p>GUI locates the debugging context; CLI writes <code>"debug.focusEditorOnBreak": false</code> into <code>settings.json</code> and verifies persistence.</p>
+            <img src="assets/GUI_CLI.png" alt="VS Code GUI+CLI vs GUI-only trajectory" loading="lazy" />
+          </div>
+
+          <div class="case-card" data-lightbox="assets/steer-path-VLC.png" data-caption="Figure 7: VLC trajectory w/ Path-Steer vs. w/o Path-Steer — guided rollout pivots cleanly to CLI video rotation + GUI Audio Effects panel.">
+            <div class="case-meta">
+              <span class="fig-tag">Figure 7 · Path-Steer Rollout Study</span>
+              <span class="case-zoom">Click to inspect ↗</span>
+            </div>
+            <h4>VLC: w/ Path-Steer Recovery vs. Unsteered Filter Loop</h4>
+            <p>Path-Steer pivots cleanly to CLI rotation + GUI Audio Effects verification, whereas the unsteered rollout stalls in repeated filter UI dialogs.</p>
+            <img src="assets/steer-path-VLC.png" alt="Path-Steer VLC rollout comparison" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUICKSTART & REPO ARCHITECTURE ==================== -->
+    <section class="section quickstart-section" id="quickstart">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker" data-i18n="qs.kicker">OPEN-SOURCE RELEASE · UNIFIED CLI ENTRYPOINT</span>
+          <h2 class="section-title" data-i18n="qs.title">Run CUA-Universe in Minutes</h2>
+          <p class="section-desc" data-i18n="qs.desc">
+            The entire data-generation recipe runs on CPU-only VMs (32 concurrent environments on one 128-core server in ~1.3 days) with a unified <code>./run</code> workflow across synthesis, rollout, and evaluation.
+          </p>
+        </div>
+
+        <div class="quickstart-grid reveal-up">
+          <!-- Repository Tree -->
+          <div class="repo-card">
+            <div class="code-card-head">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>wwh0411/CUA-Universe · <code>main</code></span>
+            </div>
+            <pre class="repo-tree"><code><span class="t-root">CUA-Universe/</span>
+├── <span class="t-cyan">app_forge/</span>
+│   ├── cli_tools/            <span class="t-comment"># 16 app-specific CLI packages</span>
+│   ├── tool_definitions/     <span class="t-comment"># ~404 JSON tool schemas</span>
+│   └── skills/               <span class="t-comment"># deploy, launch &amp; doc-to-tools</span>
+├── <span class="t-violet">task_weave/synthesis/</span>     <span class="t-comment"># seed-conditioned task synthesis</span>
+├── <span class="t-emerald">path_steer/rollout/</span>       <span class="t-comment"># steered GUI+CLI trajectory runner</span>
+├── <span class="t-amber">osworld/</span>                  <span class="t-comment"># VM runtime &amp; hybrid agent adapters</span>
+├── <span class="t-amber">benchmarks/osworld_mcp/</span>   <span class="t-comment"># zero-shot MCP transfer eval</span>
+├── cache/                    <span class="t-comment"># offline CLI installation bundles</span>
+└── <span class="t-hi">run</span>                       <span class="t-comment"># unified pipeline CLI entrypoint</span></code></pre>
+          </div>
+
+          <!-- Interactive Command Runner Tabs -->
+          <div class="cmd-card">
+            <div class="cmd-tabs" id="qsCmdTabs">
+              <button class="cmd-tab active" data-cmd="install">1. Setup</button>
+              <button class="cmd-tab" data-cmd="synth">2. Task-Weave</button>
+              <button class="cmd-tab" data-cmd="rollout">3. Path-Steer</button>
+              <button class="cmd-tab" data-cmd="eval">4. Evaluate</button>
+            </div>
+            <div class="cmd-body">
+              <button class="copy-floating-btn" id="copyQsBtn" type="button">Copy</button>
+              <pre><code id="qsCodeBlock">git clone https://github.com/wwh0411/CUA-Universe.git
+cd CUA-Universe
+
+python3 -m pip install -r task_weave/requirements.txt
+python3 -m pip install -r osworld/requirements.txt
+python3 -m pip install -r benchmarks/osworld_mcp/requirements.txt
+
+cp .env.example .env
+./run osworld-quickstart</code></pre>
+            </div>
+            <div class="cmd-foot" id="qsCmdDesc">
+              Installs Task-Weave, OSWorld runtime, and OSWorld-MCP dependencies, then runs the isolated VM environment smoke test.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CITATION ==================== -->
+    <section class="section citation-section" id="citation">
+      <div class="container">
+        <div class="citation-box reveal-up">
+          <div class="citation-head">
+            <div>
+              <span class="section-kicker">BIBTEX · ARXIV:2609.05374</span>
+              <h2>Cite CUA-Universe</h2>
+            </div>
+            <button class="btn btn-primary" id="copyBibBtn" type="button">
+              <span id="copyBibText">Copy BibTeX</span>
+            </button>
+          </div>
+          <pre class="bibtex-pre"><code id="bibtexContent">@article{shi2026cuauniverse,
+  title   = {CUA-Universe: A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents},
+  author  = {Shi, Haoting and Wang, Wenhao and Fang, Weicheng and Liang, Yaozhong and Jin, Tian and Zhao, Pengxiang and Liu, Guangyi and Chen, Siheng and Wang, Yanfeng},
+  journal = {arXiv preprint arXiv:2609.05374},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2609.05374},
+  note    = {Accepted to AAAI 2027}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.png" alt="CUA-Universe" class="brand-icon" />
+        <div>
+          <strong>CUA-Universe</strong>
+          <p>Shanghai Jiao Tong University · Zhejiang University · AAAI 2027 · Built upon <a href="https://github.com/xlang-ai/OSWorld" target="_blank" rel="noopener">OSWorld</a> &amp; <a href="https://github.com/X-PLUG/OSWorld-MCP" target="_blank" rel="noopener">OSWorld-MCP</a>.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://arxiv.org/abs/2609.05374" target="_blank" rel="noopener">arXiv:2609.05374</a>
+        <a href="https://github.com/wwh0411/CUA-Universe" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://wwh0411.github.io/CUA-Universe/" target="_blank" rel="noopener">Project Homepage</a>
+        <a href="https://huggingface.co/datasets/tingtingg/CUA-Universe" target="_blank" rel="noopener">Hugging Face Dataset</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for High-Res Paper Figures -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close figure preview">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Expanded paper figure" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

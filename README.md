@@ -9,6 +9,8 @@
 **A Scalable and Dynamic Environment for Hybrid GUI+CLI Agents**
 
 <a href="https://arxiv.org/abs/2609.05374"><img src="https://img.shields.io/badge/arXiv-2609.05374-b31b1b?logo=arxiv&logoColor=white" alt="Paper"></a>
+<a href="https://wwh0411.github.io/CUA-Universe/"><img src="https://img.shields.io/badge/Project-Homepage-0284c7?logo=googlechrome&logoColor=white" alt="Homepage"></a>
+<a href="https://huggingface.co/datasets/tingtingg/CUA-Universe"><img src="https://img.shields.io/badge/HuggingFace-Dataset-f59e0b?logo=huggingface&logoColor=white" alt="Dataset"></a>
 <a href="#-news"><img src="https://img.shields.io/badge/AAAI-2027-0b5cab" alt="AAAI 2027"></a>
 <a href="#-application-coverage"><img src="https://img.shields.io/badge/Desktop%20Applications-16-2563eb" alt="Applications"></a>
 <a href="#-closed-loop-environment-to-data-pipeline"><img src="https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-0f766e" alt="Interface"></a>
@@ -16,12 +18,27 @@
 
 <br>
 
+[🌐 Homepage](https://wwh0411.github.io/CUA-Universe/) &nbsp;·&nbsp;
 [📄 Paper](https://arxiv.org/abs/2609.05374) &nbsp;·&nbsp;
+[🤗 Dataset](https://huggingface.co/datasets/tingtingg/CUA-Universe) &nbsp;·&nbsp;
+[🎬 Demo Video](#-demo-video) &nbsp;·&nbsp;
 [🚀 Setup](#-setup-and-usage) &nbsp;·&nbsp;
 [📈 Results](#-empirical-gains-higher-success-rate-lower-cost) &nbsp;·&nbsp;
 [📚 Citation](#-citation)
 
 </div>
+
+---
+
+## 🎬 Demo Video
+
+<p align="center">
+  <video src="docs/assets/cua-universe-demo.mp4" poster="docs/assets/cua-universe-poster.jpg" controls width="100%"></video>
+</p>
+
+<p align="center">
+  <sub><b>44s Showcase Film:</b> Hybrid GUI+CLI orchestration scaling from 1 → 2 → 4 concurrent desktop tasks to all 16 desktop applications (64 live episodes), followed by the closed-loop pipeline and benchmark results. (<a href="docs/assets/cua-universe-demo.mp4">Download MP4</a> · <a href="https://wwh0411.github.io/CUA-Universe/#film">Watch on Project Homepage</a>)</sub>
+</p>
 
 ---
 
@@ -44,6 +61,7 @@
 ## 🗞️ News
 
 - **[AAAI 2027]** 🎉 **CUA-Universe** has been accepted to **AAAI 2027**!
+- **[2026-12]** 🎬 Released our [44s showcase video](#-demo-video), [project homepage](https://wwh0411.github.io/CUA-Universe/), and [Hugging Face dataset](https://huggingface.co/datasets/tingtingg/CUA-Universe).
 - **[2026-09-04]** 📄 Paper released on [arXiv](https://arxiv.org/abs/2609.05374) and code open-sourced.
 
 ## 📑 Contents
