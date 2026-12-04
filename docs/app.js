@@ -137,9 +137,8 @@
     const NODE_COUNT = 68;
 
     function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
+      width = window.innerWidth;
+      height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -149,8 +148,8 @@
       const isAppNode = i < APP_LABELS.length;
       const modality = i % 2 === 0 ? 'gui' : 'cli';
       nodes.push({
-        x: Math.random() * 1400,
-        y: Math.random() * 760,
+        x: Math.random() * (window.innerWidth || 1440),
+        y: Math.random() * (window.innerHeight || 900),
         vx: (Math.random() - 0.5) * 0.38,
         vy: (Math.random() - 0.5) * 0.38,
         r: isAppNode ? 3.2 : 1.7 + Math.random() * 1.4,
@@ -164,9 +163,8 @@
     resize();
 
     window.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      pointerX = e.clientX - rect.left;
-      pointerY = e.clientY - rect.top;
+      pointerX = e.clientX;
+      pointerY = e.clientY;
     });
 
     let tick = 0;
