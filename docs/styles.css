@@ -2365,15 +2365,16 @@ code, pre {
 
 .bench-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.88fr);
   gap: 22px;
+  align-items: stretch;
 }
 
 .bench-chart-card {
-  padding: 26px;
+  padding: 24px 26px;
   border-radius: var(--radius-lg);
   background: var(--bg-surface-strong);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2391,7 +2392,7 @@ code, pre {
 .chart-card-head h3 {
   margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.28rem;
 }
 
 .chart-card-head p {
@@ -2402,10 +2403,11 @@ code, pre {
 
 .metric-selector {
   display: inline-flex;
+  flex-wrap: wrap;
   padding: 3px;
   border-radius: 10px;
   background: rgba(2, 6, 23, 0.8);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   gap: 4px;
 }
 
@@ -2429,23 +2431,31 @@ code, pre {
 .bars-stage {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 15px;
   margin-bottom: 22px;
 }
 
 .bar-item {
   display: grid;
-  grid-template-columns: 175px 1fr 112px;
+  grid-template-columns: 210px minmax(0, 1fr) 84px;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .bar-model-label {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bar-model-label > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .bar-model-label.is-ours {
@@ -2456,16 +2466,18 @@ code, pre {
 .model-tag {
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  padding: 1px 6px;
+  padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.07);
   color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .bar-track {
-  height: 16px;
+  height: 12px;
   border-radius: 999px;
-  background: rgba(30, 41, 59, 0.72);
+  background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
   position: relative;
 }
@@ -2478,7 +2490,7 @@ code, pre {
 
 .bar-fill.tier-ours {
   background: linear-gradient(90deg, #06b6d4, #34d399);
-  box-shadow: 0 0 16px rgba(52, 211, 153, 0.45);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.4);
 }
 
 .bar-fill.tier-open {
@@ -2491,10 +2503,11 @@ code, pre {
 
 .bar-val {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   text-align: right;
   color: #f8fafc;
+  white-space: nowrap;
 }
 
 .bar-val.is-ours {
@@ -3249,7 +3262,6 @@ code, pre {
   .mock-sidebar {
     display: none;
   }
-}
 
   .inspector-top {
     grid-template-columns: auto 1fr;

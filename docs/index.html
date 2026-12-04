@@ -37,7 +37,6 @@
       <nav class="nav-links" aria-label="Primary Navigation">
       <a href="#film" class="nav-link" data-i18n="nav.film">Video</a>
       <a href="#pipeline" class="nav-link" data-i18n="nav.pipeline">Overview &amp; Pipeline</a>
-        <a href="#orchestrator" class="nav-link" data-i18n="nav.simulator">Live Demo</a>
         <a href="#apps" class="nav-link" data-i18n="nav.apps">16 Apps · 404 Tools</a>
         <a href="#benchmarks" class="nav-link" data-i18n="nav.benchmarks">Benchmarks</a>
         <a href="#quickstart" class="nav-link" data-i18n="nav.quickstart">Quickstart</a>
@@ -416,166 +415,26 @@
       </div>
     </section>
 
-    <!-- ==================== INTERACTIVE LIVE ORCHESTRATION SIMULATOR (Compact, after Fig. 1) ==================== -->
-    <section class="section orchestrator-section orchestrator-compact" id="orchestrator">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-kicker" data-i18n="sim.kicker">INTERACTIVE COMPARISON · GUI-ONLY VS. HYBRID</span>
-          <h2 class="section-title" data-i18n="sim.title">Watch GUI+CLI Orchestration in Action</h2>
-          <p class="section-desc" data-i18n="sim.desc">
-            Compare side-by-side how a <strong>GUI-Only baseline</strong> stalls in menus while our <strong>CUA-Universe 9B Hybrid Agent</strong> combines visual grounding with structured CLI execution.
-          </p>
-        </div>
-
-        <div class="sim-shell reveal-up">
-          <!-- Scenario Tabs & Controls -->
-          <div class="sim-toolbar">
-            <div class="sim-tabs" id="simScenarioTabs" role="tablist">
-              <button class="sim-tab active" data-scenario="vscode" role="tab">
-                <span class="tab-dot"></span>VS Code · Debug Focus
-              </button>
-              <button class="sim-tab" data-scenario="drawio" role="tab">
-                <span class="tab-dot"></span>Draw.io · Flowchart
-              </button>
-              <button class="sim-tab" data-scenario="vlc" role="tab">
-                <span class="tab-dot"></span>VLC · Rotate &amp; Audio FX
-              </button>
-              <button class="sim-tab" data-scenario="audacity" role="tab">
-                <span class="tab-dot"></span>Audacity · Mastering
-              </button>
-            </div>
-
-            <div class="sim-controls">
-              <button class="ctrl-btn" id="simPlayPause" type="button" title="Play / Pause Simulation">
-                <span id="simPlayIcon">⏸</span> <span id="simPlayLabel">Playing</span>
-              </button>
-              <button class="ctrl-btn" id="simRestart" type="button" title="Restart">↺ Replay</button>
-            </div>
-          </div>
-
-          <!-- Task Instruction Banner -->
-          <div class="sim-instruction-bar">
-            <span class="instr-tag">TASK τ</span>
-            <p id="simTaskPrompt">Modify VS Code configuration so the cursor stays focused in the Debug Console on breakpoint hits instead of snapping back to the editor, and verify persistence.</p>
-            <span class="seed-tag" id="simSeedBadge">Seed: Workspace + settings.json</span>
-          </div>
-
-          <!-- Dual Split Stage -->
-          <div class="sim-arena">
-            <!-- Left: GUI-Only Agent -->
-            <div class="sim-pane pane-gui-only">
-              <div class="pane-head">
-                <div>
-                  <span class="pane-badge badge-muted">GUI-Only Baseline</span>
-                  <h4>Screen-Coordinate Trajectory</h4>
-                </div>
-                <div class="pane-counters">
-                  <span class="counter-pill">Steps: <strong id="guiStepCount">0 / 60</strong></span>
-                  <span class="counter-pill">Tokens: <strong id="guiTokenCount">0K</strong></span>
-                  <span class="counter-pill status-pill" id="guiRewardPill">Running</span>
-                </div>
-              </div>
-
-              <div class="mock-desktop" id="guiMockStage">
-                <div class="desktop-topbar">
-                  <span class="win-dots"><i></i><i></i><i></i></span>
-                  <span class="desktop-app-title" id="guiWindowTitle">VS Code — Settings UI</span>
-                </div>
-                <div class="desktop-canvas" id="guiCanvasArea">
-                  <div class="mock-ui-grid" id="guiMockContent"></div>
-                  <div class="sim-cursor" id="simCursor">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fb7185" stroke="#fff" stroke-width="1.5"><path d="M4 2l16 11-7 2 4 7-3 1-4-7-6 5z"/></svg>
-                    <span class="cursor-ripple" id="cursorRipple"></span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="action-stream" id="guiActionLog" aria-live="polite"></div>
-            </div>
-
-            <!-- Right: CUA-Universe Hybrid Agent -->
-            <div class="sim-pane pane-hybrid">
-              <div class="pane-head">
-                <div>
-                  <span class="pane-badge badge-hybrid">CUA-Universe Hybrid (Ours 9B)</span>
-                  <h4>Shared-State GUI + CLI Orchestration</h4>
-                </div>
-                <div class="pane-counters">
-                  <span class="counter-pill">Steps: <strong id="hybStepCount">0</strong></span>
-                  <span class="counter-pill">Tokens: <strong id="hybTokenCount">0K</strong></span>
-                  <span class="counter-pill status-pill ok" id="hybRewardPill">Orchestrating</span>
-                </div>
-              </div>
-
-              <div class="hybrid-split-screen">
-                <div class="hybrid-gui-view">
-                  <div class="mini-bar">
-                    <span class="mod-chip chip-gui">GUI VIEWPORT</span>
-                    <span class="sync-indicator" id="syncBadge">● Shared File Synced</span>
-                  </div>
-                  <div class="hybrid-visual-state" id="hybridVisualState"></div>
-                </div>
-
-                <div class="hybrid-cli-view">
-                  <div class="mini-bar">
-                    <span class="mod-chip chip-cli">EXECUTE_CLI · JSON TOOL SURFACE</span>
-                    <code id="activeToolName">vscode-cli</code>
-                  </div>
-                  <pre class="terminal-screen" id="hybridTerminalScreen"></pre>
-                </div>
-              </div>
-
-              <div class="action-stream" id="hybActionLog" aria-live="polite"></div>
-            </div>
-          </div>
-
-          <!-- Step Scrubber Timeline -->
-          <div class="sim-timeline-bar">
-            <span class="tl-label">Timeline</span>
-            <div class="tl-steps" id="simTimelineSteps"></div>
-            <button class="paper-fig-btn" type="button" data-lightbox="assets/GUI_CLI.png" data-caption="Paper Figure 8: Real OSWorld VS Code trajectory comparing GUI+CLI (5 CLI + 12 GUI actions, Reward 1) vs. GUI-only (60 steps exhausted, Reward 0).">
-              🔍 View Paper Fig. 8
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ==================== 16 APPLICATIONS & 404 CLI EXPLORER ==================== -->
     <section class="section apps-section" id="apps">
       <div class="container">
         <div class="section-header reveal-up">
           <span class="section-kicker" data-i18n="apps.kicker">ECOSYSTEM · 16 REAL DESKTOP APPLICATIONS</span>
-          <h2 class="section-title" data-i18n="apps.title">Interactive 16-App &amp; 404-Command Registry Explorer</h2>
+          <h2 class="section-title" data-i18n="apps.title">16-App &amp; 404-Command Registry</h2>
           <p class="section-desc" data-i18n="apps.desc">
-            Click any desktop application below to inspect its seed format, CLI backend architecture, real subcommand families from Appendix C, and live JSON invocation syntax.
+            Click any desktop application to inspect its CLI tool surface, benchmark gain, and live invocation example.
           </p>
-        </div>
-
-        <!-- Filter Pills -->
-        <div class="app-filters reveal-up" id="appFilters">
-          <button class="filter-chip active" data-filter="all">All 16 Apps <span>404 cmds</span></button>
-          <button class="filter-chip" data-filter="extension">CUA-Universe Extensions (8) <span>253 cmds</span></button>
-          <button class="filter-chip" data-filter="osworld">OSWorld Inherited + CLI (8) <span>151 cmds</span></button>
-          <button class="filter-chip" data-filter="Creative & Interactive">Creative &amp; Interactive</button>
-          <button class="filter-chip" data-filter="Office & Knowledge">Office &amp; Knowledge</button>
-          <button class="filter-chip" data-filter="Media & Playback">Media &amp; Playback</button>
-          <button class="filter-chip" data-filter="Technical & Web">Technical &amp; Web</button>
         </div>
 
         <div class="apps-explorer-layout reveal-up">
           <!-- Left Grid of 16 App Cards -->
           <div class="apps-grid" id="appsGrid"></div>
 
-        <!-- Sticky Inspector Drawer -->
+          <!-- Sticky Inspector Drawer -->
           <aside class="app-inspector" id="appInspector" aria-live="polite">
             <div class="inspector-top">
               <div class="insp-icon-wrap" id="inspIcon"><img src="assets/icons/blender.png" alt="Blender" /></div>
               <div>
-                <div class="insp-badges">
-                  <span class="insp-origin" id="inspOrigin">CUA-Universe Extension</span>
-                  <span class="insp-seed" id="inspSeed">Seed: .blend</span>
-                </div>
                 <h3 id="inspTitle">Blender</h3>
                 <p class="insp-domain" id="inspDomain">3D Modelling · Creative &amp; Interactive</p>
               </div>

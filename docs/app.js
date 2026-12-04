@@ -621,10 +621,10 @@
       example: '$ cli-anything-audacity-live select_time --start 12.5 --end 28.0\n$ cli-anything-audacity-live normalize --peak -1.0 && cli-anything-audacity-live export -o master.wav'
     },
     {
-      id: 'chrome', name: 'Chrome (DOMShell)', icon: '🌐', cmds: 15, source: 'osworld',
+      id: 'chrome', name: 'Chrome', icon: '🌐', cmds: 15, source: 'osworld',
       category: 'Technical & Web', domain: 'Web Browsing', seed: 'Profile (13 seeds)',
       bench: 'OSWorld Hybrid SR', baseScore: 23.9, oursScore: 37.0, unit: '%',
-      summary: 'Restricted Chrome DOM & accessibility-tree shell (DOMShell) mounting live web pages as navigable filesystem nodes alongside click/type actions.',
+      summary: 'Browser DOM & accessibility-tree CLI interface exposing live web pages as navigable structured nodes alongside click and type actions.',
       tools: ['page_open', 'page_reload', 'page_info', 'fs_ls', 'fs_cd', 'fs_cat', 'fs_grep', 'fs_pwd', 'act_click', 'act_type', 'session_daemon_start'],
       example: '$ cli-anything-browser --json page_open "http://localhost:3000/dashboard"\n$ cli-anything-browser --json fs_grep "Invoice #1042" && cli-anything-browser --json act_click --ref node_48'
     },
@@ -709,8 +709,6 @@
     });
 
     document.getElementById('inspIcon').innerHTML = appIconHtml(app, 'insp-icon-img');
-    document.getElementById('inspOrigin').textContent = app.source === 'extension' ? 'CUA-Universe Extension' : 'OSWorld + App-Forge CLI';
-    document.getElementById('inspSeed').textContent = `Seed: ${app.seed}`;
     document.getElementById('inspTitle').textContent = app.name;
     document.getElementById('inspDomain').textContent = `${app.domain} · ${app.category}`;
     document.getElementById('inspCount').textContent = app.cmds;
@@ -730,24 +728,16 @@
 
   function renderAppsGrid() {
     const grid = document.getElementById('appsGrid');
-    const filtered = APPS_DATA.filter(app => {
-      if (currentAppFilter === 'all') return true;
-      if (currentAppFilter === 'extension' || currentAppFilter === 'osworld') return app.source === currentAppFilter;
-      return app.category === currentAppFilter;
-    });
-
-    grid.innerHTML = filtered.map(app => `
+    if (!grid) return;
+    grid.innerHTML = APPS_DATA.map(app => `
       <button type="button" class="app-tile ${app.id === selectedAppId ? 'selected' : ''}" data-app-id="${app.id}">
         <div class="app-tile-head">
           <div class="app-icon-box">${appIconHtml(app)}</div>
-          <span class="app-source-dot ${app.source === 'extension' ? 'src-ext' : 'src-osw'}">
-            ${app.source === 'extension' ? 'NEW' : 'OSW+CLI'}
-          </span>
+          <span class="app-tile-cmds">${app.cmds} cmds</span>
         </div>
         <div class="app-tile-name">${app.name}</div>
         <div class="app-tile-meta">
           <span class="app-tile-domain">${app.domain}</span>
-          <span class="app-tile-cmds">${app.cmds}</span>
         </div>
       </button>
     `).join('');
@@ -755,24 +745,11 @@
     grid.querySelectorAll('.app-tile').forEach(tile => {
       tile.addEventListener('click', () => selectApp(tile.dataset.appId));
     });
-
-    if (!filtered.some(a => a.id === selectedAppId) && filtered.length) {
-      selectApp(filtered[0].id);
-    }
   }
 
   function initAppsExplorer() {
     renderAppsGrid();
     selectApp('blender');
-
-    document.querySelectorAll('#appFilters .filter-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#appFilters .filter-chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentAppFilter = btn.dataset.filter;
-        renderAppsGrid();
-      });
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1145,7 +1122,7 @@ cp .env.example .env
   /* Initialize Everything on DOM Ready */
   document.addEventListener('DOMContentLoaded', () => {
     initUniverseCanvas();
-    initSimulator();
+    if (document.getElementById('simScenarioTabs')) initSimulator();
     initAppsExplorer();
     initBenchmarks();
     initQuickstartAndCopy();
