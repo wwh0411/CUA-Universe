@@ -14,7 +14,6 @@
 <a href="#-news"><img src="https://img.shields.io/badge/AAAI-2027-0b5cab" alt="AAAI 2027"></a>
 <a href="#-application-coverage"><img src="https://img.shields.io/badge/Desktop%20Applications-16-2563eb" alt="Applications"></a>
 <a href="#-closed-loop-environment-to-data-pipeline"><img src="https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-0f766e" alt="Interface"></a>
-<a href="#-empirical-gains-higher-success-rate-lower-cost"><img src="https://img.shields.io/badge/Success%20Rate-%2B39.3%20pts-16a34a" alt="Gains"></a>
 
 <br>
 

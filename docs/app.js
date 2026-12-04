@@ -672,8 +672,35 @@
     }
   ];
 
+  const APP_ICON_MAP = {
+    gimp: 'assets/icons/gimp.png',
+    blender: 'assets/icons/blender.png',
+    qgis: 'assets/icons/qgis.png',
+    zotero: 'assets/icons/zotero.png',
+    obs: 'assets/icons/obs_studio.png',
+    writer: 'assets/icons/libreoffice_writer.png',
+    kdenlive: 'assets/icons/kdenlive.png',
+    godot: 'assets/icons/godot.png',
+    drawio: 'assets/icons/drawio.png',
+    audacity: 'assets/icons/audacity.png',
+    chrome: 'assets/icons/chrome.png',
+    impress: 'assets/icons/libreoffice_impress.png',
+    vscode: 'assets/icons/vscode.png',
+    vlc: 'assets/icons/vlc.png',
+    calc: 'assets/icons/libreoffice_calc.png',
+    thunderbird: 'assets/icons/thunderbird.png'
+  };
+
+  const DARK_ICON_IDS = new Set(['obs', 'audacity', 'gimp']);
+
   let selectedAppId = 'blender';
   let currentAppFilter = 'all';
+
+  function appIconHtml(app, cls = 'app-icon-img') {
+    const src = APP_ICON_MAP[app.id] || 'assets/icon.png';
+    const darkCls = DARK_ICON_IDS.has(app.id) ? ' icon-halo' : '';
+    return `<img src="${src}" alt="${app.name}" class="${cls}${darkCls}" loading="lazy" />`;
+  }
 
   function selectApp(appId) {
     selectedAppId = appId;
@@ -683,7 +710,7 @@
       el.classList.toggle('selected', el.dataset.appId === app.id);
     });
 
-    document.getElementById('inspIcon').textContent = app.icon;
+    document.getElementById('inspIcon').innerHTML = appIconHtml(app, 'insp-icon-img');
     document.getElementById('inspOrigin').textContent = app.source === 'extension' ? 'CUA-Universe Extension' : 'OSWorld + App-Forge CLI';
     document.getElementById('inspSeed').textContent = `Seed: ${app.seed}`;
     document.getElementById('inspTitle').textContent = app.name;
@@ -714,15 +741,15 @@
     grid.innerHTML = filtered.map(app => `
       <button type="button" class="app-tile ${app.id === selectedAppId ? 'selected' : ''}" data-app-id="${app.id}">
         <div class="app-tile-head">
-          <span class="app-emoji">${app.icon}</span>
+          <div class="app-icon-box">${appIconHtml(app)}</div>
           <span class="app-source-dot ${app.source === 'extension' ? 'src-ext' : 'src-osw'}">
             ${app.source === 'extension' ? 'NEW' : 'OSW+CLI'}
           </span>
         </div>
         <div class="app-tile-name">${app.name}</div>
         <div class="app-tile-meta">
-          <span>${app.domain}</span>
-          <span class="app-tile-cmds">${app.cmds} cmds</span>
+          <span class="app-tile-domain">${app.domain}</span>
+          <span class="app-tile-cmds">${app.cmds}</span>
         </div>
       </button>
     `).join('');
