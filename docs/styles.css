@@ -2304,8 +2304,6 @@ code, pre {
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 16px;
-  max-height: 148px;
-  overflow-y: auto;
 }
 
 .cmd-pill {
@@ -2326,8 +2324,9 @@ code, pre {
   border: 1px solid rgba(52, 211, 153, 0.28);
   font-size: 0.74rem;
   color: #a7f3d0;
-  overflow-x: auto;
   white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
 }
 
 /* ==========================================================================
@@ -2860,10 +2859,12 @@ code, pre {
 
 .repo-tree {
   margin: 0;
-  padding: 20px;
-  font-size: 0.8rem;
+  padding: 18px 20px;
+  font-size: 0.74rem;
   line-height: 1.65;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
   color: #e2e8f0;
 }
 
@@ -2914,7 +2915,9 @@ code, pre {
   font-size: 0.8rem;
   line-height: 1.62;
   color: #d1fae5;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
 }
 
 .copy-floating-btn {
@@ -2976,7 +2979,9 @@ code, pre {
   color: #bae6fd;
   font-size: 0.82rem;
   line-height: 1.6;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
 }
 
 /* Footer */
