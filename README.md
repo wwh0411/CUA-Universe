@@ -33,12 +33,8 @@
 
 <p align="center">
   <a href="https://wwh0411.github.io/CUA-Universe/#film">
-    <img src="docs/assets/cua-universe-preview.webp" width="100%" alt="CUA-Universe 44s Showcase Film: 1 -> 2 -> 4 -> 16 desktop apps (64 live episodes), pipeline & benchmark results" />
+    <img src="docs/assets/cua-universe-preview.webp" width="100%" alt="CUA-Universe Showcase Film" />
   </a>
-</p>
-
-<p align="center">
-  <sub><b>44s Showcase Film</b> (inline animated preview — click to watch full 1080p HD with 120 BPM audio on the <a href="https://wwh0411.github.io/CUA-Universe/#film">Project Homepage</a>, or view the raw <a href="docs/assets/cua-universe-demo.mp4">1080p MP4</a>).</sub>
 </p>
 
 ---

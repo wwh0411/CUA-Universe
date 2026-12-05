@@ -811,9 +811,9 @@
     mcp: {
       title: 'Zero-Shot Generalization to OSWorld-MCP',
       sub: '244-task evaluation with 158 unseen MCP tools never shown during CUA-Universe training',
-      heatmapImg: 'assets/Intro1.png',
-      heatmapBadge: 'Cross-Interface Generalization',
-      heatmapCaption: 'CUA-Universe orchestration skills transfer zero-shot to unseen MCP tool schemas.',
+      heatmapImg: null,
+      heatmapBadge: '',
+      heatmapCaption: '',
       metrics: [
         { key: 'sr', label: 'Success Rate (%) ↑', max: 40, fmt: v => `${v.toFixed(2)}%` },
         { key: 'tir', label: 'Tool-Use TIR (%) ↑', max: 35, fmt: v => `${v.toFixed(2)}%` },
@@ -909,16 +909,22 @@
       </ul>
     `;
 
-    // Heatmap preview
-    document.getElementById('hmBadge').textContent = b.heatmapBadge;
-    const hmImg = document.getElementById('hmPreviewImg');
-    hmImg.src = b.heatmapImg;
-    const hmZoom = document.getElementById('hmZoomBtn');
-    const hmWrap = document.getElementById('hmImgTrigger');
-    hmZoom.dataset.lightbox = b.heatmapImg;
-    hmZoom.dataset.caption = b.heatmapCaption;
-    hmWrap.dataset.lightbox = b.heatmapImg;
-    hmWrap.dataset.caption = b.heatmapCaption;
+    // Heatmap preview (hide card when benchmark tab has no dedicated figure)
+    const hmCard = document.getElementById('benchHeatmapCard');
+    if (b.heatmapImg) {
+      if (hmCard) hmCard.style.display = '';
+      document.getElementById('hmBadge').textContent = b.heatmapBadge;
+      const hmImg = document.getElementById('hmPreviewImg');
+      hmImg.src = b.heatmapImg;
+      const hmZoom = document.getElementById('hmZoomBtn');
+      const hmWrap = document.getElementById('hmImgTrigger');
+      hmZoom.dataset.lightbox = b.heatmapImg;
+      hmZoom.dataset.caption = b.heatmapCaption;
+      hmWrap.dataset.lightbox = b.heatmapImg;
+      hmWrap.dataset.caption = b.heatmapCaption;
+    } else if (hmCard) {
+      hmCard.style.display = 'none';
+    }
   }
 
   function initBenchmarks() {

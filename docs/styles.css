@@ -688,35 +688,45 @@ code, pre {
 }
 
 .arch-hub {
-  width: 30px;
+  width: 34px;
   height: 30px;
   border-radius: 8px;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 4px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1;
   color: #f8fafc;
   background: rgba(15, 23, 42, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+.arch-hub sub {
+  font-size: 0.62em;
+  line-height: 0;
+  vertical-align: -0.22em;
 }
 
 .arch-formula {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 10px;
+  padding: 10px 13px;
   border-radius: 10px;
   background: rgba(2, 6, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.07);
   margin-bottom: 18px;
-  overflow-x: auto;
+  overflow: hidden;
 }
 
 .af-key {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -728,9 +738,10 @@ code, pre {
 
 .af-math {
   font-family: var(--font-mono);
-  font-size: 0.77rem;
+  font-size: clamp(0.66rem, 0.86vw, 0.75rem);
   color: #e2e8f0;
   white-space: nowrap;
+  letter-spacing: -0.015em;
 }
 
 .arch-metrics {

@@ -163,10 +163,10 @@
               </div>
             </div>
 
-            <!-- Single-Line Crisp Formula Strip -->
+            <!-- Clean Non-Scrolling Formula Strip -->
             <div class="arch-formula">
               <span class="af-key">MDP</span>
-              <span class="af-math">τ = (instr, s<sub>0</sub>, V) &nbsp;·&nbsp; a<sub>t</sub> ∈ 𝒜<sub>gui</sub> ∪ 𝒜<sub>cli</sub> &nbsp;·&nbsp; V(ζ) ∈ [0, 1]</span>
+              <span class="af-math">τ = (instr, s<sub>0</sub>, V) &nbsp;·&nbsp; a<sub>t</sub> ∈ 𝒜<sub>gui</sub> ∪ 𝒜<sub>cli</sub> &nbsp;·&nbsp; V(ζ) ∈ [0,1]</span>
             </div>
 
             <!-- Refined Editorial Benchmark Table -->
@@ -257,19 +257,6 @@
               <source src="assets/cua-universe-demo.mp4" type="video/mp4" />
               Your browser does not support HTML5 video.
             </video>
-          </div>
-          <div class="film-toolbar">
-            <div class="film-chapters">
-              <button type="button" class="film-chap-btn" data-seek="2.0">00:02 · 1-Up Hybrid</button>
-              <button type="button" class="film-chap-btn" data-seek="5.5">00:06 · 2-Up Split</button>
-              <button type="button" class="film-chap-btn" data-seek="9.5">00:10 · 4-Up Simultaneous</button>
-              <button type="button" class="film-chap-btn" data-seek="19.3">00:20 · 16 Apps / 64 Episodes</button>
-              <button type="button" class="film-chap-btn" data-seek="26.0">00:26 · Pipeline &amp; Figure 1</button>
-              <button type="button" class="film-chap-btn" data-seek="34.6">00:35 · Results &amp; Links</button>
-            </div>
-            <div class="film-actions">
-              <a href="assets/cua-universe-demo.mp4" download class="film-dl-link">Download MP4 ↗</a>
-            </div>
           </div>
         </div>
 
@@ -528,8 +515,8 @@
             <div class="bench-side-stack">
               <div class="insight-card" id="benchInsightCard"></div>
 
-              <!-- Paper Heatmap Preview Card -->
-              <div class="heatmap-preview-card">
+              <!-- Paper Heatmap Preview Card (only shown for tabs with dedicated per-app heatmap) -->
+              <div class="heatmap-preview-card" id="benchHeatmapCard">
                 <div class="hm-head">
                   <span id="hmBadge">Paper Figure 3 · Per-App Breakdown</span>
                   <button class="btn-text-zoom" id="hmZoomBtn" type="button" data-lightbox="assets/cua-verse.png" data-caption="Figure 3: Application-level performance on the eight CUA-Verse applications.">
