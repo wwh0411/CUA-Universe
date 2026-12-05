@@ -738,10 +738,10 @@ code, pre {
 
 .af-math {
   font-family: var(--font-mono);
-  font-size: clamp(0.66rem, 0.86vw, 0.75rem);
+  font-size: clamp(0.62rem, 0.78vw, 0.70rem);
   color: #e2e8f0;
   white-space: nowrap;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .arch-metrics {
