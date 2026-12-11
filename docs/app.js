@@ -543,7 +543,7 @@
     {
       id: 'gimp', name: 'GIMP', icon: '🎨', cmds: 46, source: 'osworld',
       category: 'Creative & Interactive', domain: 'Image Editing', seed: '.xcf (85 seeds)',
-      bench: 'OSWorld Hybrid SR', baseScore: 26.9, oursScore: 42.3, unit: '%',
+      bench: 'OSWorld Hybrid SR', baseScore: 26.9, oursScore: 46.2, unit: '%',
       summary: 'Live Script-Fu & raster backend driving the running GUI canvas while returning structured JSON across layers, filters, histograms, and exports.',
       tools: ['project_open', 'canvas_resize', 'canvas_crop', 'layer_new', 'layer_duplicate', 'layer_flatten', 'filter_add', 'draw_text', 'media_histogram', 'live_canvas_info', 'export_render', 'session_undo'],
       example: '$ cli-anything-gimp --json --project poster.xcf layer_set --id banner --opacity 92\n$ cli-anything-gimp --json --project poster.xcf live_export_render out/poster_final.png'
@@ -551,7 +551,7 @@
     {
       id: 'blender', name: 'Blender', icon: '🧊', cmds: 45, source: 'extension',
       category: 'Creative & Interactive', domain: '3D Modelling', seed: '.blend',
-      bench: 'CUA-Verse Score', baseScore: 12.5, oursScore: 39.8, unit: ' pts',
+      bench: 'CUA-Verse Score', baseScore: 20.5, oursScore: 39.8, unit: ' pts',
       summary: 'Bounded headless bpy harness with full read/write access to native .blend scenes—covering meshes, materials, modifiers, cameras, lights, keyframes, and rendering.',
       tools: ['scene_info', 'object_add', 'object_transform', 'material_create', 'material_assign', 'modifier_add', 'camera_set_active', 'light_add', 'animation_keyframe', 'render_settings', 'render_execute'],
       example: '$ cli-anything-blender --json --project product.blend modifier_add --object "CoverMesh" --type SUBSURF --levels 2\n$ cli-anything-blender --json --project product.blend render_execute -o render/turntable.png'
@@ -559,7 +559,7 @@
     {
       id: 'qgis', name: 'QGIS', icon: '🗺️', cmds: 38, source: 'extension',
       category: 'Technical & Web', domain: 'Geospatial Analysis', seed: '.qgz (21 seeds)',
-      bench: 'CUA-Verse Score', baseScore: 19.0, oursScore: 56.5, unit: ' pts',
+      bench: 'CUA-Verse Score', baseScore: 4.0, oursScore: 72.0, unit: ' pts',
       summary: 'Bounded PyQGIS operations over native .qgs/.qgz projects with optional GUI sync for vector layers,CRS projection, graduated styling, print layouts, and PDF map export.',
       tools: ['project_set_crs', 'layer_create_vector', 'layer_style_graduated', 'layer_filter_attribute', 'feature_add_point', 'layout_create', 'layout_add_map', 'layout_add_legend', 'process_run', 'export_pdf'],
       example: '$ qgis-cli --project city_transit.qgz layer_style_graduated --layer "Stations" --field "ridership" --classes 5\n$ qgis-cli --project city_transit.qgz export_pdf --layout "OverviewMap" -o transit_report.pdf'
@@ -567,7 +567,7 @@
     {
       id: 'zotero', name: 'Zotero', icon: '📚', cmds: 38, source: 'extension',
       category: 'Office & Knowledge', domain: 'Reference Management', seed: 'Library (221 seeds)',
-      bench: 'CUA-Verse Score', baseScore: 21.0, oursScore: 62.5, unit: ' pts',
+      bench: 'CUA-Verse Score', baseScore: 35.3, oursScore: 47.0, unit: ' pts',
       summary: 'Operates on seeded Zotero profiles via local SQLite, connector, and Local API—supporting collection trees, bibliography generation, tag filtering, and notes.',
       tools: ['app_enable_local_api', 'collection_tree', 'collection_create', 'item_find', 'item_citation', 'item_bibliography', 'item_move_to_collection', 'note_add', 'search_items', 'tag_items', 'import_file'],
       example: '$ cli-anything-zotero --json item_find --query "computer use agents"\n$ cli-anything-zotero --json item_bibliography --collection "Hybrid-CUA" --style ieee -o refs.bib'
@@ -575,7 +575,7 @@
     {
       id: 'obs', name: 'OBS Studio', icon: '🎥', cmds: 36, source: 'extension',
       category: 'Media & Playback', domain: 'Screen Recording & Broadcast', seed: '.json (61 seeds)',
-      bench: 'CUA-Verse Score', baseScore: 18.5, oursScore: 60.5, unit: ' pts',
+      bench: 'CUA-Verse Score', baseScore: 16.5, oursScore: 60.5, unit: ' pts',
       summary: 'Typed scene, source, audio mixer, filter, transition, and output serializer directly targeting native OBS scene collections.',
       tools: ['scene_add', 'scene_set_active', 'source_add', 'source_transform', 'filter_add', 'audio_volume', 'audio_mute', 'transition_duration', 'output_recording', 'output_settings'],
       example: '$ cli-anything-obs-studio --json --project studio.json audio_volume --source "Desktop Audio" --db -6.0\n$ cli-anything-obs-studio --json --project studio.json transition_set_active --name "Fade" --duration 350'
@@ -591,7 +591,7 @@
     {
       id: 'kdenlive', name: 'Kdenlive', icon: '🎬', cmds: 29, source: 'extension',
       category: 'Media & Playback', domain: 'Non-Linear Video Editing', seed: '.kdenlive (30 seeds)',
-      bench: 'CUA-Verse Score', baseScore: 16.5, oursScore: 59.0, unit: ' pts',
+      bench: 'CUA-Verse Score', baseScore: 10.0, oursScore: 54.7, unit: ' pts',
       summary: 'Native MLT XML timeline editor paired with melt rendering—supporting media bin imports, multi-track clip trimming/splitting, transitions, and timeline guides.',
       tools: ['bin_import', 'timeline_add_track', 'timeline_add_clip', 'timeline_trim', 'timeline_split', 'timeline_move', 'filter_add', 'transition_add', 'guide_add', 'export_xml'],
       example: '$ cli-anything-kdenlive --json --project edit.kdenlive timeline_trim --clip c3 --in 00:00:02.00 --out 00:00:14.50\n$ cli-anything-kdenlive --json --project edit.kdenlive guide_add --frame 360 --label "Chapter 2"'
@@ -599,15 +599,15 @@
     {
       id: 'godot', name: 'Godot Engine', icon: '🕹️', cmds: 26, source: 'extension',
       category: 'Creative & Interactive', domain: 'Game Development', seed: '.tscn (21 seeds)',
-      bench: 'CUA-Verse Score', baseScore: 15.0, oursScore: 46.0, unit: ' pts',
+      bench: 'CUA-Verse Score', baseScore: 14.0, oursScore: 46.0, unit: ' pts',
       summary: 'Manipulates Godot .tscn scenes, GDScript files, input maps, Control anchors, and export presets via engine CLI conventions.',
       tools: ['project_info', 'project_set_setting', 'project_add_input_action', 'scene_create', 'scene_add_node', 'scene_set_property', 'script_validate', 'script_write', 'export_build'],
       example: '$ godot-cli --project platformer/ scene_set_property --scene Main.tscn --node "Player" --prop "speed" --value 420\n$ godot-cli --project platformer/ script_validate --script scripts/player.gd'
     },
     {
-      id: 'drawio', name: 'Draw.io', icon: '📐', cmds: 25, source: 'extension',
+      id: 'drawio', name: 'draw.io', icon: '📐', cmds: 25, source: 'extension',
       category: 'Creative & Interactive', domain: 'Diagramming', seed: '.drawio (61 seeds)',
-      bench: 'CUA-Verse Score', baseScore: 22.5, oursScore: 59.8, unit: ' pts',
+      bench: 'CUA-Verse Score', baseScore: 36.4, oursScore: 64.0, unit: ' pts',
       summary: 'Constrained mxGraph XML diagram toolset exposing multi-page management, typed shapes, styling keys, orthogonal connectors, and desktop PNG/SVG/PDF export.',
       tools: ['drawio_project_info', 'drawio_page_add', 'drawio_shape_add', 'drawio_shape_move', 'drawio_shape_style', 'drawio_connect_add', 'drawio_connect_style', 'drawio_export_render'],
       example: '$ cli-anything-drawio --json --project arch.drawio shape add cylinder --label "Redis" --x 340 --y 200 --width 100 --height 60\n$ cli-anything-drawio --json --project arch.drawio export render arch.svg -f svg --overwrite'
@@ -615,7 +615,7 @@
     {
       id: 'audacity', name: 'Audacity', icon: '🎧', cmds: 16, source: 'extension',
       category: 'Media & Playback', domain: 'Audio Editing', seed: '.aup3 (43 seeds)',
-      bench: 'CUA-Verse Score', baseScore: 26.0, oursScore: 81.5, unit: ' pts',
+      bench: 'CUA-Verse Score', baseScore: 14.5, oursScore: 81.5, unit: ' pts',
       summary: 'Live Mod-Script-Pipe bridge treating the active Audacity GUI window as the source of truth for selections, normalization, fades, pitch/speed, and labels.',
       tools: ['import', 'track_new', 'get_info', 'select_all', 'select_time', 'select_tracks', 'amplify', 'normalize', 'fade_in', 'fade_out', 'change_pitch', 'label_add', 'export'],
       example: '$ cli-anything-audacity-live select_time --start 12.5 --end 28.0\n$ cli-anything-audacity-live normalize --peak -1.0 && cli-anything-audacity-live export -o master.wav'
@@ -631,7 +631,7 @@
     {
       id: 'impress', name: 'LibreOffice Impress', icon: '📊', cmds: 14, source: 'osworld',
       category: 'Office & Knowledge', domain: 'Presentations', seed: '.odp (20 seeds)',
-      bench: 'OSWorld Hybrid SR', baseScore: 27.7, oursScore: 31.8, unit: '%',
+      bench: 'OSWorld Hybrid SR', baseScore: 29.8, oursScore: 36.2, unit: '%',
       summary: 'Native .odp slide deck creation, reordering, duplication, element insertion, and PDF rendering over ODF/UNO.',
       tools: ['document_info', 'impress_list_slides', 'impress_add_slide', 'impress_duplicate_slide', 'impress_move_slide', 'impress_set_content', 'impress_add_element', 'export_render'],
       example: '$ cli-anything-libreoffice_impress --json --project pitch.odp impress_move_slide --from 4 --to 1\n$ cli-anything-libreoffice_impress --json --project pitch.odp export_render deck.pdf -f pdf'
@@ -647,7 +647,7 @@
     {
       id: 'vlc', name: 'VLC Media Player', icon: '▶️', cmds: 13, source: 'osworld',
       category: 'Media & Playback', domain: 'Media Playback & Transcode', seed: 'Media (39 seeds)',
-      bench: 'OSWorld Hybrid SR', baseScore: 29.4, oursScore: 37.4, unit: '%',
+      bench: 'OSWorld Hybrid SR', baseScore: 29.4, oursScore: 47.1, unit: '%',
       summary: 'Direct vlc and headless cvlc commands for timestamp-accurate playback, paused segment inspection, frame snapshots, and MP3/WAV/MP4 conversion.',
       tools: ['open_media_file', 'open_media_at_time', 'play_fullscreen', 'play_paused_segment', 'snapshot_frame', 'convert_audio_mp3', 'convert_video_mp4', 'reset_user_config'],
       example: '$ vlc-cli snapshot_frame --input lecture.mp4 --time 00:04:15 -o slide_frame.png\n$ vlc-cli convert_audio_mp3 --input lecture.mp4 -o lecture_audio.mp3'
@@ -655,7 +655,7 @@
     {
       id: 'calc', name: 'LibreOffice Calc', icon: '📈', cmds: 10, source: 'osworld',
       category: 'Office & Knowledge', domain: 'Spreadsheets', seed: '.ods (68 seeds)',
-      bench: 'OSWorld Hybrid SR', baseScore: 8.5, oursScore: 18.8, unit: '%',
+      bench: 'OSWorld Hybrid SR', baseScore: 8.5, oursScore: 23.4, unit: '%',
       summary: 'Bounded sheet and formula/cell read-write operations over ODF/UNO, paired with visual chart and conditional formatting verification in the Calc GUI.',
       tools: ['document_info', 'calc_list_sheets', 'calc_add_sheet', 'calc_rename_sheet', 'calc_get_cell', 'calc_set_cell', 'export_presets', 'export_render'],
       example: '$ cli-anything-libreoffice_calc --json --project budget.ods calc_set_cell --sheet "Q4" --cell "F18" --formula "=SUM(F2:F17)"\n$ cli-anything-libreoffice_calc --json --project budget.ods document_save'
@@ -797,15 +797,15 @@
         { name: 'GPT-5.5', tag: 'GUI: 66.8%', tier: 'prop', sr: 68.0, gainTasks: 3, tokens: 550.3 },
         { name: 'Seed2.1 Pro', tag: 'GUI: 55.7%', tier: 'prop', sr: 59.0, gainTasks: 8, tokens: 215.6 },
         { name: 'Kimi K2.5', tag: 'GUI: 53.7%', tier: 'prop', sr: 54.5, gainTasks: 2, tokens: 277.3 },
-        { name: 'EvoCUA-8B', tag: 'GUI: 40.6%', tier: 'open', sr: 43.3, gainTasks: 7, tokens: 408.0 },
+        { name: 'EvoCUA-8B', tag: 'GUI: 40.6%', tier: 'open', sr: 43.4, gainTasks: 7, tokens: 408.0 },
         { name: 'Ours (9B Hybrid)', tag: 'GUI: 23.4%', tier: 'ours', sr: 40.2, gainTasks: 41, tokens: 286.5 },
         { name: 'Qwen3.5-9B (Base)', tag: 'GUI: 21.7%', tier: 'open', sr: 24.6, gainTasks: 7, tokens: 596.1 }
       ],
       insightsTitle: 'Why Interface Access Alone Is Not Enough',
       insights: [
-        '<strong>+41 Newly Solved Tasks (+16.8 pts):</strong> Adding CLI lifts our 9B model from 23.4% → <strong>40.2% SR</strong>, whereas untuned closed/open models gain only +2 to +8 tasks.',
-        '<strong>2.35× Step Efficiency Gain:</strong> On jointly solved tasks, our model finishes in <strong>28.6 steps</strong> (fewest of any open model) and 286.5K tokens.',
-        '<strong>Zero-Shot OOD Transfer (Table 5):</strong> Even an 8-app OOD-only LoRA (disjoint from OSWorld apps) improves 7/8 OSWorld apps zero-shot (+13.4 pts on Thunderbird).'
+        '<strong>+41 Newly Solved Tasks (+16.8 pts):</strong> Adding CLI lifts our 9B model from 23.4% → <strong>40.2% SR</strong>, whereas other models gain only +2 to +8 tasks under identical input-file path hints.',
+        '<strong>2.35× Step Efficiency Gain:</strong> On jointly solved tasks, our model finishes in <strong>28.6 steps</strong> (fewest among open models) and 286.5K tokens.',
+        '<strong>Zero-Shot OOD Transfer (Table 6):</strong> Even an 8-app OOD-only LoRA (disjoint from OSWorld apps) raises OSWorld SR from 24.6% → <strong>27.5% (+2.9 pts)</strong>, improving 7/8 apps zero-shot.'
       ]
     },
     mcp: {
@@ -815,22 +815,22 @@
       heatmapBadge: '',
       heatmapCaption: '',
       metrics: [
-        { key: 'sr', label: 'Success Rate (%) ↑', max: 40, fmt: v => `${v.toFixed(2)}%` },
+        { key: 'sr', label: 'Score (%) ↑', max: 40, fmt: v => `${v.toFixed(2)}%` },
         { key: 'tir', label: 'Tool-Use TIR (%) ↑', max: 35, fmt: v => `${v.toFixed(2)}%` },
         { key: 'acs', label: 'Avg Steps (ACS) ↓', max: 45, fmt: v => `${v.toFixed(2)}` }
       ],
       rows: [
-        { name: 'Kimi K2.5†', tag: 'Closed', tier: 'prop', sr: 35.25, tir: 30.33, acs: 27.52 },
-        { name: 'GPT-5.5†', tag: 'Closed', tier: 'prop', sr: 29.92, tir: 25.00, acs: 27.06 },
-        { name: 'Ours (9B Hybrid)', tag: 'Zero-Shot MCP', tier: 'ours', sr: 28.69, tir: 23.36, acs: 27.25 },
-        { name: 'Seed2.1 Pro†', tag: 'Closed', tier: 'prop', sr: 26.23, tir: 22.54, acs: 40.62 },
-        { name: 'Qwen3.5-9B (Base)', tag: 'Open Base', tier: 'open', sr: 20.90, tir: 10.66, acs: 37.22 }
+        { name: 'Kimi K2.5†', tag: 'Closed (ref)', tier: 'prop', sr: 36.05, tir: 30.33, acs: 27.52 },
+        { name: 'GPT-5.5†', tag: 'Closed (ref)', tier: 'prop', sr: 30.73, tir: 25.00, acs: 27.06 },
+        { name: 'Ours (9B Hybrid)', tag: 'Zero-Shot MCP', tier: 'ours', sr: 29.51, tir: 23.36, acs: 27.25 },
+        { name: 'Seed2.1 Pro†', tag: 'Closed (ref)', tier: 'prop', sr: 27.03, tir: 22.54, acs: 40.62 },
+        { name: 'Qwen3.5-9B (Base)', tag: 'Open Base', tier: 'open', sr: 21.67, tir: 10.66, acs: 37.22 }
       ],
       insightsTitle: 'Unseen Tool-Space Generalization',
       insights: [
-        '<strong>Surpasses Proprietary Seed2.1 Pro:</strong> Trained purely on CUA-Universe CLI tools, our 9B model beats Seed2.1 Pro on OSWorld-MCP (<strong>28.69%</strong> vs. 26.23% SR).',
+        '<strong>Surpasses Seed2.1 Pro (Unified-Prompt Ref):</strong> Trained purely on CUA-Universe CLI tools, our 9B model reaches <strong>29.51% Score</strong> (+7.84 pts over base) vs. Seed2.1 Pro’s 27.03%.',
         '<strong>2.2× Tool Invocation Accuracy (TIR):</strong> Jumps from 10.66% → <strong>23.36% TIR</strong>, proving the model learned general modality selection rather than memorizing syntax.',
-        '<strong>−27% Steps & −30% Tokens:</strong> Reduces ACS from 37.22 → <strong>27.25</strong> and total run tokens from 125.68M → <strong>87.95M</strong>.'
+        '<strong>−27% Steps & −30% Tokens:</strong> Reduces ACS from 37.22 → <strong>27.25</strong> (matching GPT-5.5 & Kimi K2.5) and total run tokens from 125.68M → <strong>87.95M</strong>.'
       ]
     },
     ablation: {
@@ -854,7 +854,7 @@
       insights: [
         '<strong>Higher Yield, Lower Rollout Cost:</strong> Raises trajectory acceptance (+7 to +9 pts) while cutting steps (26.7 → 22.8) and API cost ($0.31 → <strong>$0.26</strong>).',
         '<strong>Cross-Backbone Generalization:</strong> Identical steering priors boost both Kimi K2.5 and Seed2.1 Pro without low-level action scripts.',
-        '<strong>Human-Verified VLM Judge:</strong> Across 960 blind-annotated trajectories (Table 7), GPT-5.4 achieves <strong>99.0% precision</strong> and <strong>Cohen’s κ = 0.94</strong>.'
+        '<strong>Human- & Cross-Judge Verified (Tables 9–10):</strong> Across 960 blind-annotated trajectories, GPT-5.4 attains <strong>99.0% precision</strong> (<strong>κ = 0.94</strong>), and re-scoring with an independent Qwen3.8 Max judge preserves the exact ranking.'
       ]
     }
   };

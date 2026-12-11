@@ -65,8 +65,10 @@ Fine-tuning **Qwen3.5-9B** on CUA-Universe shifts behavior from inefficient GUI 
 | Benchmark | Gain | Steps | Tokens |
 | :--- | ---: | ---: | ---: |
 | **CUA-Verse** *(160 held-out tasks)* | Score **+39.3 pts** *(18.9 → 58.2)* | **−37%** | **−60%** |
-| **OSWorld** *(244 tasks, GUI → GUI+CLI)* | SR **+16.8 pts** *(23.4% → 40.2%)* | **−57%** | **−44%** |
-| **OSWorld-MCP** *(244 tasks, 158 unseen tools)* | Score **+7.84 pts** *(zero-shot)* | **−27%** | **−30%** |
+| **OSWorld** *(244 tasks, GUI → GUI+CLI)* | SR **+16.8 pts** *(23.4% → 40.2%)* | **−57%*** | **−44%*** |
+| **OSWorld-MCP** *(244 tasks, 158 unseen tools)* | Score **+7.84 pts** *(21.67% → 29.51%)* | **−27%** | **−30%** |
+
+<sub>\*OSWorld step and token reductions are computed on jointly solved tasks (2.35× fewer steps, 1.79× fewer tokens).</sub>
 
 ---
 
@@ -74,7 +76,7 @@ Fine-tuning **Qwen3.5-9B** on CUA-Universe shifts behavior from inefficient GUI 
 
 | Domain | Applications |
 | :--- | :--- |
-| **Creative & Interactive** | Blender · Godot · Draw.io · GIMP |
+| **Creative & Interactive** | Blender · Godot · draw.io · GIMP |
 | **Office & Knowledge** | Zotero · LibreOffice Writer · LibreOffice Calc · LibreOffice Impress |
 | **Media & Playback** | Kdenlive · OBS Studio · Audacity · VLC |
 | **Technical & Web** | QGIS · VS Code · Thunderbird · Chrome |
